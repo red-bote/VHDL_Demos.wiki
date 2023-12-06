@@ -71,3 +71,5 @@ Additional notes on working with the hardware within a Virtual Box VM:
 - Hardware manager errors may be avoided for a while by closing HM after each programming session.
 - Avoid switching out of the VM back to the Host, as HM may not be able to connect to target again other than rebooting the VM.
 
+
+[Next](VHDL_testbench.md)
