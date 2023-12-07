@@ -25,7 +25,7 @@ The new project will require the following output pins defined. Note about case 
     | vgaGreen   | out        | Checked | 3    |  0   |
     | vgaBlue    | out        | Checked | 3    |  0   |
 
-Uncomment the pin definitions in the Basys3 constraints (.xdc) file. The Basys3 doesn't really have a spare input that CAN be dedicated to reset but it's nice to have a reset button. In these examples the center button _btnC_ is mapped to the top-level reset port:
+Uncomment the pin definitions in the Basys3 constraints (.xdc) file. The Basys3 doesn't really have a spare input that can be dedicated to reset but it's nice to have a reset button. In these examples the center button _btnC_ is mapped to the top-level reset port:
 
 ```
 ##Buttons
@@ -33,12 +33,12 @@ set_property -dict { PACKAGE_PIN U18   IOSTANDARD LVCMOS33 } [get_ports reset]
 #set_property -dict { PACKAGE_PIN U18   IOSTANDARD LVCMOS33 } [get_ports btnC]
 ```
 
-The VGA demo will generate the signals to drive a display screen of size 640x480, requiring a pixel clock of just over 25 Mhz. The Basys 3 system clock is 100 Mhz. A counter is used to divide the system clock to the lower frequency, an easy workable option because 25 Mhz is can be obtained by dividing the 100 Mhz clock by 4. The resulting 25 Mhz is close enough to the standard that the monitor is able to synchronize the image. 
+The VGA demo is setup to drive a display screen of size 640x480, requiring a pixel clock of just over 25 Mhz. The Basys 3 system clock is 100 Mhz. A counter is used to divide the system clock to the lower frequency, an easy workable option because 25 Mhz is can be obtained by dividing the 100 Mhz clock by 4. The resulting 25 Mhz is close enough to the standard that the monitor is able to synchronize the image. 
 
 Signals with high fanout such as clocks and resets may require special attention to be implemented correctly in the FPGA. Design rule checks inside the implementation workflow will issue warnings if the tool is not able to implement the clock signals with adequate buffering.
 
 
-I will incorporate [Scott's VGA Controller](https://forum.digikey.com/t/vga-controller-vhdl/12794) into several of my demos, I like that it can be used as-is no modification in my projects. Even though the timings are setup for an HDMI screen, the timings are set by generics allowing me to use 640x480 screen size without modifying the original code.
+I will incorporate [Scott's VGA Controller](https://forum.digikey.com/t/vga-controller-vhdl/12794) into several of my demos, I like that it can be used for the most part with essentially no modification in my projects. Even though the default timings are for an HDMI screen, the values are set with VHDL generics, allowing me to reconfigure for 640x480 screen size without modifying the original code.
 
 Download VGA Controller VHDL from the Code Downloads on [the project page](https://forum.digikey.com/t/vga-controller-vhdl/12794). Import _counters_1.vhd_ from the XST examples in a new Vivado project.
 
