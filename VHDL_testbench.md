@@ -2,8 +2,8 @@
 
 This demo presents a simple example of a VHDL test bench. In a new Vivado project:
 - Create new top-level *counters_top*
-- Add Files counters_1.vhd from *xstug_examples*
-- Add Basys3.xdc constraints file
+- Add Files counters_1.vhd from "xstug_examples"
+- Add _Basys3.xdc_ constraints file
 - I/O Port Definitions _clk_, _reset_, _led_
 
 
