@@ -9,14 +9,13 @@ Create a new source file and add it to your project
 - Be sure _Target language_ and _File type_ is __VHDL__
 - File name: the filename of the top-level entity is often named _<project-name>_top.vhd_
 
-
 Add Constraint file for the Basys 3 board
 - Download constraints files for Digilent boards from [their GitHub repo](https://github.com/Digilent/digilent-xdc)
 - Be sure “Copy constraints files into project” is checked, then _Add Files_ and browse to select _Basys-3-Master.xdc_ 
 
 Assign Basys3 board file to project
  - Be sure [Digilent board files](https://github.com/Digilent/vivado-boards.git) have been copied to `Vivado/2020.2/data/boards/board_files/` 
- - in the _Default Part_ diaglog select the _Boards_ tab and then select _Basys3_
+ - in the _Default Part_ dialog select the _Boards_ tab and then select _Basys3_
 
 Define Module
  - Default _Entity name_ is the name already given to the VHDL top file under _Project Name_ 
@@ -31,7 +30,6 @@ Define Module
 
 
 Note about case of port names: VHDL is not case sensitive. However, it seems that the Port Names must match the case of the pin labels given in the constraints (.xdc) file.
-
 
 Inside the project open _top.vhd_
 
@@ -70,9 +68,8 @@ Program the FPGA
 
 Additional notes on working with the hardware within a Virtual Box VM:
 - Don't forgot to select the USB device under virtual box USB device menu after connecting Basys3 to USB port.
-- Eventually the hardware manager errors out.
-- Hardware manager errors may be avoided for a while by closing HM after each programming session.
+- Hardware Manager errors may be avoided for a while by closing HM after each programming session.
 - Avoid switching out of the VM back to the Host, as HM may not be able to connect to target again other than rebooting the VM.
 
 
-[Next](VHDL_testbench.md)
+[Next](VHDL_testbench)
