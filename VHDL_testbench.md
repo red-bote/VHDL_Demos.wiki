@@ -143,4 +143,4 @@ In this example, a series of 4-bit counters are cascaded together to create coun
 
 ```
 
-[Next](VGA/VGA_sync)
+[Next](VGA_sync)
