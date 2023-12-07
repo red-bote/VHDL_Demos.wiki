@@ -1,0 +1,96 @@
+# counters_8 Example
+
+Download Xilinx XST Examples:
+_https://support.xilinx.com/s/question/0D52E00006hpNo9SAE/xstugexamples-disappeared?language=en_US_
+
+The referring document for the example code is [XST User Guide for Virtex-6, Spartan-6, and 7 Series Devices UG687](https://docs.xilinx.com/v/u/en-US/xst_v6s6)
+
+Follow the instructions in the [setup guide](../intro/Readme.md) to create a new Vivado project or use the project created in that tutorial.
+
+Add Sources, Add Files and browse to _xstug_examples/HDL_Coding_Techniques/counters/counters_8.vhd_
+
+
+Entity instantiation avoids having to make a copy of the component declaration.
+
+The _counters_8_ component implements output Q as unsigned. The range (MAX) is not necessarily limited to power-of-2 but positive limit is 2^31-1.
+
+Be sure to uncomment `use IEEE.NUMERIC_STD.ALL;` to use _unsigned_ type.
+
+
+```
+entity counters_8_top is
+    port (
+        clk : in STD_LOGIC;
+        reset : in STD_LOGIC;
+        sw : in STD_LOGIC_VECTOR (15 downto 0);
+        led : out STD_LOGIC_VECTOR (15 downto 0));
+end counters_8_top;
+
+architecture Behavioral of counters_8_top is
+
+    signal counter_out : integer;
+    signal counter_reg : unsigned(31 downto 0);
+    signal led_out_reg : std_logic_vector(31 downto 0);
+begin
+
+    u_counter : entity work.counters_8
+        --generic map(MAX => 2**31-1)
+        generic map(MAX => 2**30)
+        port map(
+            C => clk,
+            CLR => reset, -- active high
+            Q => counter_out); -- integer output
+
+    --led_out_reg <= std_logic_vector(to_unsigned(counter_out, led_out_reg'length));
+    counter_reg <= to_unsigned(counter_out, led_out_reg'length);
+    led_out_reg <= std_logic_vector(counter_reg);
+    led <= led_out_reg(31 downto 16);
+
+end Behavioral;
+```
+
+Problems:
+  * counter_out integer range not constrained
+  * Implementation warning: [Place 46-29] place_design is not in timing mode. Skip physical synthesis in placer
+
+The process block drives the LED output register and satisfies the timing expectation of the synthesis tool.
+ - the process is triggered when any of the signals in the sensitivity list change
+ - the process synchronized to clock signal should only have the clock signal in the sensitivity list
+ - Statements within a process block occur sequentially (signal updates occur only at the end of the process though).
+
+
+```
+    clk_proc: process(clk)
+    begin
+        if rising_edge(clk)
+        then
+            led_out_reg <= std_logic_vector(to_unsigned(counter_out, counter_reg'length));
+        end if;
+    end process;
+```
+
+The entity definition includes a GENERIC to establish the counter width and related register sizes:
+
+```
+entity counters_8_top is
+    generic (
+        CNTR_BITS : integer := 30;
+        CNTR_MAX : integer := 2 ** 30); -- note CNTR_BITS cannot be used within its own interface list
+    port (
+        clk : in std_logic;
+        reset : in std_logic;
+        sw : in std_logic_vector (15 downto 0);
+        led : out std_logic_vector (15 downto 0));
+end counters_8_top;
+
+architecture Behavioral of counters_8_top is
+
+    signal counter_out : integer range 0 to CNTR_MAX - 1; --  integer range 0 to MAX-1
+    signal counter_reg : unsigned(CNTR_BITS - 1 downto 0); -- 30 bits wide, to match width of integer output Q from counter
+    signal led_out_reg : std_logic_vector(CNTR_BITS - 1 downto 0);
+begin
+```
+
+[Next](docs/rams/Readme.md)
+
+
