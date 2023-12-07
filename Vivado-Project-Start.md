@@ -25,9 +25,12 @@ Define Module
 
     | Port Name  | Direction  | Bus     | MSB  | LSB  |
     | :--------- | :-------:  | :---:   | :--: | :--: |
-    | Clk        | in         |         |      |      |
+    | clk        | in         |         |      |      |
     | sw         | in         | Checked | 15   |  0   |
     | led        | out        | Checked | 15   |  0   |
+
+
+Note about case of port names: VHDL is not case sensitive. However, it seems that the Port Names must match the case of the pin labels given in the constraints (.xdc) file.
 
 
 Inside the project open _top.vhd_
