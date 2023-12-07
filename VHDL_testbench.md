@@ -1,15 +1,15 @@
 # VHDL Testbench and Counters Demo
 
-This demo is focused on a simple example of a VHDL test bench. In a new Vivado project:
-- new top-level counters_top
-- Add Files counters_1.vhd from xstug_examples
+This demo presents a simple example of a VHDL test bench. In a new Vivado project:
+- Create new top-level *counters_top*
+- Add Files counters_1.vhd from *xstug_examples*
 - Add Basys3.xdc constraints file
 - I/O Port Definitions _clk_, _reset_, _led_
 
 
 ## Device Under Test
 
-The following architecture example instantiates a counter from counters_1.vhd to use for the DUT. New signals are added for the counter output.
+The following architecture example instantiates a counter from *counters_1.vhd* to use for the DUT. New signals are added for the counter output.
 
 ```
 architecture archi of counters_top is
@@ -24,19 +24,19 @@ begin
 end archi;
 ```
 
-## Testbench
+## Testbench Top Level
 
 These steps create a VHDL file that integrates the VHDL circuit design into the simulation environment.
 
 - In Add Sources dialog, select _Add or create simulation sources_
-- In Create Source File, enter e.g. counters_tb as file name
+- In Create Source File, enter e.g. *counters_tb* as file name
 - Test benches have no external ports so just hit OK in Module Definition to finish creating the file
 
-Open _counters_tb_ from within Project Manager, under Simulation Sources.
+Open *counters_tb* from within Project Manager, under Simulation Sources.
 
 <img align="center" width="430" height="304" src="images/XAlnWZ.png">
 
-The following architecture example illustrates the simple test bench in it's most basic form. It instantiates the device-under-test and generates signals to drive the clk and reset input ports. Unused outputs are mapped to the VHDL reserved word _open_. The clock period of 10ns signifies the 100Mhz system clock on the Basys3.
+The following architecture example illustrates the simple test bench in it's most basic form. It instantiates the device-under-test and generates signals to drive the *clk* and *reset* input ports. Unused outputs are mapped to the VHDL reserved word _open_. The clock period of 10ns signifies the 100Mhz system clock on the Basys3.
 
 ```
 architecture testbench of counters_tb is
@@ -55,19 +55,19 @@ begin
 end testbench;
 ```
 
-With the DUT instantiated, Simulation_Sources will be refreshed to portray counters_top underneath the hierarchy of sim_1.
+With the DUT instantiated, *Simulation_Sources* will be refreshed to portray *counters_top* underneath the hierarchy of sim_1.
 
 ## Run Behavioral Simulation
 
 From Run Simulation menu, select Run Behavioral Simulation. Add signals to the waveform trace: 
- - expand _dut_ in the _Scope_ tab
+ - expand *dut* in the _Scope_ tab
  - right click signals from the _Objects_ tab and select _Add to Wave Window_
- - expand count_0 to add the individual bits from the std_logic_vector
+ - expand count_0 to add the individual bits from the *std_logic_vector*
  - Right-click Run Simulation and select Relaunch Simulation, or click the Relaunch Simulation icon in the main toolbar.
  - Click _Zoom Fit_ to fit the entire trace into the waveform viewer
  - Zoom to inspect the clock signal and verify the clock period is 10ns
 
-Close the simulation and select Save to add _counters_tb_behav.wcfg_ to the project.
+Close the simulation and select Save to add *counters_tb_behav.wcfg* to the project.
 
 ## Counters Circuit
 
@@ -143,4 +143,4 @@ In this example, a series of 4-bit counters are cascaded together to create coun
 
 ```
 
-[Next](VGA/VGA_sync.md)
+[Next](VGA/VGA_sync)
