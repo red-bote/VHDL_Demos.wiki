@@ -38,20 +38,20 @@ The VGA demo is setup to drive a display screen of size 640x480, requiring a pix
 Signals with high fanout such as clocks and resets may require special attention to be implemented correctly in the FPGA. Design rule checks inside the implementation workflow will issue warnings if the tool is not able to implement the clock signals with adequate buffering.
 
 
-I will incorporate [Scott's VGA Controller](https://forum.digikey.com/t/vga-controller-vhdl/12794) into several of my demos, I like that it can be used for the most part with essentially no modification in my projects. Even though the default timings are for an HDMI screen, the values are set with VHDL generics, allowing me to reconfigure for 640x480 screen size without modifying the original code.
+I will incorporate [Scott's VGA Controller](https://forum.digikey.com/t/vga-controller-vhdl/12794) into several of my demos, I like that it can be used for the most part with essentially no modification in my projects. Even though the default timings are for an HDMI screen, the values are set with VHDL generics, allowing the screen size to be reconfigured to 640x480 without modifying the original code.
 
-Download VGA Controller VHDL from the Code Downloads on [the project page](https://forum.digikey.com/t/vga-controller-vhdl/12794). Import _counters_1.vhd_ from the XST examples in a new Vivado project.
+Download VGA Controller VHDL from the Code Downloads on [the project page](https://forum.digikey.com/t/vga-controller-vhdl/12794). Import *counters_1.vhd* from the XST examples in a new Vivado project.
 
 
 ## Create simulation test bench
 Simulation is used to show that the counter is divided to create a VGA clock of 25 Mhz. 
 
-These steps create a VHDL file that instantiates the synthesizble VHDL circuit design into a simulatable test-bench environment.
+These steps create a VHDL file that instantiates the VHDL circuit design into a simulation test-bench environment.
 - In Add Sources dialog, select _Add or create simulation sources_
-- In Create Source File, enter e.g. vga_tb as file name
+- In Create Source File, enter e.g. "vga_tb" as the file name
 - Test benches have no external ports so just hit OK in Module Definition to finish creating the file
 
-This test bench is not very original or sophisticated, it instantiates the device-under-test and generates signals to drive the clk and reset input ports. Unused outputs are mapped to the VHDL reserved word _open_. The clock period of 10ns signifies the 100Mhz system clock on the Basys3.
+This test bench is not very original or sophisticated, it instantiates the device-under-test and generates signals to drive the _clk_ and _reset_ input ports. Unused outputs are mapped to the VHDL reserved word _open_. The clock period of 10 ns signifies the 100 Mhz system clock on the Basys3.
 
 ```
 architecture Behavioral of vga_tb is
@@ -78,7 +78,7 @@ end Behavioral;
 
 ## Clock Divider
 
-Instantiate clock divider from counters_1.vhd. New signals are added for the counter output, VGA clock, inverted reset, and video on.
+Instantiate clock divider from *counters_1.vhd*. New signals are added for the counter output, VGA clock, inverted reset, and video on.
 
 ```
 architecture Behavioral of vga_top is
@@ -103,7 +103,7 @@ Ideally, the VGA clock should be brought out to a spare output pin and connected
 
 ## VGA Controller
 
-The VGA controller is instantiated with the generic values setup for 640x480 VGA mode. An active low reset_n is generated to match the reset_n input to the controller. A very simple image generator uses the switches to set a 12-bit RGB color with which to fill the screen.
+The VGA controller is instantiated with the generic values setup for 640x480 VGA mode. An active low *reset_n* is generated to match the *reset_n* input to the controller. A very simple image generator uses the switches to set a 12-bit RGB color with which to fill the screen.
 
 ```
     reset_l <= not reset;
@@ -136,7 +136,7 @@ The VGA controller is instantiated with the generic values setup for 640x480 VGA
 ```
 pixel_x and pixel_y provide the current location of the raster scan, but are not required for this simple demonstration and are wired to _open_. 
 
-The _video_on_ signal is active only while the raster scan coincides with valid pixel data within the viewable area of the display and is essential to the proper synchronization of the monitor. 
+The *video_on* signal is active only while the raster scan coincides with valid pixel data within the viewable area of the display. 
 
 
-[Next](VGA_ROM.md)
+[Next](VGA_ROM)
