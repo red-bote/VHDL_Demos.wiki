@@ -1,10 +1,12 @@
 # Loading Bitmap Image Data from ROM
 
-In this demo, rams_20c from xstug examples is modified for loading .bmp files and displaying on a VGA monitor.
+In this demo, *rams_20c* from "xstug" examples is modified for loading image data from a _.bmp_ file for display on a VGA monitor.
 
-rams_20c.data must be copied to the same directory as rams_20c.vhdl e.g. src/VHDL_Demos/vga/vga_bitmap/vga_bitmap.srcs/sources_1/imports/HDL_Coding_Techniques/rams/rams_20c.vhd
+*rams_20c.data* must be copied to the same directory as *rams_20c.vhdl* e.g. 
 
-The updated architecture has an instance of rams_20c with new signals defined to connect its ports. It is used as a ROM so _we_ and _din_ are terminated with 0. _ram_addr_ is driven from vga_row, illustrating the an integer converted to a std_logic_vector through the unsigned macro. The vga outputs are driven from ram_dout.  
+`src/VHDL_Demos/vga/vga_bitmap/vga_bitmap.srcs/sources_1/imports/HDL_Coding_Techniques/rams/rams_20c.vhd`
+
+The updated architecture has an instance of *rams_20c* with new signals defined to connect its ports. It is used as a ROM so _we_ and _din_ are terminated with 0. *ram_addr* is driven from *vga_row*, illustrating a VHDL _integer_ type converted to a *std_logic_vector* through the `unsigned` macro. The VGA outputs are driven from *ram_dout*.  
 
 ```
 architecture archi of vga_top is
@@ -69,5 +71,4 @@ begin
         );
 ```
 
-[Next](VGA_image.md)
-
+[Next](VGA_image)
