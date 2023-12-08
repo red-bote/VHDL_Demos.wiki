@@ -10,7 +10,7 @@ Interfacing the Basys3 to a VGA monitor requires a circuit that drives 5 signals
  - Vsync
  - Hsync
 
-RGB voltage levels vary in proportion to the color intensity and range between 0 and 1.0 volt. The sync signals are 1 volt pulses that must be precisely timed in order for the monitor to synchronize the raster scan with the image data.
+The Basys3 design provides for 12-bit color to drive the VGA output, that is, 4-bits for each of red, green and blue color components.
 
 The new project will require the following output pins defined. Note about case of port names: VHDL is not case sensitive. However, it seems that the Port Names must match the case of the pin labels given in the constraints (.xdc) file. 
 
@@ -134,7 +134,7 @@ The VGA controller is instantiated with the generic values setup for 640x480 VGA
     vgaGreen  <= sw(7 downto 4) when video_on = '1' else (others => '0');
     vgaBlue   <= sw(3 downto 0) when video_on = '1' else (others => '0');
 ```
-pixel_x and pixel_y provide the current location of the raster scan, but are not required for this simple demonstration and are wired to _open_. 
+*pixel_x* and *pixel_y* provide the current location of the raster scan, but are not required for this simple demonstration and are wired to _open_. 
 
 The *video_on* signal is active only while the raster scan coincides with valid pixel data within the viewable area of the display. 
 
