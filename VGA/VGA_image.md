@@ -1,7 +1,9 @@
 # VGA Test Image
 
 A new VHDL entity _CRTC_ is defined, having ports to encapsulate the entire VGA interface. 
-Both the VGA_Controller as well as the hw_image_generator.vhd are required from the previously mentioned [VGA Controller](https://forum.digikey.com/t/vga-controller-vhdl/12794) tutorial.
+
+*vga_controller.vhd* and *hw_image_generator.vhd* are required from the previously mentioned [VGA Controller](https://forum.digikey.com/t/vga-controller-vhdl/12794) tutorial.
+
 The (optional) naming convention for the ports is intended to help differentiate input and output ports by prepending 'i_' or 'i_' in the port definition.
 
 ```
@@ -54,7 +56,7 @@ end archi;
 
 ```
 
-The hw_image_generator block is going to generate a very simple test image on the screen. The generic x y params are changed for the VGA standard screenf. Finally, the signals from the component are connected to output ports. The image generator outputs 24-bit RGB so there is an intermediate step to remap that signal to the outgoing 12-bit RGB port.
+The *hw_image_generator* block is going to generate a very simple test image on the screen. The generic x y parameters are changed for the VGA standard screen. Finally, the signals from the component are connected to output ports. The image generator outputs 24-bit RGB so there is an intermediate step to remap that signal to the outgoing 12-bit RGB port.
 
 ```
     u_image_gen : entity work.hw_image_generator
@@ -105,4 +107,4 @@ begin
 end archi;
 ```
 
-[Next](VGA_file.md)
+[Next](VGA_file)
