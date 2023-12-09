@@ -67,8 +67,8 @@ Program the FPGA
 - Program Device
 
 Additional notes on working with the hardware within a Virtual Box VM:
-- Don't forgot to select the USB device under virtual box USB device menu after connecting Basys3 to USB port.
-- Hardware Manager errors may be avoided for a while by closing HM after each programming session.
+- Don't forget to select the USB device under Virtual Box USB device menu after connecting Basys3 to USB port.
+- Hardware Manager errors may be avoided by closing HM after each programming session.
 - Avoid switching out of the VM back to the Host, as HM may not be able to connect to target again other than rebooting the VM.
 
 
