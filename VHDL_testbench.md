@@ -2,7 +2,7 @@
 
 This demo presents a simple example of a VHDL test bench. In a new Vivado project:
 - Create new top-level *counters_top*
-- Add Files counters_1.vhd from "xstug_examples"
+- Add Files *counters_1.vhd* from "xstug_examples"
 - Add _Basys3.xdc_ constraints file
 - I/O Port Definitions _clk_, _reset_, _led_
 
@@ -15,7 +15,7 @@ The following architecture example instantiates a counter from *counters_1.vhd* 
 architecture archi of counters_top is
     signal count_q0 : std_logic_vector (3 downto 0);
 begin
-    q_counter0 : entity work.counters_1
+    u_counter0 : entity work.counters_1
     port map (
         C => clk,
         CLR => reset,
