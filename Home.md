@@ -7,7 +7,7 @@ Launch Vivado and create a new Vivado project for the Basys 3 board
 
 Create a new source file and add it to your project
 - Be sure _Target language_ and _File type_ is __VHDL__
-- File name: the filename of the top-level entity is often named _<project-name>_top.vhd_
+- File name: the filename of the top-level entity is often named *<project-name>_top.vhd*
 
 Add Constraint file for the Basys 3 board
 - Download constraints files for Digilent boards from [their GitHub repo](https://github.com/Digilent/digilent-xdc)
@@ -33,7 +33,7 @@ Note about case of port names: VHDL is not case sensitive. However, it seems tha
 
 Inside the project open _top.vhd_
 
-The entity should have the following port definition (all could have been defined in the Top Module Definition as shown on a previous slide):
+The entity should have the following port definition:
 
 ```
 ENTITY top IS
@@ -45,7 +45,7 @@ ENTITY top IS
 END top;
 ```
 
-Fill in the Behavioral implementation by connecting the LEDs directly to the switches, allowing the switch states to update continuously.
+The LEDs are connected directly to the switches, allowing the switch states to update continuously.
 
 ```
 begin
