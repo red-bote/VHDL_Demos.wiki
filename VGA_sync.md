@@ -12,30 +12,18 @@ Interfacing the Basys3 to a VGA monitor requires a circuit that drives 5 signals
 
 The Basys3 design provides for 12-bit color to drive the VGA output, that is, 4-bits for each of red, green and blue color components.
 
-The new project will require the following output pins defined. Note about case of port names: VHDL is not case sensitive. However, it seems that the Port Names must match the case of the pin labels given in the constraints (.xdc) file. 
+The new project will require the following output pins defined. Note about case of port names: VHDL is not case sensitive. However, it seems that the Port Names must match the case of the pin labels given in the constraints (.xdc) file.  
 
-| Port Name  | Direction  | Bus     | MSB  | LSB  |
-| ---------- |:----------:| -----   | :---:| :---:|
-| clk        | in         |         |      |      |
-| reset      | in         |         |      |      |
-| sw         | in         | Checked | 15   | 0    |
-| Hsync      | out        | Checked | 15   |  0   
-
-    | Vsync      | out        | Checked | 15  |  0   
-    | vgaRed     | out        | Checked | 3   |  0   
-    | vgaGreen   | out        | Checked | 3   |  0   
-    | vgaBlue    | out        | Checked | 3   |  0   
-
-    | Port Name  | Direction  | Bus     | MSB | LSB  
-    | ---------- |:----------:| ------- |:---:| :---: 
-    | clk        | in         |         |     |      
-    | reset      | in         |         |     |  0   
-    | sw         | in         | Checked | 15  |  0   
-    | Hsync      | out        | Checked | 15  |  0   
-    | Vsync      | out        | Checked | 15  |  0   
-    | vgaRed     | out        | Checked | 3   |  0   
-    | vgaGreen   | out        | Checked | 3   |  0   
-    | vgaBlue    | out        | Checked | 3   |  0   
+  | Port Name  | Direction  | Bus     | MSB | LSB  |
+  | ---------- |:----------:| ------- |:---:| :---:|
+  | clk        | in         |         |     |      |
+  | reset      | in         |         |     |  0   |
+  | sw         | in         | Checked | 15  |  0   |
+  | Hsync      | out        | Checked | 15  |  0   |
+  | Vsync      | out        | Checked | 15  |  0   |
+  | vgaRed     | out        | Checked | 3   |  0   |
+  | vgaGreen   | out        | Checked | 3   |  0   |
+  | vgaBlue    | out        | Checked | 3   |  0   |
 
 Uncomment the pin definitions in the Basys3 constraints (.xdc) file. The Basys3 doesn't really have a spare input that can be dedicated to reset but it's nice to have a reset button. In these examples the center button _btnC_ is mapped to the top-level reset port:
 
@@ -65,7 +53,7 @@ These steps create a VHDL file that instantiates the VHDL circuit design into a 
 
 This test bench is not very original or sophisticated, it instantiates the device-under-test and generates signals to drive the _clk_ and _reset_ input ports. Unused outputs are mapped to the VHDL reserved word _open_. The clock period of 10 ns signifies the 100 Mhz system clock on the Basys3.
 
-```
+```vhdl
 architecture Behavioral of vga_tb is
     SIGNAL clk : std_logic := '0'; -- must be initialized
     SIGNAL reset : std_logic;
@@ -92,14 +80,14 @@ end Behavioral;
 
 Instantiate clock divider from *counters_1.vhd*. New signals are added for the counter output, VGA clock, inverted reset, and video on.
 
-```
+```vhdl
 architecture Behavioral of vga_top is
     signal clk_count : std_logic_vector(3 downto 0);
     signal clk_vga : std_logic;
     signal reset_l : std_logic;
     signal video_on : std_logic;
 begin
-    q_clkdiv : entity work.counters_1
+    u_clkdiv : entity work.counters_1
     port map(
         C => clk,
         CLR => reset,
@@ -117,7 +105,7 @@ Ideally, the VGA clock should be brought out to a spare output pin and connected
 
 The VGA controller is instantiated with the generic values setup for 640x480 VGA mode. An active low *reset_n* is generated to match the *reset_n* input to the controller. A very simple image generator uses the switches to set a 12-bit RGB color with which to fill the screen.
 
-```
+```vhdl
     reset_l <= not reset;
     u_vga_control : entity work.vga_controller
         GENERIC map (
@@ -149,6 +137,5 @@ The VGA controller is instantiated with the generic values setup for 640x480 VGA
 *pixel_x* and *pixel_y* provide the current location of the raster scan, but are not required for this simple demonstration and are wired to _open_. 
 
 The *video_on* signal is active only while the raster scan coincides with valid pixel data within the viewable area of the display. 
-
 
 [Next](VGA_ROM)
