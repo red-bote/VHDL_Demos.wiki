@@ -19,7 +19,6 @@ If _imagemagick_ is installed, the `identify` command is available to provide in
 The following command reads the bitmap file, skips the header and dumps the image data to the rams data file in the expected format:
 
 ```
-
 dd if=rgb.bmp bs=1 skip=70 | xxd -b -c 4  | cut -c11-45 | sed 's/\ //g' \
                              > vga_bitmap.srcs/sources_1/imports/rams/rams_20c.data
 
@@ -37,12 +36,11 @@ $ head  vga_bitmap.srcs/sources_1/imports/rams/rams_20c.data
 
 ```
 
-
 Note: requires _Reset Behavioral Simulation_ or _Reset Synthesis Run_ in order to completely "rebuild" the circuit so that alterations to the external data are propagated into the data array of the RAM. 
 
 The *hw_image_generator.vhd* file from the [VGA tutorial](https://forum.digikey.com/t/vga-controller-vhdl/12794) is modified with a crude address generator that interfaces with the data ROM and displays the image tile in a fixed location.
 
-```
+```vhdl
 ARCHITECTURE behavior OF hw_image_generator IS
 
   signal pix_address : unsigned(5 downto 0) := (others => '0'); -- initialize for simulation
@@ -134,4 +132,3 @@ This waveform shows that the *pix_data* also aligns with *column_r* at the end o
 Note the simulation waveforms indicate that from reset, the *disp_ena* signal is not on until the first rising edge of *pixel_clk*. However on subsequent lines, rising edge of *disp_ena* will coincide with column=0.
 
 [Next](VGA_bitmap)
-
