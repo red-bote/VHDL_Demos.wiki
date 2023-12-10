@@ -1,8 +1,5 @@
 # Creating a New VHDL Project in Vivado
 
-These [VHDL](https://en.wikipedia.org/wiki/VHDL) projects target the [Digilent Basys 3 Artix-7 Fpga Trainer Board](https://digilent.com/shop/basys-3-artix-7-fpga-trainer-board-recommended-for-introductory-users/).
-
-
 Launch Vivado and create a new Vivado project for the Basys 3 board
 - Select _Create Project_ under _Quick Start_ menu on Vivado welcome page
 - **Project Name** Assign _Project name_ and _Project location_
