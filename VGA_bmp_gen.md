@@ -98,11 +98,12 @@ END behavior;
 
 The test image is create with regular patterns of vertical stripes that can be identified in the simulation waveform. 
 
-![Heroku Dyno Overview](images/1WJAEZ.bmp)
+<!---
+No preview:
+![Bitmap test image](images/1WJAEZ.bmp)
+--->
 
-<p>
-<img align="center" width="128" height="64" src="https://github.com/red-bote/VHDL_Demos/wiki/images/1WJAEZ.bmp">
-<p>
+[[images/1WJAEZ.bmp|alt="Bitmap test file"|width=64px|height=32px]]
 
 The screenshot below illustrates in simulation that the visible image is off by 1 pixel per column and that syncing the image to column 0 is incorrect. *pix_data* is delayed 1 clock behind the corresponding *pix_address*. As seen on the screen, the pixel data from ROM address 0x00 appears in both scan column 0 and column 1. 
 <p>
@@ -124,6 +125,9 @@ This waveform shows that the *pix_data* also aligns with *column_r* at the end o
 <img src="https://github.com/red-bote/VHDL_Demos/wiki/images/KmWMlH.png">
 <p>
 
+<div style="text-align: center;">
+    <img width="100%" src="/path/to/image.png">
+</div>
 Note the simulation waveforms indicate that from reset, the *disp_ena* signal is not on until the first rising edge of *pixel_clk*. However on subsequent lines, rising edge of *disp_ena* will coincide with column=0.
 
 [Next](VGA_bitmap)
