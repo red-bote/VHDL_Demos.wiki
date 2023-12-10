@@ -6,7 +6,7 @@ A new VHDL entity _CRTC_ is defined, having ports to encapsulate the entire VGA 
 
 The (optional) naming convention for the ports is intended to help differentiate input and output ports by prepending 'i_' or 'i_' in the port definition.
 
-```
+```vhdl
 entity CRTC is
     Port ( i_clk_vga : in STD_LOGIC; -- 25 Mhz
            i_reset_l : in STD_LOGIC;
@@ -58,7 +58,7 @@ end archi;
 
 The *hw_image_generator* block is going to generate a very simple test image on the screen. The generic x y parameters are changed for the VGA standard screen. Finally, the signals from the component are connected to output ports. The image generator outputs 24-bit RGB so there is an intermediate step to remap that signal to the outgoing 12-bit RGB port.
 
-```
+```vhdl
     u_image_gen : entity work.hw_image_generator
     generic map(
         pixels_y => 240,
@@ -80,7 +80,7 @@ The *hw_image_generator* block is going to generate a very simple test image on 
 
 The top level instantiates the counter and the CRTC entities and connects the external IO ports.
 
-```
+```vhdl
 architecture archi of vga_top is
     signal clk_count : std_logic_vector (3 downto 0);
     signal reset_l : std_logic;
