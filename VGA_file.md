@@ -8,7 +8,7 @@ In this demo, image data is extracted from a bitmap (.bmp) file and used to init
 
 The updated architecture has an instance of *rams_20c* with new signals defined to connect its ports. It is used as a ROM so _we_ and _din_ are terminated with 0. *ram_addr* is driven from *vga_row*, illustrating a VHDL _integer_ type converted to a *std_logic_vector* through the _unsigned_ macro. The VGA outputs are driven from *ram_dout*.
 
-```
+```vhdl
 architecture archi of vga_top is
 
 begin
@@ -35,7 +35,7 @@ These modifications are made to the image generator:
  - *u_vram* added to generate *pix_data* 
  - red green and blue signals from *pix_data*
 
-```
+```vhdl
 ENTITY hw_image_generator IS
   PORT(
     pixel_clk :  IN   STD_LOGIC;
