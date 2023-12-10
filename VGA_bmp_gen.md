@@ -97,7 +97,7 @@ END behavior;
 
 The test image is setup so that the data can be identified in the simulator window. The first column is off-red, followed by 3 pixels of white, then red green and blue stripes of 8 pixels each. 
 
-<img align="right" width="128" height="64" src="https://github.com/red-bote/VHDL_Demos/wiki/images/1WJAEZ.bmp">
+<img align="center" width="128" height="64" src="https://github.com/red-bote/VHDL_Demos/wiki/images/1WJAEZ.bmp">
 
 <p>
 
