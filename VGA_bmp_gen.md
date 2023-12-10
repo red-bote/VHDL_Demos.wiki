@@ -4,7 +4,7 @@ Demonstrates using VHDL file IO to load image data from a _.bmp_ file. The file 
 
 A bitmap file can be encoded as 32-bit RGBx and to simplify things simply skip past the header to the actual image data. Header size can be expected 70 bytes. To confirm the example bitmap of 32x16 RGBx using shell commands:
 
-```
+```shell
 $ ls -l rgb.bmp 
 -rwxrwxr-x 1 xubuntu xubuntu 2118 Dec  4 19:34 rgb.bmp
 $ file rgb.bmp 
@@ -18,7 +18,7 @@ If _imagemagick_ is installed, the `identify` command is available to provide in
 
 The following command reads the bitmap file, skips the header and dumps the image data to the rams data file in the expected format:
 
-```
+```shell
 dd if=rgb.bmp bs=1 skip=70 | xxd -b -c 4  | cut -c11-45 | sed 's/\ //g' \
                              > vga_bitmap.srcs/sources_1/imports/rams/rams_20c.data
 
