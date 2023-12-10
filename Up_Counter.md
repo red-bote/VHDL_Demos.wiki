@@ -91,6 +91,4 @@ architecture Behavioral of counters_8_top is
 begin
 ```
 
-[Next](docs/rams/Readme.md)
-
-
+[[Next|ROM_Array]]
