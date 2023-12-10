@@ -12,7 +12,7 @@ This demo presents a simple example of a VHDL test bench. In a [new Vivado proje
 
 The following architecture example instantiates a counter from *counters_1.vhd* to use for the DUT. New signals are added for the counter output.
 
-```
+```vhdl
 architecture archi of counters_top is
     signal count_q0 : std_logic_vector (3 downto 0);
 begin
@@ -39,7 +39,7 @@ Open *counters_tb* from within Project Manager, under Simulation Sources.
 
 The following architecture example illustrates the simple test bench in it's most basic form. It instantiates the device-under-test and generates signals to drive the *clk* and *reset* input ports. Unused outputs are mapped to the VHDL reserved word _open_. The clock period of 10ns signifies the 100Mhz system clock on the Basys3.
 
-```
+```vhdl
 architecture testbench of counters_tb is
     SIGNAL clk : std_logic := '0'; -- must be initialized
     SIGNAL reset : std_logic;
@@ -94,7 +94,7 @@ set_property -dict { PACKAGE_PIN U18   IOSTANDARD LVCMOS33 } [get_ports reset]
 
 In this example, a series of 4-bit counters are cascaded together to create counts or word sizes wider than 4 bits. 
 
-```
+```vhdl
     u_counter0 : entity work.counters_1
     port map (
         C => clk,
@@ -141,7 +141,6 @@ In this example, a series of 4-bit counters are cascaded together to create coun
 --    led(7 downto 4) <= count_n5;
 --    led(3 downto 0) <= count_n4;
     led <= count32(31 downto 16);
-
 ```
 
 [[Next|Up_Counter]]
