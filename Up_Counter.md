@@ -16,8 +16,7 @@ The _counters_8_ component implements output Q as unsigned. The range (MAX) is n
 
 Be sure to uncomment `use IEEE.NUMERIC_STD.ALL;` to use _unsigned_ type.
 
-
-```
+```vhdl
 entity counters_8_top is
     port (
         clk : in STD_LOGIC;
@@ -26,13 +25,11 @@ entity counters_8_top is
         led : out STD_LOGIC_VECTOR (15 downto 0));
 end counters_8_top;
 
-architecture Behavioral of counters_8_top is
-
+architecture archi of counters_8_top is
     signal counter_out : integer;
     signal counter_reg : unsigned(31 downto 0);
     signal led_out_reg : std_logic_vector(31 downto 0);
 begin
-
     u_counter : entity work.counters_8
         --generic map(MAX => 2**31-1)
         generic map(MAX => 2**30)
@@ -46,7 +43,7 @@ begin
     led_out_reg <= std_logic_vector(counter_reg);
     led <= led_out_reg(31 downto 16);
 
-end Behavioral;
+end archi;
 ```
 
 Problems:
@@ -58,8 +55,7 @@ The process block drives the LED output register and satisfies the timing expect
  - the process synchronized to clock signal should only have the clock signal in the sensitivity list
  - Statements within a process block occur sequentially (signal updates occur only at the end of the process though).
 
-
-```
+```vhdl
     clk_proc: process(clk)
     begin
         if rising_edge(clk)
@@ -71,7 +67,7 @@ The process block drives the LED output register and satisfies the timing expect
 
 The entity definition includes a GENERIC to establish the counter width and related register sizes:
 
-```
+```vhdl
 entity counters_8_top is
     generic (
         CNTR_BITS : integer := 30;
