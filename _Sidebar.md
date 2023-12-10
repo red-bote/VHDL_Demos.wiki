@@ -2,17 +2,17 @@
 - [[Home]]
 
 ## Project Setup
-- [[New-Vivado-Project-Setup]]
-- [[VHDL_testbench]]
+- [[New Vivado Project Setup|New-Vivado-Project-Setup]]
+- [[VHDL Testbench|VHDL_testbench]]
 
 ## Basic Demos
-- [[Up_Counter]]
-- [[ROM_Array]]
-- [[Seven_Segment_Display]]
+- [[Up Counter|Up_Counter]]
+- [[ROM Array|ROM_Array]]
+- [[Seven Segment Display|Seven_Segment_Display]]
 
-## VGA Demos
-- [[VGA_sync]]
-- [[VGA_ROM]]
-- [[VGA_image]]
-- [[VGA_file]]
-- [[VGA_bmp_gen]]
+## VGA Display
+- [[VGA Sync|VGA_sync]]
+- [[VGA ROM|VGA_ROM]]
+- [[VGA Test Image|VGA_image]]
+- [[VGA Read File|VGA_file]]
+- [[VGA Bitmap Image|VGA_bmp_gen]]
