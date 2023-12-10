@@ -53,5 +53,4 @@ begin
     led(15 downto 0) <= ram_data(15 downto 0);
 ```
 
-[Next](docs/ssd/Readme.md)
-
+[[Next|Seven_Segment_Display]]
