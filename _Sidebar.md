@@ -13,7 +13,6 @@
 ## VGA Demos
 - [[VGA_sync]]
 - [[VGA_ROM]]
-- [[VGA_file]]
 - [[VGA_image]]
+- [[VGA_file]]
 - [[VGA_bmp_gen]]
-
