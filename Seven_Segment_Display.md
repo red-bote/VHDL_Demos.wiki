@@ -18,7 +18,7 @@ Be sure to uncomment `use IEEE.NUMERIC_STD.ALL;` to allow using _unsigned_ signa
 
 In the .xdc, _clk_, _seg_, and _an_ signal constraint definitions should be uncommented. Port definitions for _an_ and _seg_ signals in the top-level entity are:
 
-```
+```vhdl
            an : out STD_LOGIC_VECTOR (3 downto 0);
            seg : out STD_LOGIC_VECTOR (6 downto 0);
 ```
@@ -29,7 +29,7 @@ To display a 16-bit counter is straightforward, with each 4-bit nibble of the co
 
 In the following VHDL code, a lookup table is implemented in the segment decoder process that takes the selected 4-bit digit_bits and outputs the set of bits to be applied to the _seg_ pins:
 
-```
+```vhdl
     seg_decode_p : process (digit_bits)
     begin
         case digit_bits is
@@ -56,9 +56,8 @@ In the following VHDL code, a lookup table is implemented in the segment decoder
 
 In the following architecture definition, the lookup-table is implemented by importing and modifying _rams_21c_:
 
-
-```
-architecture Behavioral of ssd_top is
+```vhdl
+architecture archi of ssd_top is
     signal counter_out : integer range 0 to 2**CNTR_BITS-1;
     signal counter_reg : std_logic_vector(15 downto 0);
     signal digit_sel : std_logic_vector(2 downto 0); -- 3 bits, to be compatible with q_decoder
@@ -66,7 +65,6 @@ architecture Behavioral of ssd_top is
     signal ram_data : std_logic_vector(7 downto 0);
     signal decoder_out : std_logic_vector(7 downto 0);
 begin
-
     u_counter : entity work.counters_8
         generic map(MAX => 2 ** CNTR_BITS)
         port map(
@@ -88,14 +86,14 @@ begin
     end process dig_sel_p;
 
     -- digit selection
-    digits_p : process (digit_sel, counter_reg)
+    p_digits : process (digit_sel, counter_reg)
     begin
         if    (digit_sel = "000") then digit_bits <= counter_reg(3 downto 0);
         elsif (digit_sel = "001") then digit_bits <= counter_reg(7 downto 4);
         elsif (digit_sel = "010") then digit_bits <= counter_reg(11 downto 8);
         else                           digit_bits <= counter_reg(15 downto 12);
         end if;
-    end process digits_p;
+    end process p_digits;
 
     -- segment lookup table
     u_rom : entity work.rams_21c
@@ -108,23 +106,21 @@ begin
     seg <= ram_data(6 downto 0);
 
     -- anode selection is low 4-bits of the 1-8 decoder
-    q_decoder : entity work.decoders_2
+    u_decoder : entity work.decoders_2
         port map(
             sel => digit_sel,
             res => decoder_out
         );
     an <= decoder_out(3 downto 0);
 
-end Behavioral;
 ```
-
 
 ROM initialization from external data file
 
 Import rams_20c.vhd into project from XST examples. Copyy rams_20c.data to the same directory.
 With no modification to rams_20c.vhd, the following signals are defined for data and address connections to the RAM:
 
-```
+```vhdl
     signal ram_data_out : std_logic_vector (31 downto 0);
     signal ram_address : std_logic_vector (5 downto 0);
 ```
@@ -152,7 +148,7 @@ The RAM data file is populated to initialize the 64-word RAM with 32-bit wide da
 
 The rams_20c instance drives the segment signals in an equivalent manner to the previous lookup-table implementations:
 
-```
+```vhdl
     ram_address(5 downto 4) <= (others => '0');
     ram_address(3 downto 0) <= digit_bits;
 
