@@ -8,7 +8,7 @@ In this demo, *rams_20c* from "xstug" examples is modified for loading image dat
 
 The updated architecture has an instance of *rams_20c* with new signals defined to connect its ports. It is used as a ROM so _we_ and _din_ are terminated with 0. *ram_addr* is driven from *vga_row*, illustrating a VHDL _integer_ type converted to a *std_logic_vector* through the `unsigned` macro. The VGA outputs are driven from *ram_dout*.  
 
-```
+```vhdl
 architecture archi of vga_top is
     signal clk_count : std_logic_vector(3 downto 0);
     signal clk_vga : std_logic;
