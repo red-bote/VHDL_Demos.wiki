@@ -98,7 +98,8 @@ END behavior;
 
 The test image is create with regular patterns of vertical stripes that can be identified in the simulation waveform. 
 
-![Heroku Dyno Overview](assets/images/infrastructure/heroku-dyno.png)
+![Heroku Dyno Overview](images/1WJAEZ.bmp)
+
 <p>
 <img align="center" width="128" height="64" src="https://github.com/red-bote/VHDL_Demos/wiki/images/1WJAEZ.bmp">
 <p>
