@@ -95,31 +95,31 @@ BEGIN
 END behavior;
 ```
 
-The test image is setup so that the data can be identified in the simulator window. The first column is off-red, followed by 3 pixels of white, then red green and blue stripes of 8 pixels each. 
+The test image is create with regular patterns of vertical stripes that can be identified in the simulation waveform. 
 
 <p>
-
 <img align="center" width="128" height="64" src="https://github.com/red-bote/VHDL_Demos/wiki/images/1WJAEZ.bmp">
-
 <p>
 
-The screenshot below illustrates in simulation why the visible image is off by 1 pixel per column. *pix_data* is delayed 1 clock behind the corresponding *pix_address* which means that syncing the image to column 0 is incorrect. What is seen on the screen is the pixel from ROM address 0x00 appears in both scan column 0 and column 1, followed by 3 columns of white, then the red stripe and so on.
+The screenshot below illustrates in simulation that the visible image is off by 1 pixel per column and that syncing the image to column 0 is incorrect. *pix_data* is delayed 1 clock behind the corresponding *pix_address*. As seen on the screen, the pixel data from ROM address 0x00 appears in both scan column 0 and column 1. 
+<p>
+<img src="https://github.com/red-bote/VHDL_Demos/wiki/images/a8RSXd.png">
+<p>
 
-<img align="center" width="1560" height="364" src="images/a8RSXd.png">
+The image displayed is visibly affected on the right side, after the 3 pixel columns of white, the violet pixel from ROM address 0x31 doesn't clock out of the ROM until column 32 is scanned.
+<p>
+<img src="https://github.com/red-bote/VHDL_Demos/wiki/images/53cvKz.png">
+<p>
 
+The following waveforms demonstrate the addition of the register *column_r*, providing the value of _column_ delayed by 1 clock. If the image display is synchronized with *column_r* the data clocked out of the ROM will align with the intended scan column on the screen. 
+<p>
+<img src="https://github.com/red-bote/VHDL_Demos/wiki/images/1L8xac.png">
+<p>
 
-The image displayed is affected on the right side, after the 3 pixel columns of white, the violet pixel at ROM address 0x31 doesn't clock out of the ROM until actually column 32 is scanned.
-
-<img align="center" width="952" height="262" src="images/53cvKz.png">
-
-*pix_data* is synchronized to *column_r* in the following simulation waveforms.
-
-<img align="center" width="952" height="262" src="images/1L8xac.png">
-
-column_r {29..31}
-
-<img align="center" width="952" height="262" src="images/KmWMlH.png">
-
+This waveform shows that the *pix_data* also aligns with *column_r* at the end of the scanline, so that the right side of the displayed image will not be clipped.
+<p>
+<img src="https://github.com/red-bote/VHDL_Demos/wiki/images/KmWMlH.png">
+<p>
 
 Note the simulation waveforms indicate that from reset, the *disp_ena* signal is not on until the first rising edge of *pixel_clk*. However on subsequent lines, rising edge of *disp_ena* will coincide with column=0.
 
