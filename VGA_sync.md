@@ -14,16 +14,21 @@ The Basys3 design provides for 12-bit color to drive the VGA output, that is, 4-
 
 The new project will require the following output pins defined. Note about case of port names: VHDL is not case sensitive. However, it seems that the Port Names must match the case of the pin labels given in the constraints (.xdc) file. 
 
-    | Port Name  | Direction  | Bus     | MSB  | LSB  |
-    | :--------- | :-------:  | :---:   | :--: | :--: |
-    | clk        | in         |         |      |      |
-    | reset      | in         |         |      |  0   |
-    | sw         | in         | Checked | 15   |  0   |
-    | Hsync      | out        | Checked | 15   |  0   |
-    | Vsync      | out        | Checked | 15   |  0   |
-    | vgaRed     | out        | Checked | 3    |  0   |
-    | vgaGreen   | out        | Checked | 3    |  0   |
-    | vgaBlue    | out        | Checked | 3    |  0   |
+| Tables        | Are           | Cool  |
+| ------------- |:-------------:| -----:|
+| col 3 is      | right-aligned | $1600 |
+| col 2 is      | centered      |   $12 |
+| zebra stripes | are neat      |    $1 |
+    | Port Name  | Direction  | Bus     | MSB | LSB  
+    | ---------- |:----------:| ------- |:---:| :---: 
+    | clk        | in         |         |     |      
+    | reset      | in         |         |     |  0   
+    | sw         | in         | Checked | 15  |  0   
+    | Hsync      | out        | Checked | 15  |  0   
+    | Vsync      | out        | Checked | 15  |  0   
+    | vgaRed     | out        | Checked | 3   |  0   
+    | vgaGreen   | out        | Checked | 3   |  0   
+    | vgaBlue    | out        | Checked | 3   |  0   
 
 Uncomment the pin definitions in the Basys3 constraints (.xdc) file. The Basys3 doesn't really have a spare input that can be dedicated to reset but it's nice to have a reset button. In these examples the center button _btnC_ is mapped to the top-level reset port:
 
