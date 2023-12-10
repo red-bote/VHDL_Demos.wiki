@@ -2,6 +2,7 @@
 - [[Home]]
 
 ## Project Setup
+- [[New-Vivado-Project-Setup]]
 - [[VHDL_testbench]]
 
 ## Basic Demos
