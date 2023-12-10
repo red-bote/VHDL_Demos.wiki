@@ -20,7 +20,7 @@ end CRTC;
 
 The VGA controller will reside inside the CRTC architecture, which also has a few signals defined for interconnection of the components:
 
-```
+```vhdl
 architecture archi of CRTC is
     signal vga_col : integer;
     signal vga_row : integer;
