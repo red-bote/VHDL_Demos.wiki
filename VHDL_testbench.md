@@ -1,6 +1,10 @@
 # VHDL Testbench and Counters Demo
 
-This demo presents a simple example of a VHDL test bench. In a [new Vivado project](https://github.com/red-bote/VHDL_Demos/wiki):
+This demo presents a simple example of a VHDL design with a basic test bench (simulation environment).
+
+Several demos on this site make use of the example code made available from Xilinx in accompaniment to [XST User Guide for Virtex-6, Spartan-6, and 7 Series Devices UG687](https://docs.xilinx.com/v/u/en-US/xst_v6s6). UG687 was written in support of Xilinx ISE (previous generation FPGA tool-suite), and those devices may be out of production, but the information and code examples still seem to be useful overall. Unfortunately there is apparently no longer an official direct link to the *XSTUG Examples* archive, but it may still be posted [in the AMD Xilinx support forum](https://support.xilinx.com/s/question/0D52E00006hpNo9SAE/xstugexamples-disappeared?language=en_US). Alternatively, the *XSTUG Examples* files have been made available [on github](https://github.com/thomasrussellmurphy/xilinx_xstug_examples)
+
+In a [[new Vivado project|New-Vivado-Project-Setup]]:
 
 - Create new top-level *counters_top*
 - Add Files *counters_1.vhd* from "xstug_examples"
