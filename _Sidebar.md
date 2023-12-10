@@ -8,7 +8,6 @@
 - [[Up_Counter]]
 - [[ROM_Array]]
 - [[Seven_Segment_Display]]
-...
 
 ## VGA Demos
 - [[VGA_sync]]
