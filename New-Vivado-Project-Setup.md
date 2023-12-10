@@ -35,7 +35,7 @@ Inside the project open _top.vhd_
 
 The entity should have the following port definition:
 
-```
+```vhdl
 ENTITY top IS
 	PORT (
 		clk : IN STD_LOGIC;
@@ -47,7 +47,7 @@ END top;
 
 The LEDs are connected directly to the switches, allowing the switch states to update continuously.
 
-```
+```vhdl
 begin
 
     led <= sw; -- LEDs connected directly to switches
