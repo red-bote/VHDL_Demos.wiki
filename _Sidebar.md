@@ -1,5 +1,7 @@
 # Table of Contents
 - [[Home]]
+<!---  MediaWiki syntax 
+https://docs.github.com/en/communities/documenting-your-project-with-wikis/editing-wiki-content --->
 
 ## Project Setup
 - [[New Vivado Project Setup|New-Vivado-Project-Setup]]
