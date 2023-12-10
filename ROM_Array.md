@@ -18,13 +18,12 @@ The example drives the address input of _rams_21c_ from output _Q_ of _counters_
 
 _rams_21c_ actually describes a read-only-memory realized as a VHDL array that implements a lookup table. Here the data from the ROM is used to drive patterns onto the LEDs.
 
-```
-architecture Behavioral of rams_top is
+```vhdl
+architecture archi of rams_top is
     signal counter_out : integer range 0 to 2**CNTR_BITS-1;
     signal ram_address : std_logic_vector(5 downto 0);
     signal ram_data : std_logic_vector(19 downto 0);
 begin
-
     u_counter : entity work.counters_8
         generic map(MAX => 2 ** CNTR_BITS)
         port map(
