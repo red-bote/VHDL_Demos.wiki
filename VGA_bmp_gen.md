@@ -20,7 +20,8 @@ The following command reads the bitmap file, skips the header and dumps the imag
 
 ```
 
-dd if=rgb.bmp bs=1 skip=70 | xxd -b -c 4  | cut -c11-45 | sed 's/\ //g' > vga_bitmap.srcs/sources_1/imports/rams/rams_20c.data
+dd if=rgb.bmp bs=1 skip=70 | xxd -b -c 4  | cut -c11-45 | sed 's/\ //g' \
+                             > vga_bitmap.srcs/sources_1/imports/rams/rams_20c.data
 
 $ head  vga_bitmap.srcs/sources_1/imports/rams/rams_20c.data
 11111111111111111111111100000000
