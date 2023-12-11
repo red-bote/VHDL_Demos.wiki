@@ -4,13 +4,11 @@ This page presents a demo of a VHDL counter from the [Xilinx XST User Guide UG68
 
 You can [clone a github repo](https://github.com/thomasrussellmurphy/xilinx_xstug_examples) to obtain the code files for the [Xilinx XST Examples](https://support.xilinx.com/s/question/0D52E00006hpNo9SAE/xstugexamples-disappeared?language=en_US)
 
-Create a [[new Vivado project|New-Vivado-Project-Setup]]
+Create a [[new Vivado project|New-Vivado-Project-Setup]]. In the generated top file, uncomment `use IEEE.NUMERIC_STD.ALL;` to use the VHDL _unsigned_ type.
 
 Add Sources, Add Files and browse to *xstug_examples/HDL_Coding_Techniques/counters/counters_8.vhd*
 
 The *counters_8* component implements output Q as unsigned. The range (MAX) is not necessarily limited to power-of-2 but positive limit is 2^31-1.
-
-Be sure to uncomment `use IEEE.NUMERIC_STD.ALL;` to use _unsigned_ type.
 
 In the example, *u_counter* is an entity instantiation, which avoids having to make a copy of the component declaration.
 
@@ -51,7 +49,7 @@ Problems:
 The process block drives the LED output register and satisfies the timing expectation of the synthesis tool.
  - the process is triggered when any of the signals in the sensitivity list change
  - the process synchronized to clock signal should only have the clock signal in the sensitivity list
- - Statements within a process block occur sequentially (signal updates occur only at the end of the process though).
+ - statements within a process block occur sequentially (signal updates occur only at the end of the process though)
 
 ```vhdl
     clk_proc: process(clk)
