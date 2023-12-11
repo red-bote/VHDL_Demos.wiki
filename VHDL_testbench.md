@@ -45,7 +45,7 @@ Open *counters_tb* from within Project Manager, under Simulation Sources.
 [[images/XAlnWZ.png|alt="test bench"]]
 
 
-The following architecture example illustrates the simple test bench in it's most basic form. It instantiates the device-under-test and generates signals to drive the *clk* and *reset* input ports. Unused outputs are mapped to the VHDL reserved word _open_. The clock period of 10ns signifies the 100Mhz system clock on the Basys3.
+The following architecture example illustrates the simple test bench in it's most basic form. It instantiates the device-under-test and generates signals to drive the *clk* and *reset* input ports. Unused outputs are mapped to the VHDL reserved word _open_. The clock period of 10 ns signifies the 100 Mhz system clock on the Basys3.
 
 ```vhdl
 architecture testbench of counters_tb is
