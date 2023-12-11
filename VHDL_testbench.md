@@ -24,7 +24,7 @@ begin
     port map (
         C => clk,
         CLR => reset,
-        Q => count_q0
+        Q => count_n0
         );
 end archi;
 ```
@@ -77,10 +77,10 @@ From Run Simulation menu, select Run Behavioral Simulation.
 Add signals to the waveform trace: 
  - expand *dut* in the _Scope_ tab
  - right click signals from the _Objects_ tab and select _Add to Wave Window_
- - expand count_0 to add the individual bits from the *std_logic_vector*
+ - expand count_n0 to add the individual bits from the *std_logic_vector*
  - Right-click Run Simulation and select Relaunch Simulation, or click the Relaunch Simulation icon in the main toolbar.
  - Click _Zoom Fit_ to fit the entire trace into the waveform viewer
- - Zoom to inspect the clock signal and verify the clock period is 10ns
+ - Zoom to inspect the clock signal and verify the clock period is 10 ns
 
 Close the simulation and select Save to add *counters_tb_behav.wcfg* to the project.
 
