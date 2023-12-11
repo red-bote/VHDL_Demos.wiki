@@ -3,11 +3,12 @@
 Download Xilinx XST Examples:
 _https://support.xilinx.com/s/question/0D52E00006hpNo9SAE/xstugexamples-disappeared?language=en_US_
 
-The referring document for the example code is [XST User Guide for Virtex-6, Spartan-6, and 7 Series Devices UG687](https://docs.xilinx.com/v/u/en-US/xst_v6s6)
+This page presents a demo of a VHDL counter from the [Xilinx XST User Guide UG687](https://docs.xilinx.com/v/u/en-US/xst_v6s6)
 
-Follow the instructions in the [setup guide](../intro/Readme.md) to create a new Vivado project or use the project created in that tutorial.
+[on github](https://github.com/thomasrussellmurphy/xilinx_xstug_examples)
+Create a [[new Vivado project|New-Vivado-Project-Setup]]
 
-Add Sources, Add Files and browse to _xstug_examples/HDL_Coding_Techniques/counters/counters_8.vhd_
+Add Sources, Add Files and browse to *xstug_examples/HDL_Coding_Techniques/counters/counters_8.vhd*
 
 
 Entity instantiation avoids having to make a copy of the component declaration.
