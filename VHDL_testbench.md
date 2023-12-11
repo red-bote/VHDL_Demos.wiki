@@ -37,9 +37,13 @@ These steps create a VHDL file that integrates the VHDL circuit design into the 
 - In Create Source File, enter e.g. *counters_tb* as file name
 - Test benches have no external ports so just hit OK in Module Definition to finish creating the file
 
+<img align="center" src="https://github.com/red-bote/VHDL_Demos/blob/main/docs/images/AnsxPV.png">
+<p>
+
 Open *counters_tb* from within Project Manager, under Simulation Sources.
 
-<img align="center" width="430" height="304" src="images/XAlnWZ.png">
+[[images/XAlnWZ.png|alt="test bench"]]
+
 
 The following architecture example illustrates the simple test bench in it's most basic form. It instantiates the device-under-test and generates signals to drive the *clk* and *reset* input ports. Unused outputs are mapped to the VHDL reserved word _open_. The clock period of 10ns signifies the 100Mhz system clock on the Basys3.
 
@@ -64,7 +68,13 @@ With the DUT instantiated, *Simulation_Sources* will be refreshed to portray *co
 
 ## Run Behavioral Simulation
 
-From Run Simulation menu, select Run Behavioral Simulation. Add signals to the waveform trace: 
+From Run Simulation menu, select Run Behavioral Simulation. 
+
+
+<img align="center" src="https://github.com/red-bote/VHDL_Demos/raw/main/docs/images/eblflb.png">
+<p>
+
+Add signals to the waveform trace: 
  - expand *dut* in the _Scope_ tab
  - right click signals from the _Objects_ tab and select _Add to Wave Window_
  - expand count_0 to add the individual bits from the *std_logic_vector*
