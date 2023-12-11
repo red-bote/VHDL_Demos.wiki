@@ -1,21 +1,18 @@
 # counters_8 Example
 
-Download Xilinx XST Examples:
-_https://support.xilinx.com/s/question/0D52E00006hpNo9SAE/xstugexamples-disappeared?language=en_US_
-
 This page presents a demo of a VHDL counter from the [Xilinx XST User Guide UG687](https://docs.xilinx.com/v/u/en-US/xst_v6s6)
 
-[on github](https://github.com/thomasrussellmurphy/xilinx_xstug_examples)
+You can [clone a github repo](https://github.com/thomasrussellmurphy/xilinx_xstug_examples) to obtain the code files for the [Xilinx XST Examples](https://support.xilinx.com/s/question/0D52E00006hpNo9SAE/xstugexamples-disappeared?language=en_US)
+
 Create a [[new Vivado project|New-Vivado-Project-Setup]]
 
 Add Sources, Add Files and browse to *xstug_examples/HDL_Coding_Techniques/counters/counters_8.vhd*
 
-
-Entity instantiation avoids having to make a copy of the component declaration.
-
-The _counters_8_ component implements output Q as unsigned. The range (MAX) is not necessarily limited to power-of-2 but positive limit is 2^31-1.
+The *counters_8* component implements output Q as unsigned. The range (MAX) is not necessarily limited to power-of-2 but positive limit is 2^31-1.
 
 Be sure to uncomment `use IEEE.NUMERIC_STD.ALL;` to use _unsigned_ type.
+
+In the example, *u_counter* is an entity instantiation, which avoids having to make a copy of the component declaration.
 
 ```vhdl
 entity counters_8_top is
