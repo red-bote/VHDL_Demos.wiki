@@ -4,7 +4,7 @@ This page presents a demo of a VHDL counter from the [Xilinx XST User Guide UG68
 
 You can [clone a github repo](https://github.com/thomasrussellmurphy/xilinx_xstug_examples) to obtain the code files for the [Xilinx XST Examples](https://support.xilinx.com/s/question/0D52E00006hpNo9SAE/xstugexamples-disappeared?language=en_US)
 
-Create a [[new Vivado project|New-Vivado-Project-Setup]]. In the generated top file, uncomment `use IEEE.NUMERIC_STD.ALL;` to use the VHDL _unsigned_ type.
+Create a [[new Vivado project|New-Vivado-Project-Setup]]. In the generated top file, uncomment `use IEEE.NUMERIC_STD.ALL;` to make the VHDL _unsigned_ type available.
 
 Add Sources, Add Files and browse to *xstug_examples/HDL_Coding_Techniques/counters/counters_8.vhd*
 
