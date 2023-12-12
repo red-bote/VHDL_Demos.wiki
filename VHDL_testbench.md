@@ -33,6 +33,8 @@ end archi;
 
 These steps create a VHDL file that integrates the VHDL circuit design into the simulation environment.
 
+[[images/new_prj/MIpewL.png|alt="test bench"]]
+
 - In Add Sources dialog, select _Add or create simulation sources_
 - In Create Source File, enter e.g. *counters_tb* as file name
 - Test benches have no external ports so just hit OK in Module Definition to finish creating the file
