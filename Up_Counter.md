@@ -12,6 +12,7 @@ Add Sources, Add Files and browse to *xstug_examples/HDL_Coding_Techniques/count
 [[images/new_prj/B1ayWb.png]]
 </p>
 
+images/new_prj/7iSmc1.png
 
 The *counters_8* component implements output Q as unsigned. The range (MAX) is not necessarily limited to power-of-2 but positive limit is 2^31-1.
 
