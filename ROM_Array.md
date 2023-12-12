@@ -1,22 +1,19 @@
 # rams_21c Example
 
-Download Xilinx XST Examples:
-_https://support.xilinx.com/s/question/0D52E00006hpNo9SAE/xstugexamples-disappeared?language=en_US_
+This page introduces a VHDL Block RAM example from the [Xilinx XST User Guide UG687](https://docs.xilinx.com/v/u/en-US/xst_v6s6). 
 
-The referring document for the example code is [XST User Guide for Virtex-6, Spartan-6, and 7 Series Devices UG687](https://docs.xilinx.com/v/u/en-US/xst_v6s6)
+You can [clone a github repo](https://github.com/thomasrussellmurphy/xilinx_xstug_examples) to obtain the code files for the [Xilinx XST Examples](https://support.xilinx.com/s/question/0D52E00006hpNo9SAE/xstugexamples-disappeared?language=en_US).
 
-Follow the instructions in the [setup guide](../intro/Readme.md) to create a new Vivado project or use the project created in that tutorial.
+In a [[new Vivado project|New-Vivado-Project-Setup]], uncomment `use IEEE.NUMERIC_STD.ALL;` in the generated top file to make the VHDL _unsigned_ type available.
 
-Add Sources, Add Files and browse to _xstug_examples/HDL_Coding_Techniques/counters/counters_8.vhd_
+Add Sources, Add Files and browse to *xstug_examples/HDL_Coding_Techniques/counters/counters_8.vhd*
 
-Add Sources, Add Files and browse to _xstug_examples/HDL_Coding_Techniques/rams/rams_21c.vhd_
+Add Sources, Add Files and browse to *xstug_examples/HDL_Coding_Techniques/rams/rams_21c.vhd*
 
 
-Be sure to uncomment `use IEEE.NUMERIC_STD.ALL;` to allow using _unsigned_ signals.
+*rams_21c* describes a read-only-memory realized as a VHDL array that implements a lookup table. In the code below, the address input of *rams_21c* is driven from output _Q_ of the counter. 
 
-The example drives the address input of _rams_21c_ from output _Q_ of _counters_8_.
-
-_rams_21c_ actually describes a read-only-memory realized as a VHDL array that implements a lookup table. Here the data from the ROM is used to drive patterns onto the LEDs.
+The data from the ROM is used to drive patterns onto the LEDs.
 
 ```vhdl
 architecture archi of rams_top is
