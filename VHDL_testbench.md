@@ -6,9 +6,9 @@ Several demos on this site make use of the example code made available from Xili
 
 In a [[new Vivado project|New-Vivado-Project-Setup]]:
 
-- Create new top-level *counters_top*
-- Add Files *counters_1.vhd* from "xstug_examples"
-- Add _Basys3.xdc_ constraints file
+- create new top-level *counters_top*
+- add Files *counters_1.vhd* from "xstug_examples"
+- add _Basys3.xdc_ constraints file
 - I/O Port Definitions _clk_, _reset_, _led_
 
 
@@ -35,9 +35,10 @@ These steps create a VHDL file that integrates the VHDL circuit design into the 
 
 [[images/new_prj/MIpewL.png|alt="test bench"]]
 
-- In Add Sources dialog, select _Add or create simulation sources_
-- In Create Source File, enter e.g. *counters_tb* as file name
-- Test benches have no external ports so just hit OK in Module Definition to finish creating the file
+- in _Add Sources_ dialog, select _Add or create simulation sources_
+- in _Add or Create Simulation Sources_ dialog, click _Create File_ 
+- in _Create Source File_, enter a suitable file name for the test-bench file e.g. *project_name_tb*
+- test benches have no external ports so just hit OK in _Module Definition_ to finish creating the file
 
 <img align="center" src="https://github.com/red-bote/VHDL_Demos/blob/main/docs/images/AnsxPV.png">
 <p>
