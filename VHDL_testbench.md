@@ -18,7 +18,7 @@ The following architecture example instantiates a counter from *counters_1.vhd* 
 
 ```vhdl
 architecture archi of counters_top is
-    signal count_q0 : std_logic_vector (3 downto 0);
+    signal count_n0 : std_logic_vector (3 downto 0);
 begin
     u_counter0 : entity work.counters_1
     port map (
@@ -43,7 +43,7 @@ These steps create a VHDL file that integrates the VHDL circuit design into the 
 <img align="center" src="https://github.com/red-bote/VHDL_Demos/blob/main/docs/images/AnsxPV.png">
 <p>
 
-Open *counters_tb* from within Project Manager, under Simulation Sources.
+Open *counters_tb* from within PROJECT MANAGER, under Simulation Sources.
 
 [[images/XAlnWZ.png|alt="test bench"]]
 
@@ -71,8 +71,7 @@ With the DUT instantiated, *Simulation_Sources* will be refreshed to portray *co
 
 ## Run Behavioral Simulation
 
-From Run Simulation menu, select Run Behavioral Simulation. 
-
+From _Run Simulation_ menu, select _Run Behavioral Simulation_. 
 
 <img align="center" src="https://github.com/red-bote/VHDL_Demos/raw/main/docs/images/eblflb.png">
 <p>
@@ -81,11 +80,11 @@ Add signals to the waveform trace:
  - expand *dut* in the _Scope_ tab
  - right click signals from the _Objects_ tab and select _Add to Wave Window_
  - expand *count_n0* to add the individual bits from the *std_logic_vector*
- - Right-click Run Simulation and select Relaunch Simulation, or click the Relaunch Simulation icon in the main toolbar.
- - Click _Zoom Fit_ to fit the entire trace into the waveform viewer
- - Zoom to inspect the clock signal and verify the clock period is 10 ns
+ - right-click _Run Simulation_ and select _Relaunch Simulation_, or click the _Relaunch Simulation_ icon in the main toolbar
+ - click _Zoom Fit_ to fit the entire trace into the waveform viewer
+ - zoom to inspect the clock signal and verify the clock period is 10 ns
 
-Close the simulation and select Save to add *counters_tb_behav.wcfg* to the project.
+Close the simulation and select _Save_ to add *counters_tb_behav.wcfg* to the project.
 
 ## Counters Circuit
 
@@ -107,57 +106,6 @@ set_property -dict { PACKAGE_PIN E19   IOSTANDARD LVCMOS33 } [get_ports {led[15]
 set_property -dict { PACKAGE_PIN U18   IOSTANDARD LVCMOS33 } [get_ports reset]
 #set_property -dict { PACKAGE_PIN U18   IOSTANDARD LVCMOS33 } [get_ports btnC]
 
-```
-
-In this example, a series of 4-bit counters are cascaded together to create counts or word sizes wider than 4 bits. 
-
-```vhdl
-    u_counter0 : entity work.counters_1
-    port map (
-        C => clk,
-        CLR => reset,
-        Q => count_n0
-        );
-
-    u_counter1 : entity work.counters_1
-    port map (
-        C => count_n0(3), -- clocked from highest-bit of q_counter0
-        CLR => reset,
-        Q => count_n1
-        );
-.
-.
-.
-    u_counter6 : entity work.counters_1
-    port map (
-        C => count_n5(3),
-        CLR => reset,
-        Q => count_n6
-        );
-
-    u_counter7 : entity work.counters_1
-    port map (
-        C => count_n6(3),
-        CLR => reset,
-        Q => count_n7
-        );
-
-    -- Form a 32-bit signal bus, but the tool will actually optimize the 
-    -- circuit run time logic to drive the LEDs directly from the counters from
-    -- which they are logically connected.
-    count32(31 downto 28) <= count_n7;
-    count32(27 downto 24) <= count_n6;
-    count32(23 downto 20) <= count_n5;
-    count32(19 downto 16) <= count_n4;
-    count32(15 downto 12) <= count_n3;
-    count32(11 downto 8) <= count_n2;
-    count32(7 downto 4) <= count_n1;
-    count32(3 downto 0) <= count_n0;
---    led(15 downto 12) <= count_n7;
---    led(11 downto 8) <= count_n6;
---    led(7 downto 4) <= count_n5;
---    led(3 downto 0) <= count_n4;
-    led <= count32(31 downto 16);
 ```
 
 [[Next|Up_Counter]]
