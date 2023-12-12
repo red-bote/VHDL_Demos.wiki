@@ -86,26 +86,5 @@ Add signals to the waveform trace:
 
 Close the simulation and select _Save_ to add *counters_tb_behav.wcfg* to the project.
 
-## Counters Circuit
-
-The pin definitions in the constraints file are required in order to implement a circuit. The external reset signal is assigned to the center button on the Basys3 board (_btnC_).
-
-```
-# Clock signal
-set_property -dict { PACKAGE_PIN W5   IOSTANDARD LVCMOS33 } [get_ports clk]
-create_clock -add -name sys_clk_pin -period 10.00 -waveform {0 5} [get_ports clk]
-
-# LEDs
-set_property -dict { PACKAGE_PIN U16   IOSTANDARD LVCMOS33 } [get_ports {led[0]}]
-set_property -dict { PACKAGE_PIN E19   IOSTANDARD LVCMOS33 } [get_ports {led[1]}]
-.
-.
-set_property -dict { PACKAGE_PIN E19   IOSTANDARD LVCMOS33 } [get_ports {led[15]}]
-
-# Buttons
-set_property -dict { PACKAGE_PIN U18   IOSTANDARD LVCMOS33 } [get_ports reset]
-#set_property -dict { PACKAGE_PIN U18   IOSTANDARD LVCMOS33 } [get_ports btnC]
-
-```
 
 [[Next|Up_Counter]]
