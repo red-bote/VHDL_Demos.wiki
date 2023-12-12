@@ -36,15 +36,19 @@ Define Module
  - The Architecture name can be modified as desired, or left as the default _Behavioral_
  - Enter I/O Port Definitions 
 
-DbZS3r.png
-    | Port Name  | Direction  | Bus     | MSB  | LSB  |
-    | :--------- | :-------:  | :---:   | :--: | :--: |
-    | clk        | in         |         |      |      |
-    | sw         | in         | Checked | 15   |  0   |
-    | led        | out        | Checked | 15   |  0   |
-
+  | Port Name  | Direction  | Bus     | MSB  | LSB  |
+  | :--------- | :-------:  | :---:   | :--: | :--: |
+  | clk        | in         |         |      |      |
+  | reset      | in         |         |      |      |
+  | sw         | in         | Checked | 15   |  0   |
+  | led        | out        | Checked | 15   |  0   |
 
 Note about case of port names: VHDL is not case sensitive. However, it seems that the Port Names must match the case of the pin labels given in the constraints (.xdc) file.
+
+<p align="center">
+[[images/new_prj/DbZS3r.png|alt="Module definition"|width=708px|height=547px]]
+</p>
+
 
 Inside the project open _top.vhd_
 
@@ -60,31 +64,53 @@ ENTITY top IS
 END top;
 ```
 
-The LEDs are connected directly to the switches, allowing the switch states to update continuously.
+In the architecture block below, the LEDs are connected directly to the switches, allowing the switch states to update continuously.
 
 ```vhdl
+architecture whatever of rtl_proj_top is
+
 begin
 
     led <= sw; -- LEDs connected directly to switches
 
-end Behavioral;
+end whatever;
 ```
 
-Configure Constraints for the Basys3 Board
+In order to implement the design and program it to the FPGA, it will be necessary to finish setting up the constraints file for the Basys3 Board
  - Inside the project open _Basys3-Master.xdc_
- - Uncomment the lines under Clock signal, Switches, LEDs (line in the .xdc file are commented with __#__ character)
+ - uncomment the lines under Clock signal, Switches, LEDs (line in the .xdc file are commented with __#__ character)
  - Tip: highlight a series of lines, right-click and select "Toggle Line Comments" (or Ctrl+'/')
 
-Program the FPGA 
-- Generate Bitstream
-- Open Hardware Manager
-- Open Target
-- Program Device
+```
+# Clock signal
+set_property -dict { PACKAGE_PIN W5   IOSTANDARD LVCMOS33 } [get_ports clk]
+create_clock -add -name sys_clk_pin -period 10.00 -waveform {0 5} [get_ports clk]
 
-Additional notes on working with the hardware within a Virtual Box VM:
-- Don't forget to select the USB device under Virtual Box USB device menu after connecting Basys3 to USB port.
-- Hardware Manager errors may be avoided by closing HM after each programming session.
-- Avoid switching out of the VM back to the Host, as HM may not be able to connect to target again other than rebooting the VM.
+# Switches
+set_property -dict { PACKAGE_PIN V17   IOSTANDARD LVCMOS33 } [get_ports {sw[0]}]
+set_property -dict { PACKAGE_PIN V16   IOSTANDARD LVCMOS33 } [get_ports {sw[1]}]
+.
+.
+set_property -dict { PACKAGE_PIN R2    IOSTANDARD LVCMOS33 } [get_ports {sw[15]}]
+
+# LEDs
+set_property -dict { PACKAGE_PIN U16   IOSTANDARD LVCMOS33 } [get_ports {led[0]}]
+set_property -dict { PACKAGE_PIN E19   IOSTANDARD LVCMOS33 } [get_ports {led[1]}]
+.
+.
+set_property -dict { PACKAGE_PIN L1    IOSTANDARD LVCMOS33 } [get_ports {led[15]}]
+```
+
+To program the FPGA: 
+- under **PROGRAM AND DEBUG**, run _Generate Bitstream_
+- select _Open Hardware Manager_
+- select _Open Target_
+- select _Program Device_
+
+Additional notes on working with the hardware within a Virtual Box environment:
+- select the USB device under Virtual Box USB device menu after connecting Basys3 to USB port
+- Vivado _Hardware Manager_ errors may be avoided by closing HM after each programming session
+- avoid switching out of the VM and then back to the Host, as HM may not be able to connect to target again other than rebooting the VM
 
 
 [Next](VHDL_testbench)
