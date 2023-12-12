@@ -13,10 +13,15 @@ Click the _Create File_ button to add a new source file to the project
 [[images/new_prj/RUjKIr.png|alt="New file"|width=1022px|height=738px]]
 </p>
 
+Add Constraints file for the Basys 3 board
+- download constraints files for Digilent boards from [their GitHub repo](https://github.com/Digilent/digilent-xdc)
+- click _Add Files_ and browse to select _Basys-3-Master.xdc_
+- “Copy constraints files into project” should usually be checked 
 
-Add Constraint file for the Basys 3 board
-- Download constraints files for Digilent boards from [their GitHub repo](https://github.com/Digilent/digilent-xdc)
-- Be sure “Copy constraints files into project” is checked, then _Add Files_ and browse to select _Basys-3-Master.xdc_ 
+<p align="center">
+[[images/new_prj/KmWMlH.png|alt="Constraints file"]]
+</p>
+
 
 Assign Basys3 board file to project
  - Be sure [Digilent board files](https://github.com/Digilent/vivado-boards.git) have been copied to `Vivado/2020.2/data/boards/board_files/` 
