@@ -5,9 +5,14 @@ Launch Vivado and create a new Vivado project for the Basys 3 board
 - **Project Name** Assign _Project name_ and _Project location_
 - **Project Type** Be sure RTL Project is selected
 
-Create a new source file and add it to your project
+Click the _Create File_ button to add a new source file to the project
 - Be sure _Target language_ and _File type_ is __VHDL__
 - File name: the filename of the top-level entity is often named *<project-name>_top.vhd*
+
+<p align="center">
+[[images/new_prj/RUjKIr.png|alt="New file"|width=1022px|height=738px]]
+</p>
+
 
 Add Constraint file for the Basys 3 board
 - Download constraints files for Digilent boards from [their GitHub repo](https://github.com/Digilent/digilent-xdc)
