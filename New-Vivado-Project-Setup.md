@@ -36,15 +36,19 @@ Define Module
  - The Architecture name can be modified as desired, or left as the default _Behavioral_
  - Enter I/O Port Definitions 
 
-DbZS3r.png
-    | Port Name  | Direction  | Bus     | MSB  | LSB  |
-    | :--------- | :-------:  | :---:   | :--: | :--: |
-    | clk        | in         |         |      |      |
-    | sw         | in         | Checked | 15   |  0   |
-    | led        | out        | Checked | 15   |  0   |
-
+  | Port Name  | Direction  | Bus     | MSB  | LSB  |
+  | :--------- | :-------:  | :---:   | :--: | :--: |
+  | clk        | in         |         |      |      |
+  | reset      | in         |         |      |      |
+  | sw         | in         | Checked | 15   |  0   |
+  | led        | out        | Checked | 15   |  0   |
 
 Note about case of port names: VHDL is not case sensitive. However, it seems that the Port Names must match the case of the pin labels given in the constraints (.xdc) file.
+
+<p align="center">
+[[images/new_prj/DbZS3r.png|alt="Module definition"|width=708px|height=547px]]
+</p>
+
 
 Inside the project open _top.vhd_
 
