@@ -27,11 +27,16 @@ Assign Basys3 board file to project
  - Be sure [Digilent board files](https://github.com/Digilent/vivado-boards.git) have been copied to `Vivado/2020.2/data/boards/board_files/` 
  - in the _Default Part_ dialog select the _Boards_ tab and then select _Basys3_
 
+<p align="center">
+[[images/new_prj/y9YYno.png|alt="Basys3 board file"]]
+</p>
+
 Define Module
  - Default _Entity name_ is the name already given to the VHDL top file under _Project Name_ 
- - The Architecture name can be left as the default _Behavioral_ 
+ - The Architecture name can be modified as desired, or left as the default _Behavioral_
  - Enter I/O Port Definitions 
 
+DbZS3r.png
     | Port Name  | Direction  | Bus     | MSB  | LSB  |
     | :--------- | :-------:  | :---:   | :--: | :--: |
     | clk        | in         |         |      |      |
