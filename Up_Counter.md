@@ -8,6 +8,11 @@ Create a [[new Vivado project|New-Vivado-Project-Setup]]. In the generated top f
 
 Add Sources, Add Files and browse to *xstug_examples/HDL_Coding_Techniques/counters/counters_8.vhd*
 
+<p align="center">
+[[images/new_prj/B1ayWb.png]]
+</p>
+
+
 The *counters_8* component implements output Q as unsigned. The range (MAX) is not necessarily limited to power-of-2 but positive limit is 2^31-1.
 
 In the example, *u_counter* is an entity instantiation, which avoids having to make a copy of the component declaration.
