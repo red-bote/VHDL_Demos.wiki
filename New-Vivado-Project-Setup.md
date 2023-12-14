@@ -7,7 +7,7 @@ Launch Vivado and create a new Vivado project for the Basys 3 board
 
 Click the _Create File_ button to add a new source file to the project
 - Be sure _Target language_ and _File type_ is __VHDL__
-- File name: the filename of the top-level entity is often named *<project-name>_top.vhd*
+- File name: the top-level entity is often named *your-project-name_top.vhd*
 
 <p align="center">
 [[images/new_prj/RUjKIr.png|alt="New file"|width=1022px|height=738px]]
