@@ -7,7 +7,7 @@ Several demos on this site make use of the example code made available from Xili
 In a [[new Vivado project|New-Vivado-Project-Setup]]:
 
 - create new top-level *counters_top*
-- add Files *counters_1.vhd* from "xstug_examples"
+- add *counters_1.vhd* from "xstug_examples"
 - add _Basys3.xdc_ constraints file
 - I/O Port Definitions _clk_, _reset_, _led_
 
