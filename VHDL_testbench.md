@@ -78,14 +78,15 @@ From _Run Simulation_ menu, select _Run Behavioral Simulation_.
 
 Add signals to the waveform trace: 
  - expand *dut* in the _Scope_ tab
- - right click signals from the _Objects_ tab and select _Add to Wave Window_
- - expand *count_n0* to add the individual bits from the *std_logic_vector*
+ - signals can be added to simulation traces by right-clicking objects in _Scope_ or _Objects_ and selecting _Add to Wave Window_
+ - right click *u_counter0* and add it to the Wave Window to quickly plot all its signals
  - right-click _Run Simulation_ and select _Relaunch Simulation_, or click the _Relaunch Simulation_ icon in the main toolbar
  - click _Zoom Fit_ to fit the entire trace into the waveform viewer
- - zoom to inspect the clock signal and verify the clock period is 10 ns
+ - click+drag on the Wave Window for _Zoom X Range_ a selected area on the trace
+ - right-click in the waveform window to Add Marker from the Markers menu 
+ - _Q_ does not increment until the next rising _clk_ after _reset_ is released
 
 [[images/counter/ucSXGj.png|alt="test bench"]]
-
 
 Close the simulation and select _Save_ to add *counters_tb_behav.wcfg* to the project.
 
