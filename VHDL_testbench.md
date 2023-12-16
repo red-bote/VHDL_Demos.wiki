@@ -93,7 +93,7 @@ Close the simulation and select _Save_ to add *counters_tb_behav.wcfg* to the pr
 ## VHDL Types and Libraries
 This part may get moved and expanded once my understanding is more complete.
 
-New design sources files created in Vivado are provided with a default header template that includes references some standard libraries:
+New design sources files created in Vivado are provided with a default header template that includes references to the standard libraries installed with the tool:
 
 ```vhdl
 library IEEE;
@@ -104,13 +104,15 @@ use IEEE.STD_LOGIC_1164.ALL;
 --use IEEE.NUMERIC_STD.ALL;
 ``` 
 
-If the library reference is missing it is indicated by errors such as 
+Missing library references result in errors such as 
+
 ```
 `[Synth 8-944] 0 definitions of operator "+" match here`
 ```
+
 so generally it can be assumed that `use IEEE.NUMERIC_STD.ALL` will be necessary.
 A lot of existing VHDL files, such as the examples in the XSTUG archive, are likely to have the line `use ieee.std_logic_unsigned.all;` instead. 
-For the most part, use of `ieee.numeric_std` [is encouraged](https://stackoverflow.com/questions/45704135/when-to-use-vhdl-library-std-logic-unsigned-and-numeric-std) instead of `ieee.std_logic_unsigned` and provides similar capabilities but is not completely equivalent. As an example, *counters_1.vhd* is shown below, converted to use `ieee.numeric_std`:
+For the most part, use of `ieee.numeric_std` [is encouraged](https://stackoverflow.com/questions/45704135/when-to-use-vhdl-library-std-logic-unsigned-and-numeric-std) instead of `ieee.std_logic_unsigned`, which is apparently a compatibility holdover from legacy vendor library implementations and not actually an IEEE standard. `ieee.numeric_std` provides similar capabilities to *std_logic_unsigned* but is not completely equivalent. As an example, *counters_1.vhd* is shown below, converted to use `ieee.numeric_std`:
 
 ```vhdl
 library ieee;
