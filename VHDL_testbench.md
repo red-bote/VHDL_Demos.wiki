@@ -84,6 +84,9 @@ Add signals to the waveform trace:
  - click _Zoom Fit_ to fit the entire trace into the waveform viewer
  - zoom to inspect the clock signal and verify the clock period is 10 ns
 
+[[images/counter/ucSXGj.png|alt="test bench"]]
+
+
 Close the simulation and select _Save_ to add *counters_tb_behav.wcfg* to the project.
 
 
