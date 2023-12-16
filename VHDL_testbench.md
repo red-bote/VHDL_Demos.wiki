@@ -14,7 +14,7 @@ In a [[new Vivado project|New-Vivado-Project-Setup]]:
 
 ## Device Under Test
 
-The following architecture example instantiates a counter from *counters_1.vhd* to use for the DUT. New signals are added for the counter output.
+The following [example](https://github.com/red-bote/VHDL_Demos/tree/main/counter) instantiates a counter from *counters_1.vhd* to use for the DUT. New signals are added for the counter output. 
 
 ```vhdl
 architecture archi of counters_top is
