@@ -92,4 +92,4 @@ architecture Behavioral of counters_8_top is
 begin
 ```
 
-[[Next|ROM_Array]]
+[[Next|Cascaded-Counter]]
