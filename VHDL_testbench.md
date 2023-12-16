@@ -90,5 +90,58 @@ Add signals to the waveform trace:
 
 Close the simulation and select _Save_ to add *counters_tb_behav.wcfg* to the project.
 
+## VHDL Types and Libraries
+This part may get moved and expanded once my understanding is more complete.
+
+New design sources files created in Vivado are provided with a default header template that includes references some standard libraries:
+
+```vhdl
+library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+
+-- Uncomment the following library declaration if using
+-- arithmetic functions with Signed or Unsigned values
+--use IEEE.NUMERIC_STD.ALL;
+``` 
+
+If the library reference is missing it is indicated by errors such as 
+```
+`[Synth 8-944] 0 definitions of operator "+" match here`
+```
+so generally it can be assumed that `use IEEE.NUMERIC_STD.ALL` will be necessary.
+A lot of existing VHDL files, such as the examples in the XSTUG archive, are likely to have the line `use ieee.std_logic_unsigned.all;` instead. 
+For the most part, use of `ieee.numeric_std` [is encouraged](https://stackoverflow.com/questions/45704135/when-to-use-vhdl-library-std-logic-unsigned-and-numeric-std) instead of `ieee.std_logic_unsigned` and provides similar capabilities but is not completely equivalent. As an example, *counters_1.vhd* is shown below, converted to use `ieee.numeric_std`:
+
+```vhdl
+library ieee;
+use ieee.std_logic_1164.all;
+--use ieee.std_logic_unsigned.all;
+use IEEE.NUMERIC_STD.ALL;
+
+entity counters_1 is
+    port(C, CLR : in std_logic;
+         Q : out std_logic_vector(3 downto 0));
+end counters_1;
+
+architecture archi of counters_1 is
+--    signal tmp: std_logic_vector(3 downto 0);
+    signal tmp: unsigned(3 downto 0);
+begin
+    process (C, CLR)
+    begin
+        if (CLR='1') then
+            tmp <= "0000";
+        elsif (C'event and C='1') then
+            tmp <= tmp + 1;
+        end if;
+    end process;
+
+--    Q <= tmp;
+    Q <= std_logic_vector(tmp);
+
+end archi;
+```
+
+`signal tmp` is now type _unsigned_, but otherwise is still a vector of 4 logic bits. However, the assignment to _Q_ becomes `Q <= std_logic_vector(tmp)`. 
 
 [[Next|Up_Counter]]
