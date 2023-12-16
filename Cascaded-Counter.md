@@ -28,7 +28,7 @@ begin
         );
 ```
 
-Successive instances of *counters_5* are added, with a carry-in bit simulated on the _CE_ input port. The previous counter has a carry-out when its clock enabled _CE_ is logic high AND has reached its modulus count and therefore has all ones 1111 on its output _Q_.
+Successive instances of *counters_5* are added, with a carry-in bit simulated on the _CE_ input port. The carry-out bit is generated from the previous counter when its clock enable _CE_ becomes logic high AND has reached its modulus count and therefore has all ones "1111" on its output _Q_.
 
  ```vhdl
     cntr5_ce1 <= cntr5_out_n0(3) and cntr5_out_n0(2) and cntr5_out_n0(1) and cntr5_out_n0(0) and cntr5_ce0;
@@ -42,3 +42,4 @@ Successive instances of *counters_5* are added, with a carry-in bit simulated on
         );
 ```
 
+[[Next|ROM_Array]]
