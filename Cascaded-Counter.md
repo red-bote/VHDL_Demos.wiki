@@ -49,4 +49,62 @@ The simulation waveform shows that the cascade counter provides an 8-bit count. 
 </p>
 
 
+## LEDs from counter
+
+This part of the demo uses the [[previously demonstrated|Up_Counter]] 4-bit Counter with Modulo Maximum to slow the overall counter rate. The Modulo Maximum counter can be applied to the clock-enable input of the first element of the counter-cascade series. The modulo-maximum counter can be set up to reduce the _Basys3_ system clock of 100 Mhz by some power-of-10 to enable counts of e.g. 10th, 100ths 1000ths of a second and so on.  
+
+In this demo, the generaic *CNT_MAX* is specified as 10,000,000 to setup *counters_8* for a counter modulus of 1/10th second. The logic to the clock-enable of the first counters_5 element is held at '0' until the counter modulus is reached, so the cascaded series is incremented only when the *u_clk_div* counts to 10. Finally, bitwise concatenation operators _&_ are used to merge the separate 4-bit instances into a 16-bit value that is output to the LED array.
+
+```vhdl
+entity rtl_project_top is
+    generic(constant CNT_MAX : integer := 10000000); -- 1/10th second
+    Port ( clk : in STD_LOGIC;
+           reset : in STD_LOGIC;
+           led : out STD_LOGIC_VECTOR (15 downto 0));
+end rtl_project_top;
+
+
+architecture Behavioral of rtl_project_top is
+    signal clk_mod_cnt : integer range 0 to CNT_MAX-1;
+    signal count_n0 : std_logic_vector (3 downto 0);
+.
+.
+.
+    signal ce_n3 : std_logic;
+    signal count_outp : std_logic_vector (15 downto 0);
+begin
+    u_clk_div : entity work.counters_8
+    generic map(MAX => CNT_MAX)
+    port map(
+        C => clk,
+        CLR => reset,
+        Q  => clk_mod_cnt -- integer range 0 to MAX-1
+    );
+
+    ce_n0 <= '0' when clk_mod_cnt < CNT_MAX-1 else '1';
+
+    u_cntr_0 : entity work. counters_5
+    port map(
+        C => clk,
+        CLR => reset,
+        CE => ce_n0,
+        Q  => count_n0
+    );
+.
+.
+.
+    ce_n3 <= count_n2(3) and count_n2(2) and count_n2(1) and count_n2(0) and ce_n2;
+    u_cntr_3 : entity work. counters_5
+    port map(
+        C => clk,
+        CLR => reset,
+        CE => ce_n3,
+        Q  => count_n3
+    );
+
+    count_outp <= count_n3 & count_n2 & count_n1 & count_n0;
+    led <= count_outp;
+```
+
+
 [[Next|ROM_Array]]
