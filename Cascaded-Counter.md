@@ -106,7 +106,7 @@ begin
     led <= count_outp;
 ```
 
-The simulation waveform demonstrates the modulus counter.
+The simulation waveform demonstrates the modulus counter, the prescaler *CNT_MAX* is set to 10 in order to make the simulation easier to work with.
 
 [[images/counter/Ctf4I2.png]]
 
