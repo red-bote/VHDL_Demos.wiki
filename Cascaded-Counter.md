@@ -106,5 +106,9 @@ begin
     led <= count_outp;
 ```
 
+The simulation waveform demonstrates the modulus counter.
+
+[[images/counter/Ctf4I2.png]]
+
 
 [[Next|ROM_Array]]
