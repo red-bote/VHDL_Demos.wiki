@@ -4,3 +4,9 @@ A [decimal counter (binary coded decimal)](../blob/main/ssd/bcd_counter/) that i
 
 As shown in the RTL schematic above, the main components in the top-level design are the [prescaler](../blob/main/ssd/bcd_counter/counters.srcs/sources_1/imports/counters/counters_8.vhd), the [BCD counter](../blob/main/ssd/bcd_counter/counters.srcs/sources_1/new/bcd_counter.vhd), and the [SSD](../blob/main/ssd/bcd_counter/counters.srcs/sources_1/new/ssd.vhd).
 
+Each BCD digit has a clock-enable input, and a carry output. The clock-enable input of each digit is connected to the carry-out of the preceding digit. 
+
+[[images/bcd/A3FNkw.png]]
+
+The 4-bit outputs of the individual digits are concatenated into a 16-bit standard logic vector to be passed off to the SSD. 
+
