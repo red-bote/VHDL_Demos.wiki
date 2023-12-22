@@ -1,0 +1,1 @@
+A decimal counter (binary coded decimal) that brings together the cascaded counter and the seven-segment display demos.
