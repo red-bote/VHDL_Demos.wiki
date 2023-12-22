@@ -1,5 +1,9 @@
 A decimal counter (binary coded decimal) that brings together the cascaded counter and the seven-segment display demos.
 
+A decimal counter (binary coded decimal) that integrates a cascaded counter with a seven-segment display.
+
+[I'm a relative reference to a repository file](../blob/main/ssd/bcd_counter/counters.xpr)
+Seven_Segment_Display
 [I'm a relative reference to a repository file](../blob/main/ssd/bcd_counter/counters.xpr)
 Seven_Segment_Display
 
