@@ -10,8 +10,7 @@ Each BCD digit has a clock-enable input, and a carry output. The clock-enable in
 
 The 4-bit outputs of the individual digits are concatenated into a 16-bit standard logic vector to be passed off to the SSD. 
 
-https://github.com/red-bote/VHDL_Demos/blob/main/ssd/bcd_counter/counters.srcs/sources_1/imports/counters/counters_5.vhd
-The individual digits are built around an instance of *counters_5* (imported from Xilinx XST examples). The register *cnt_q0* synchronizes the logic to the _clr_ signal that resets the digit when it reaches a count of 10. The output _Q_ is also handed off to a comparator that sets the carry signal when the count rolls over from 9 to 0.
+The individual digits are built around an instance of [counters_5](../blob/main/ssd/bcd_counter/counters.srcs/sources_1/imports/counters/counters_5.vhd) (imported from Xilinx XST examples). The register *cnt_q0* synchronizes the logic to the _clr_ signal that resets the digit when it reaches a count of 10. The output _Q_ is also handed off to a comparator that sets the carry signal when the count rolls over from 9 to 0.
 
 [[images/bcd/eAhg80.png]]
 
