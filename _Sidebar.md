@@ -12,6 +12,7 @@ https://docs.github.com/en/communities/documenting-your-project-with-wikis/editi
 - [[Cascaded-Counter]]
 - [[ROM Array|ROM_Array]]
 - [[Seven Segment Display|Seven_Segment_Display]]
+- [[BCD Counter|BCD-Counter]]
 
 ## VGA Display
 - [[VGA Sync|VGA_sync]]
