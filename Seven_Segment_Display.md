@@ -163,4 +163,4 @@ The rams_20c instance drives the segment signals in an equivalent manner to the 
     seg <= ram_data_out(6 downto 0);
 ```
 
-[[Next|VGA_sync]]
+[[Next|BCD-Counter]]
