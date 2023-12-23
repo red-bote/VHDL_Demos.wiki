@@ -47,7 +47,7 @@ entity counters_top is
            reset : in STD_LOGIC);
 end counters_top;
 
-architecture Behavioral of counters_top is
+architecture archi of counters_top is
     signal counter : integer range 0 to MODN-1;
 begin
 
@@ -58,7 +58,7 @@ u_modulo_counter : entity work.counters_8
         CLR => reset,
         Q => counter -- integer range 0 to MAX-1
     );
-end Behavioral;
+end archi;
 ```
 
 In a simulation the counter is shown to reset/roll-over as expected:
@@ -66,6 +66,9 @@ In a simulation the counter is shown to reset/roll-over as expected:
 [[images/counter/RjJtBJ.png]]
 
 For further development and experimentation, the counter limit is increased and the upper-bits connected to LEDs on the board.
+
+Note that attempting to define an _integer_ larger than _(2**31)-1_ results in an error `[Synth 8-278] expression -2147483648 out of range ...`
+
 
 ```vhdl
 entity counters_8_top is
