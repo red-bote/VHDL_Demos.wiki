@@ -1,8 +1,8 @@
-# counters_8 Example
+# counters_8 Demo
 
-This page presents a demo of a VHDL counter from the [Xilinx XST User Guide UG687](https://docs.xilinx.com/v/u/en-US/xst_v6s6)
+This page presents a demo of a VHDL counter from the [Xilinx XST User Guide UG687](https://docs.xilinx.com/v/u/en-US/xst_v6s6).
 
-You can [clone a github repo](https://github.com/thomasrussellmurphy/xilinx_xstug_examples) to obtain the code files for the [Xilinx XST Examples](https://support.xilinx.com/s/question/0D52E00006hpNo9SAE/xstugexamples-disappeared?language=en_US)
+You can [clone a github repo](https://github.com/thomasrussellmurphy/xilinx_xstug_examples) to obtain the code files for the [Xilinx XST Examples](https://support.xilinx.com/s/question/0D52E00006hpNo9SAE/xstugexamples-disappeared?language=en_US).
 
 Create a [[new Vivado project|New-Vivado-Project-Setup]]. In the generated top file, uncomment `use IEEE.NUMERIC_STD.ALL;` to make the VHDL _unsigned_ type available.
 
@@ -16,8 +16,27 @@ Add Sources, Add Files and browse to *xstug_examples/HDL_Coding_Techniques/count
 [[images/new_prj/7iSmc1.png]]
 </p>
 
+A description of *counters_8* is provided in the comment block, shown here along with the entity declaration:
 
-The *counters_8* component implements output Q as unsigned. The range (MAX) is not necessarily limited to power-of-2 but positive limit is 2^31-1.
+```vhdl
+--
+-- 4-bit Signed Up Counter with Asynchronous Reset and Modulo Maximum
+--
+-- Download: ftp://ftp.xilinx.com/pub/documentation/misc/xstug_examples.zip
+-- File: HDL_Coding_Techniques/counters/counters_8.vhd
+--
+library ieee;
+use ieee.std_logic_1164.all;
+use ieee.std_logic_arith.all;
+
+entity counters_8 is
+    generic (MAX : integer := 12);
+    port(C, CLR : in std_logic;
+         Q : out integer range 0 to MAX-1);
+end counters_8;
+```
+
+The *counters_8* component implements output _Q_ as unsigned, so the counter actually has a possible range far beyond that of 4-bit (probably a copy-and-paste error). _MAX_ is also defined as an _integer_ quantity with a default value of 12 that would establish _Q_ as an _integer_ with range 0 to 11. The VHDL _generic_ attribute allows the entity to be parameterized.The value of _MAX_ can be specified in the component instantiation allowing *counters_8* to implement counters with different terminal counts. The range of _Q_ then is not necessarily limited to power-of-2 but as a 32-bit signed integer would be [-(2^31),(2^31)-1].
 
 In the example, *u_counter* is an entity instantiation, which avoids having to make a copy of the component declaration.
 
