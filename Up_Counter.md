@@ -44,8 +44,7 @@ In the example, *u_counter* is an entity instantiation, which avoids having to m
 entity counters_top is
     generic ( constant MODN : integer := 16);
     Port ( clk : in STD_LOGIC;
-           reset : in STD_LOGIC;
-           led : out STD_LOGIC_VECTOR (15 downto 0));
+           reset : in STD_LOGIC);
 end counters_top;
 
 architecture Behavioral of counters_top is
@@ -64,9 +63,9 @@ end Behavioral;
 
 In a simulation the counter is shown to reset/roll-over as expected:
 
-[[images/new_prj/B1ayWb.png]]
+[[images/counter/RjJtBJ.png]]
 
-
+For further development and experimentation, the counter limit is increased and the upper-bits connected to LEDs on the board.
 
 ```vhdl
 entity counters_8_top is
