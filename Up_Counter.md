@@ -36,9 +36,37 @@ entity counters_8 is
 end counters_8;
 ```
 
-The *counters_8* component implements output _Q_ as unsigned, so the counter actually has a possible range far beyond that of 4-bit (probably a copy-and-paste error). _MAX_ is also defined as an _integer_ quantity with a default value of 12 that would establish _Q_ as an _integer_ with range 0 to 11. The VHDL _generic_ attribute allows the entity to be parameterized. The value of _MAX_ can be specified in the component instantiation allowing *counters_8* to implement counters with different terminal counts. The range of _Q_ then is not necessarily limited to power-of-2, as a 32-bit signed integer could have a range of [-(2^31),(2^31)-1]. However, *counters_8* is strictly an up-counter and provides no input to specify the start value at reset, so the range of _Q_ is [0,2147483647] as a 32-bit signed integer.
+The *counters_8* component implements output _Q_ as unsigned, so the counter actually has a possible range far beyond that of 4-bit (probably a copy-and-paste error in the comment block). _MAX_ is also defined as an _integer_ quantity with a default value of 12 that would establish _Q_ as an _integer_ with range 0 to 11. The VHDL _generic_ attribute allows the entity to be parameterized. The value of _MAX_ can be specified in the component instantiation allowing *counters_8* to implement counters with different terminal counts. The range of _Q_ then is not necessarily limited to power-of-2, as a 32-bit signed integer could have a range of [-(2^31),(2^31)-1]. However, *counters_8* is strictly an up-counter and provides no input to specify the start value at reset, so the range of _Q_ is [0,2147483647] as a 32-bit signed integer.
 
-In the example, *u_counter* is an entity instantiation, which avoids having to make a copy of the component declaration.
+In the example, *u_counter* is an entity instantiation, which avoids having to make a copy of the component declaration. A generic _MODN_ with value 16 is declared in the *counters_top* entity.
+
+```vhdl
+entity counters_top is
+    generic ( constant MODN : integer := 16);
+    Port ( clk : in STD_LOGIC;
+           reset : in STD_LOGIC;
+           led : out STD_LOGIC_VECTOR (15 downto 0));
+end counters_top;
+
+architecture Behavioral of counters_top is
+    signal counter : integer range 0 to MODN-1;
+begin
+
+u_modulo_counter : entity work.counters_8
+    generic map (MAX => MODN)
+    port map(
+        C => clk,
+        CLR => reset,
+        Q => counter -- integer range 0 to MAX-1
+    );
+end Behavioral;
+```
+
+In a simulation the counter is shown to reset/roll-over as expected:
+
+[[images/new_prj/B1ayWb.png]]
+
+
 
 ```vhdl
 entity counters_8_top is
