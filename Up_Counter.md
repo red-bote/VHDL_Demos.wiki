@@ -36,7 +36,7 @@ entity counters_8 is
 end counters_8;
 ```
 
-The *counters_8* component implements output _Q_ as unsigned, so the counter actually has a possible range far beyond that of 4-bit (probably a copy-and-paste error). _MAX_ is also defined as an _integer_ quantity with a default value of 12 that would establish _Q_ as an _integer_ with range 0 to 11. The VHDL _generic_ attribute allows the entity to be parameterized.The value of _MAX_ can be specified in the component instantiation allowing *counters_8* to implement counters with different terminal counts. The range of _Q_ then is not necessarily limited to power-of-2 but as a 32-bit signed integer would be [-(2^31),(2^31)-1].
+The *counters_8* component implements output _Q_ as unsigned, so the counter actually has a possible range far beyond that of 4-bit (probably a copy-and-paste error). _MAX_ is also defined as an _integer_ quantity with a default value of 12 that would establish _Q_ as an _integer_ with range 0 to 11. The VHDL _generic_ attribute allows the entity to be parameterized. The value of _MAX_ can be specified in the component instantiation allowing *counters_8* to implement counters with different terminal counts. The range of _Q_ then is not necessarily limited to power-of-2, as a 32-bit signed integer could have a range of [-(2^31),(2^31)-1]. However, *counters_8* is strictly an up-counters and provided no input to specify the start value at reset, so the range of _Q_ is [0,2147483647] as a 32-bit signed integer.
 
 In the example, *u_counter* is an entity instantiation, which avoids having to make a copy of the component declaration.
 
