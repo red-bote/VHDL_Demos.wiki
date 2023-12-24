@@ -114,7 +114,7 @@ u_modulo_counter : entity work.counters_8
 end archi;
 ```
 
-Future editions of this guide will likely discuss processes in more detail and about warnings from design rule checks (DRC warnings):
+Future editions of this guide will likely discuss VHDL _processes_ in more detail and about warnings from design rule checks (DRC warnings):
   * Implementation warning: [Place 46-29] place_design is not in timing mode. Skip physical synthesis in placer
 
 The process block drives the LED output register and satisfies the timing expectation of the synthesis tool.
