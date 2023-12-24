@@ -1,16 +1,18 @@
-# Demo of Cascaded Counters
+# Cascaded Binary Counters
 
-The _VHDL_Demos/xst/cascade_cntr_ project is a demonstration of cascading a series of 4-bit counters. 
+A [16-bit binary counter](../blob/main/xst/cascade_cntr/) constructed from a series of 4-bit counters.
 
-An example of simulating 74163 counters in VHDL http://www.ece.uah.edu/~gaede/cpe422/05s_cpe422_chap2.pdf was helpful for developing this demo.
+A [16-bit binary counter](../blob/main/xst/cascade_cntr/rtl_project/rtl_project.xpr) constructed from a series of 4-bit counters.
+
+Class notes for Electrical Computer Engineering at The University of Alabama in Huntsville [2.12 VHDL Model for A 74163 Counter](http://www.ece.uah.edu/~gaede/cpe422/05s_cpe422_chap2.pdf) provided helpful insights for developing this demo.
+
+# Project Setup
 
 Create a new RTL project in Vivado, create a top VHDL file, and copy the Basys3 constraints into the project. External ports are created for _clk_ and _reset_, and enabled in the constraints file. 
 
-Also create a simulation source file for the testbench (no I/O ports defined for the testbench).
+Add (copy) the *counters_5.vhd* file from the [XSTUG examples](https://github.com/red-bote/xilinx_xstug_examples) to the project. *counters_5* is a 4-bit Unsigned Up Counter with Asynchronous Reset and Clock Enable.
 
-Add (copy) the *counters_5.vhd* file from the XSTUG examples to the project. *counters_5* is a 4-bit Unsigned Up Counter with Asynchronous Reset and Clock Enable.
-
-An instance of *counters_5* is added to the architecture, along with signals for the _Q_ output and the _CE_ *clock_enable* input (first instance always enabled so 1).
+An instance of *counters_5* is added to the architecture, along with signals for output _Q_ and also the clock enable input _CE_. To run the counter at the system clock frequency the clock enable of the first (lower-order) counter instance is connected to logic high (1).
 
 ```vhdl
 architecture Behavioral of rtl_project_top is
