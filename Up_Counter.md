@@ -134,4 +134,4 @@ The process block drives the LED output register and satisfies the timing expect
 
 The complete demo project can be found [in the VHDL Demos repo](../blob/main/xst/counters_8).
 
-[[Next|Cascaded-Counter]]
+[[Next|Cascaded-Counters]]
