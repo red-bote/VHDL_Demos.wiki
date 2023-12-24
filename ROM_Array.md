@@ -1,6 +1,8 @@
 # rams_21c Example
 
-This page introduces a VHDL Block RAM example from the [Xilinx XST User Guide UG687](https://docs.xilinx.com/v/u/en-US/xst_v6s6). 
+Introduces working with Block RAM resource in VHDL using an example from the [Xilinx XST User Guide UG687](https://docs.xilinx.com/v/u/en-US/xst_v6s6). 
+
+The complete demo project can be found [in the VHDL Demos repo](../blob/main/xst/rams21c).
 
 You can [clone a github repo](https://github.com/thomasrussellmurphy/xilinx_xstug_examples) to obtain the code files for the [Xilinx XST Examples](https://support.xilinx.com/s/question/0D52E00006hpNo9SAE/xstugexamples-disappeared?language=en_US).
 
@@ -9,7 +11,6 @@ In a [[new Vivado project|New-Vivado-Project-Setup]], uncomment `use IEEE.NUMERI
 Add Sources, Add Files and browse to *xstug_examples/HDL_Coding_Techniques/counters/counters_8.vhd*
 
 Add Sources, Add Files and browse to *xstug_examples/HDL_Coding_Techniques/rams/rams_21c.vhd*
-
 
 *rams_21c* describes a read-only-memory realized as a VHDL array that implements a lookup table. In the code below, the address input of *rams_21c* is driven from output _Q_ of the counter. 
 
