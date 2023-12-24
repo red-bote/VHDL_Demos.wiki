@@ -82,43 +82,39 @@ Add new signal of type *std_logic_vector* to convert counter to 31-bit register:
 The conversion step first uses the `to_unsigned` macro to convert _counter_ from _integer_ to _unsigned_ type. The _unsigned_ type is defined in terms of a bit-width, and the _length_ operator is used to inform the _to_unsigned_ macro about the bit-width of the *led_out* register that receives the converted _counter_ value:
 
 ```vhdl
-    led_out <= std_logic_vector(to_unsigned(led_out'length, counter));
+    led_out <= std_logic_vector(to_unsigned(counter, led_out'length));
+    led <= led_out(30 downto 15);
 ```
 
 Code:
 
 ```vhdl
-entity counters_8_top is
-    port (
-        clk : in STD_LOGIC;
-        reset : in STD_LOGIC;
-        sw : in STD_LOGIC_VECTOR (15 downto 0);
-        led : out STD_LOGIC_VECTOR (15 downto 0));
-end counters_8_top;
+entity counters_top is
+    generic ( constant MODN : integer := (2**31)-1);
+    Port ( clk : in STD_LOGIC;
+           reset : in STD_LOGIC;
+           led : out STD_LOGIC_VECTOR (15 downto 0));
+end counters_top;
 
-architecture archi of counters_8_top is
-    signal counter_out : integer;
-    signal counter_reg : unsigned(31 downto 0);
-    signal led_out_reg : std_logic_vector(31 downto 0);
+architecture archi of counters_top is
+    signal counter : integer range 0 to MODN-1;
+    signal led_out : std_logic_vector(30 downto 0); -- 2^31-1 = 2147483647d = 7FFFFFFFh
 begin
-    u_counter : entity work.counters_8
-        --generic map(MAX => 2**31-1)
-        generic map(MAX => 2**30)
-        port map(
-            C => clk,
-            CLR => reset, -- active high
-            Q => counter_out); -- integer output
 
-    --led_out_reg <= std_logic_vector(to_unsigned(counter_out, led_out_reg'length));
-    counter_reg <= to_unsigned(counter_out, led_out_reg'length);
-    led_out_reg <= std_logic_vector(counter_reg);
-    led <= led_out_reg(31 downto 16);
+u_modulo_counter : entity work.counters_8
+    generic map (MAX => MODN)
+    port map(
+        C => clk,
+        CLR => reset,
+        Q => counter -- integer range 0 to MAX-1
+    );
+    led_out <= std_logic_vector(to_unsigned(counter, led_out'length));
+    led <= led_out(30 downto 15);
 
 end archi;
 ```
 
-Problems:
-  * counter_out integer range not constrained
+Future editions of this guide will likely discuss processes in more detail and about warnings from design rule checks (DRC warnings):
   * Implementation warning: [Place 46-29] place_design is not in timing mode. Skip physical synthesis in placer
 
 The process block drives the LED output register and satisfies the timing expectation of the synthesis tool.
@@ -134,28 +130,6 @@ The process block drives the LED output register and satisfies the timing expect
             led_out_reg <= std_logic_vector(to_unsigned(counter_out, counter_reg'length));
         end if;
     end process;
-```
-
-The entity definition of the top-level defines a _GENERIC_ to establish the counter width and related register sizes:
-
-```vhdl
-entity counters_8_top is
-    generic (
-        CNTR_BITS : integer := 30;
-        CNTR_MAX : integer := 2 ** 30); -- note CNTR_BITS cannot be used within its own interface list
-    port (
-        clk : in std_logic;
-        reset : in std_logic;
-        sw : in std_logic_vector (15 downto 0);
-        led : out std_logic_vector (15 downto 0));
-end counters_8_top;
-
-architecture Behavioral of counters_8_top is
-
-    signal counter_out : integer range 0 to CNTR_MAX - 1; --  integer range 0 to MAX-1
-    signal counter_reg : unsigned(CNTR_BITS - 1 downto 0); -- 30 bits wide, to match width of integer output Q from counter
-    signal led_out_reg : std_logic_vector(CNTR_BITS - 1 downto 0);
-begin
 ```
 
 The complete demo project can be found [in the VHDL Demos repo](../blob/main/xst/counters_8).
