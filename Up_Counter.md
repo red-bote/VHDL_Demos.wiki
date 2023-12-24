@@ -71,6 +71,22 @@ Note that attempting to define an _integer_ larger than _(2**31)-1_ results in a
 
 For the following code example, the _integer_ must convert to a *std_logic_vector* to drive the LED bus. Credit and appreciation must be given to [NANDLAND](https://nandland.com/common-vhdl-conversions/) upon which I rely extensively for straightforward examples of VHDL type conversions. 
 
+Uncomment `--use IEEE.NUMERIC_STD.ALL;`
+
+Add new signal of type *std_logic_vector* to convert counter to 31-bit register:
+
+```vhdl
+    signal led_out : std_logic_vector(30 downto 0); -- 2^31-1 = 2147483647d = 7FFFFFFFh
+```
+
+The conversion step first uses the `to_unsigned` macro to convert _counter_ from _integer_ to _unsigned_ type. The _unsigned_ type is defined in terms of a bit-width, and the _length_ operator is used to inform the _to_unsigned_ macro about the bit-width of the *led_out* register that receives the converted _counter_ value:
+
+```vhdl
+    led_out <= std_logic_vector(to_unsigned(led_out'length, counter));
+```
+
+Code:
+
 ```vhdl
 entity counters_8_top is
     port (
