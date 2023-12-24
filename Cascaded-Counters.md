@@ -2,8 +2,6 @@
 
 A [16-bit binary counter](../blob/main/xst/cascade_cntr/) constructed from a series of 4-bit counters.
 
-A [16-bit binary counter](../blob/main/xst/cascade_cntr/rtl_project/rtl_project.xpr) constructed from a series of 4-bit counters.
-
 Class notes for Electrical Computer Engineering at The University of Alabama in Huntsville [2.12 VHDL Model for A 74163 Counter](http://www.ece.uah.edu/~gaede/cpe422/05s_cpe422_chap2.pdf) provided helpful insights for developing this demo.
 
 # Project Setup
