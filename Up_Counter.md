@@ -69,6 +69,7 @@ For further development and experimentation, the counter limit is increased and 
 
 Note that attempting to define an _integer_ larger than _(2**31)-1_ results in an error `[Synth 8-278] expression -2147483648 out of range ...`
 
+For the following code example, the _integer_ must convert to a *std_logic_vector* to drive the LED bus. Credit and appreciation must be given to [NANDLAND](https://nandland.com/common-vhdl-conversions/) upon which I rely extensively for straightforward examples of VHDL type conversions. 
 
 ```vhdl
 entity counters_8_top is
