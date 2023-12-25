@@ -12,4 +12,5 @@ The [VHDL Demos Readme](../blob/main/README.md) includes more extensive setup in
 
 Please refer to the [Basys 3 user manual](https://digilent.com/reference/_media/basys3:basys3_rm.pdf) to ensure that the board is installed and configured properly.
 
+[[images/counter/ucSXGj.png|alt="test bench"]]
 [Next](New-Vivado-Project-Setup)
