@@ -10,9 +10,13 @@ For forgotten reasons, these project were developed in [Vivado 2020.2 HLx Editio
 
 The [VHDL Demos Readme](../blob/main/README.md) includes more extensive setup instructions for Vivado.
 
+# Board Configuration
+
 Please refer to the [Basys 3 user manual](https://digilent.com/reference/_media/basys3:basys3_rm.pdf) to ensure that the board is installed and configured properly.
 
 [[images/new_prj/Hh5zQt.png|alt="power supply"]]
+
+Connecting the board and powering it from the USB port on the development PC, and JTAG programming can be done using the hardware server in Vivado is the most straightforward configuration.
 
 * JP2 set for USB power
 * micro-USB cable plugs into J4 _PROG_ port - power is indicated by LD20
@@ -21,6 +25,5 @@ Please refer to the [Basys 3 user manual](https://digilent.com/reference/_media/
 * You can perform JTAG programming any time after the Basys 3 has been powered on regardless of what the mode jumper (JP1) is set to
 * LD19 _DONE_ is solid green when the board is programmed
 * With Programming Mode jumper JP1 set for _QSPI_, pushing _PROG_ button reloads FPGA with programming stored in SPI flash (the Basys 3 [board demo](https://digilent.com/reference/programmable-logic/basys-3/demos/gpio) as shipped)
-* JTAG programming can be done using the hardware server in Vivado
 
 [Next](New-Vivado-Project-Setup)
