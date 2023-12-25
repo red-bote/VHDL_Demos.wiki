@@ -1,5 +1,14 @@
 # Seven Segment Display Demo
 
+The built-in peripherals integrated onto the Basys 3 board include a seven-segment display with 4 digits. For reference regarding the pinout from the Artix-7, it shown in the [Basys 3 user manual](https://digilent.com/reference/_media/basys3:basys3_rm.pdf) or a quick link to the diagram is [[here|Home]].
+
+The individual digits of the SSD have 7 cathode connections for all the segments, as well as an additional cathode connection to the decimal point. The anodes of each digit are connected together for a common-anode configuration. To illuminate a segment the cathode is driven low, and from the perspective of the FPGA, the anode is also a logic-low because the anode signal is driving the base of a transistor to provide adequate current to the LED segment. 
+
+[[images/bcd/EeaLy3.png|alt="SSD"]]
+
+
+# Project Setup
+
 Download Xilinx XST Examples:
 _https://support.xilinx.com/s/question/0D52E00006hpNo9SAE/xstugexamples-disappeared?language=en_US_
 
