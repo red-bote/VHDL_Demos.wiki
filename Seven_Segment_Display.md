@@ -4,8 +4,7 @@ The built-in peripherals integrated onto the Basys 3 board include a seven-segme
 
 The individual digits of the SSD have 7 cathode connections for all the segments, as well as an additional cathode connection to the decimal point. The anodes of each digit are connected together for a common-anode configuration. To illuminate a segment the cathode is driven low, and from the perspective of the FPGA, the anode is also a logic-low because the anode signal is driving the base of a transistor to provide adequate current to the LED segment. 
 
-[[images/bcd/EeaLy3.png|alt="SSD"]]
-
+[[images/bcd/EeaLy3.png]]
 
 # Project Setup
 
