@@ -1,4 +1,4 @@
-<img align="right" width="245" height="190" src="main/docs/images/redbote.png">
+<img align="right" width="245" height="190" src="https://github.com/red-bote/VHDL_Demos/blob/main/docs/images/redbote.png">
 
 # VHDL Demos
 
