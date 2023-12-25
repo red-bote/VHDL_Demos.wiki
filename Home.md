@@ -10,6 +10,6 @@ For forgotten reasons, these project were developed in [Vivado 2020.2 HLx Editio
 
 The [VHDL Demos Readme](../blob/main/README.md) includes more extensive setup instructions for Vivado.
 
-Please refer to the [Basys 3 user manual](https://digilent.com/reference/_media/basys3:basys3_rm.pdf) to be sure that the board is being used correctly.
+Please refer to the [Basys 3 user manual](https://digilent.com/reference/_media/basys3:basys3_rm.pdf) to ensure that the board is installed and configured properly.
 
 [Next](New-Vivado-Project-Setup)
