@@ -33,10 +33,25 @@ In the constraints file, _clk_, _seg_, and _an_ signals should be uncommented. P
 
 # Basic Example, Single SSD Digit
 
-A VHDL _case_ block specifies a lookup table that takes 4-bits as input and outputs the set of bits to be applied to the _seg_ pins (cathode terminals of the SSD) to display the corresponding hex-digit. The lookup table is shown here inside a process block, with the 4-bit input *digit_bits* indicated in the sensitivity list and *seg_data* as the table output: 
+A VHDL _case_ block specifies a lookup table that takes 4-bits as input and outputs the set of bits to be applied to the _seg_ pins (cathode terminals of the SSD) to display the corresponding hex-digit. The lookup table is shown here inside a process block, with the 4-bit input *digit_bits* indicated in the sensitivity list and *seg_data* as the table output.  
+
+The _ssd_ entity is shown below. Ports are connected to the module from the top-level, but _clk_ is not actually used yet as it's purely combinatorial logic at this point. As an initial example, the module only drives a single SSD digit, there is no multiplexing logic or timing yet.
 
 ```vhdl
+entity ssd is
+    Port ( clk : in STD_LOGIC;
+           data : in STD_LOGIC_VECTOR (15 downto 0);
+           seg : out STD_LOGIC_VECTOR (6 downto 0);
+           an : out STD_LOGIC_VECTOR (3 downto 0));
+end ssd;
+
+architecture Behavioral of ssd is
+    signal digit_bits : std_logic_vector(3 downto 0);
+    signal seg_data : std_logic_vector(7 downto 0);
+begin
+    digit_bits <= data(3 downto 0);    -- only lower 4-bits of data are displayed
     seg_decode_p : process (digit_bits)
+
     begin
         case digit_bits is
             when "0000" => seg_data <= "01000000"; -- "0" 
@@ -57,6 +72,11 @@ A VHDL _case_ block specifies a lookup table that takes 4-bits as input and outp
             when others => seg_data <= "00001110"; -- "F" (1111) 
         end case;
     end process seg_decode_p;
+
+    seg <= seg_data(6 downto 0);
+    an <= (others => '0');  -- all 4 SSD digits active with the same segments illuminated
+
+end Behavioral;
 ```
 
 
