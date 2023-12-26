@@ -2,7 +2,7 @@
 
 The built-in peripherals integrated onto the Basys 3 board include a seven-segment display with 4 digits. For reference regarding the pinout from the Artix-7, it shown in the [Basys 3 user manual](https://digilent.com/reference/_media/basys3:basys3_rm.pdf) or a quick link to the diagram is [[here|Home]].
 
-The individual digits of the SSD have 7 cathode connections for all the segments, as well as an additional cathode connection to the decimal point. The anodes of each digit are connected together for a common-anode configuration. To illuminate a segment the cathode is driven low and the anode driven high. Note that the Basys 3 has the anode signal from the FPGA driving the base of a transistor to provide adequate current to the LED segment so from the perspective of the VHDL code a logic-high signal drives the anode. 
+The individual digits of the SSD have 7 cathode connections for all the segments, as well as an additional cathode connection to the decimal point. The anodes of each digit are connected together for a common-anode configuration. To illuminate a segment the anode driven high and the cathode is driven low. Note that the Basys 3 has the anode signal from the FPGA driving the base of a transistor to provide adequate current to the LED segment so from the perspective of the VHDL code, a logic-low signal drives the anode. 
 
 The image of a typical SSD is from a manufacturer data sheet downloaded from [Farnell](https://www.farnell.com/datasheets/2095789.pdf). Schematic _A_ is a single SSD digit with all the anodes tied together to pin 3 and pin 8 of the IC package. _B_ has all the cathodes tied together to pin 3 and pin 8.
 
@@ -24,16 +24,6 @@ The following external IO ports can be defined in the Module Definition:
   | seg        | out        | Checked | 6    |  0   |
   | an         | out        | Checked | 3    |  0   |
 
-
-Add Sources, Add Files and browse to _xstug_examples/HDL_Coding_Techniques/counters/counters_8.vhd_
-
-Add Sources, Add Files and browse to _xstug_examples/HDL_Coding_Techniques/rams/rams_21c.vhd_
-
-Add Sources, Add Files and browse to _xstug_examples/HDL_Coding_Techniques/decoders/decoders_2.vhd_
-
-
-Be sure to uncomment `use IEEE.NUMERIC_STD.ALL;` to allow using _unsigned_ signals.
-
 In the constraints file, _clk_, _seg_, and _an_ signals should be uncommented. Port definitions for _an_ and _seg_ signals in the top-level entity are:
 
 ```vhdl
@@ -41,9 +31,7 @@ In the constraints file, _clk_, _seg_, and _an_ signals should be uncommented. P
            seg : out STD_LOGIC_VECTOR (6 downto 0);
 ```
 
-_counters_8_ provides both the output to show on the SSD, as well as the refresh timing that multiplexes the anode drive signal to the segments. The refresh timing derives from a 2-bit counter with high enough rate that the all 4 digits appear to be on continuously.
-
-To display a 16-bit counter is straightforward, with each 4-bit nibble of the counter mapped to 1 of the 16 available segment encodings stored in the lookup table (_rams_21c_). The digit-selection process selects the visible digit according to the 2-bit counter/selector. The 4-bit digit data is used as address into the ROM to select the segment encoding. 
+# Basic Example, Single SSD Digit
 
 A VHDL _case_ block specifies a lookup table that takes 4-bits as input and outputs the set of bits to be applied to the _seg_ pins (cathode terminals of the SSD) to display the corresponding hex-digit. The lookup table is shown here inside a process block, with the 4-bit input *digit_bits* indicated in the sensitivity list and *seg_data* as the table output: 
 
@@ -69,8 +57,23 @@ A VHDL _case_ block specifies a lookup table that takes 4-bits as input and outp
             when others => seg_data <= "00001110"; -- "F" (1111) 
         end case;
     end process seg_decode_p;
-
 ```
+
+
+# Multiplexed Digits
+
+Add Sources, Add Files and browse to _xstug_examples/HDL_Coding_Techniques/counters/counters_8.vhd_
+
+Add Sources, Add Files and browse to _xstug_examples/HDL_Coding_Techniques/rams/rams_21c.vhd_
+
+Add Sources, Add Files and browse to _xstug_examples/HDL_Coding_Techniques/decoders/decoders_2.vhd_
+
+Be sure to uncomment `use IEEE.NUMERIC_STD.ALL;` to allow using _unsigned_ signals.
+
+
+_counters_8_ provides both the output to show on the SSD, as well as the refresh timing that multiplexes the anode drive signal to the segments. The refresh timing derives from a 2-bit counter with high enough rate that the all 4 digits appear to be on continuously.
+
+To display a 16-bit counter is straightforward, with each 4-bit nibble of the counter mapped to 1 of the 16 available segment encodings stored in the lookup table (_rams_21c_). The digit-selection process selects the visible digit according to the 2-bit counter/selector. The 4-bit digit data is used as address into the ROM to select the segment encoding. 
 
 In the following architecture definition, the lookup-table is implemented by importing and modifying _rams_21c_:
 
