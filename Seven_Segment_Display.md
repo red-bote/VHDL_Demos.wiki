@@ -12,6 +12,17 @@ This demo makes use of counter and BRAM components described in [XST User Guide 
 
 Follow the instructions in the [[setup guide|New-Vivado-Project-Setup]] to create a new Vivado project or use the project created in that tutorial.
 
+The following external IO ports can be defined in the Module Definition:
+
+  | Port Name  | Direction  | Bus     | MSB  | LSB  |
+  | :--------- | :-------:  | :---:   | :--: | :--: |
+  | clk        | in         |         |      |      |
+  | reset      | in         |         |      |      |
+  | sw         | in         | Checked | 15   |  0   |
+  | seg        | out        | Checked | 6    |  0   |
+  | an         | out        | Checked | 3    |  0   |
+
+
 Add Sources, Add Files and browse to _xstug_examples/HDL_Coding_Techniques/counters/counters_8.vhd_
 
 Add Sources, Add Files and browse to _xstug_examples/HDL_Coding_Techniques/rams/rams_21c.vhd_
