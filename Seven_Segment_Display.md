@@ -2,7 +2,9 @@
 
 The built-in peripherals integrated onto the Basys 3 board include a seven-segment display with 4 digits. For reference regarding the pinout from the Artix-7, it shown in the [Basys 3 user manual](https://digilent.com/reference/_media/basys3:basys3_rm.pdf) or a quick link to the diagram is [[here|Home]].
 
-The individual digits of the SSD have 7 cathode connections for all the segments, as well as an additional cathode connection to the decimal point. The anodes of each digit are connected together for a common-anode configuration. To illuminate a segment the cathode is driven low, and from the perspective of the FPGA, the anode is also a logic-low because the anode signal is driving the base of a transistor to provide adequate current to the LED segment. The illustration is from a manufacturer data sheet of a typical SSD downloaded from [Farnell](https://www.farnell.com/datasheets/2095789.pdf). Schematic _A_ is a single SSD digit with all the anodes tied together to pin 3 and pin 8 of the IC package. _B_ has all the cathodes tied together to pin 3 and pin 8.
+The individual digits of the SSD have 7 cathode connections for all the segments, as well as an additional cathode connection to the decimal point. The anodes of each digit are connected together for a common-anode configuration. To illuminate a segment the cathode is driven low and the anode driven high. Note that the Basys 3 has the anode signal from the FPGA driving the base of a transistor to provide adequate current to the LED segment so from the perspective of the VHDL code a logic-high signal drives the anode. 
+
+The image of a typical SSD is from a manufacturer data sheet downloaded from [Farnell](https://www.farnell.com/datasheets/2095789.pdf). Schematic _A_ is a single SSD digit with all the anodes tied together to pin 3 and pin 8 of the IC package. _B_ has all the cathodes tied together to pin 3 and pin 8.
 
 [[images/bcd/EeaLy3.png]]
 
