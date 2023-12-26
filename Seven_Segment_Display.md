@@ -2,18 +2,15 @@
 
 The built-in peripherals integrated onto the Basys 3 board include a seven-segment display with 4 digits. For reference regarding the pinout from the Artix-7, it shown in the [Basys 3 user manual](https://digilent.com/reference/_media/basys3:basys3_rm.pdf) or a quick link to the diagram is [[here|Home]].
 
-The individual digits of the SSD have 7 cathode connections for all the segments, as well as an additional cathode connection to the decimal point. The anodes of each digit are connected together for a common-anode configuration. To illuminate a segment the cathode is driven low, and from the perspective of the FPGA, the anode is also a logic-low because the anode signal is driving the base of a transistor to provide adequate current to the LED segment. 
+The individual digits of the SSD have 7 cathode connections for all the segments, as well as an additional cathode connection to the decimal point. The anodes of each digit are connected together for a common-anode configuration. To illuminate a segment the cathode is driven low, and from the perspective of the FPGA, the anode is also a logic-low because the anode signal is driving the base of a transistor to provide adequate current to the LED segment. The illustration is from a manufacturer data sheet of a typical SSD downloaded from [Farnell](https://www.farnell.com/datasheets/2095789.pdf). Schematic _A_ is a single SSD digit with all the anodes tied together to pin 3 and pin 8 of the IC package. _B_ has all the cathodes tied together to pin 3 and pin 8.
 
 [[images/bcd/EeaLy3.png]]
 
 # Project Setup
 
-Download Xilinx XST Examples:
-_https://support.xilinx.com/s/question/0D52E00006hpNo9SAE/xstugexamples-disappeared?language=en_US_
+This demo makes use of counter and BRAM components described in [XST User Guide for Virtex-6, Spartan-6, and 7 Series Devices UG687](https://docs.xilinx.com/v/u/en-US/xst_v6s6). Contents of that archive are here on [this GitHub repo](https://github.com/red-bote/xilinx_xstug_examples.git). 
 
-The referring document for the example code is [XST User Guide for Virtex-6, Spartan-6, and 7 Series Devices UG687](https://docs.xilinx.com/v/u/en-US/xst_v6s6)
-
-Follow the instructions in the [setup guide](../intro/Readme.md) to create a new Vivado project or use the project created in that tutorial.
+Follow the instructions in the [[setup guide|New-Vivado-Project-Setup]] to create a new Vivado project or use the project created in that tutorial.
 
 Add Sources, Add Files and browse to _xstug_examples/HDL_Coding_Techniques/counters/counters_8.vhd_
 
