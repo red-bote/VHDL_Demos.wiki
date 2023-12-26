@@ -8,7 +8,7 @@ The individual digits of the SSD have 7 cathode connections for all the segments
 
 # Project Setup
 
-This demo makes use of counter and BRAM components described in [XST User Guide for Virtex-6, Spartan-6, and 7 Series Devices UG687](https://docs.xilinx.com/v/u/en-US/xst_v6s6). Contents of that archive are here on [this GitHub repo](https://github.com/red-bote/xilinx_xstug_examples.git). 
+This demo makes use of counter and _BRAM_ components described in [XST User Guide for Virtex-6, Spartan-6, and 7 Series Devices UG687](https://docs.xilinx.com/v/u/en-US/xst_v6s6). Contents of that archive are here on [this GitHub repo](https://github.com/red-bote/xilinx_xstug_examples.git). 
 
 Follow the instructions in the [[setup guide|New-Vivado-Project-Setup]] to create a new Vivado project or use the project created in that tutorial.
 
@@ -32,7 +32,7 @@ Add Sources, Add Files and browse to _xstug_examples/HDL_Coding_Techniques/decod
 
 Be sure to uncomment `use IEEE.NUMERIC_STD.ALL;` to allow using _unsigned_ signals.
 
-In the .xdc, _clk_, _seg_, and _an_ signal constraint definitions should be uncommented. Port definitions for _an_ and _seg_ signals in the top-level entity are:
+In the constraints file, _clk_, _seg_, and _an_ signals should be uncommented. Port definitions for _an_ and _seg_ signals in the top-level entity are:
 
 ```vhdl
            an : out STD_LOGIC_VECTOR (3 downto 0);
@@ -43,7 +43,7 @@ _counters_8_ provides both the output to show on the SSD, as well as the refresh
 
 To display a 16-bit counter is straightforward, with each 4-bit nibble of the counter mapped to 1 of the 16 available segment encodings stored in the lookup table (_rams_21c_). The digit-selection process selects the visible digit according to the 2-bit counter/selector. The 4-bit digit data is used as address into the ROM to select the segment encoding. 
 
-In the following VHDL code, a lookup table is implemented in the segment decoder process that takes the selected 4-bit digit_bits and outputs the set of bits to be applied to the _seg_ pins:
+A VHDL _case_ block specifies a lookup table that takes 4-bits as input and outputs the set of bits to be applied to the _seg_ pins (cathode terminals of the SSD) to display the corresponding hex-digit. The lookup table is shown here inside a process block, with the 4-bit input *digit_bits* indicated in the sensitivity list and *seg_data* as the table output: 
 
 ```vhdl
     seg_decode_p : process (digit_bits)
