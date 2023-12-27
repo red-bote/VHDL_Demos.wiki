@@ -79,14 +79,113 @@ begin
 end Behavioral;
 ```
 
-
 # Multiplexed Digits
 
-Add Sources, Add Files and browse to _xstug_examples/HDL_Coding_Techniques/counters/counters_8.vhd_
+The SSD is used to display a 16-bit value in hexadecimal format. A 2-bit counter provides the timing that cycles the anode driving logic between the 4 digits. The refresh counter also works to split the 16-bit value into the sets of 4-bits that comprise each hex digit for display on the appropriate SSD.  
 
-Add Sources, Add Files and browse to _xstug_examples/HDL_Coding_Techniques/rams/rams_21c.vhd_
+From  *xstug_examples* add to the project:
+ * HDL_Coding_Techniques/counters/counters_5.vhd
+ * HDL_Coding_Techniques/counters/counters_8.vhd
+ * HDL_Coding_Techniques/decoders/decoders_2.vhd
 
-Add Sources, Add Files and browse to _xstug_examples/HDL_Coding_Techniques/decoders/decoders_2.vhd_
+The refresh counter uses *counters_8* as a prescaler to set the overall refresh rate, and drives the clock-enable of *counters_5* that generates the actual refresh count.
+
+```vhdl
+entity refresh_counter is
+    generic (PRESCALER : integer := 150000000/1000);
+    Port (
+        reset : in STD_LOGIC;
+        sys_clk : in STD_LOGIC;
+        rfsh_cnt : out STD_LOGIC_VECTOR (1 downto 0));
+end refresh_counter;
+
+architecture Behavioral of refresh_counter is
+    signal presc_cnt : integer range 0 to PRESCALER-1;
+    signal bin_count : std_logic_vector(3 downto 0);
+    signal bin_cntr_ce : std_logic;
+begin
+    u_presc : entity work.counters_8
+    generic map(MAX => PRESCALER)
+    port map(
+        C => sys_clk,
+        CLR => reset,
+        Q => presc_cnt -- integer range 0 to MAX-1);
+    );
+
+    bin_cntr_ce <= '0' when presc_cnt < (PRESCALER-1) else '1';
+
+    u_bcntr : entity work.counters_5
+    port map(
+        C => sys_clk,
+        CLR => reset,
+        CE => bin_cntr_ce,
+        Q => bin_count -- out std_logic_vector(3 downto 0)
+        );
+    rfsh_cnt <= bin_count(1 downto 0);
+end Behavioral;
+```
+
+The multiplexed SSD has an instance of the refresh counter and uses the lower 2-bits to the digit selection process *p_digits*. The anode selection is handled by *decoders_2* as a "One-Cold" 1-of-8 decoder, where only 2-bits input and therefore 4 of the output selections are needed.
+
+```vhdl
+architecture Behavioral of ssd is
+    signal digit_bits : std_logic_vector(3 downto 0);
+    signal seg_data : std_logic_vector(7 downto 0);
+    signal rfsh_cnt : std_logic_vector(1 downto 0);
+    signal anode_sel : std_logic_vector(2 downto 0); -- temp for 1-8 decoder
+    signal decoder_out : std_logic_vector(7 downto 0); -- temp for 1-8 decoder
+begin
+    -- 2-bits counter selects 1 of 4 anodes, and also selects 1 of the 4 sets 
+    -- of 4-bit digits from the 16-bit data value
+    u_rfsh_cnt : entity work.refresh_counter
+    Port map (
+        reset => reset,
+        sys_clk => clk,
+        rfsh_cnt => rfsh_cnt
+    );
+
+    -- digit selection
+    p_digits : process (rfsh_cnt, data)
+    begin
+        if    (rfsh_cnt = "00") then digit_bits <= data(3 downto 0);
+        elsif (rfsh_cnt = "01") then digit_bits <= data(7 downto 4);
+        elsif (rfsh_cnt = "10") then digit_bits <= data(11 downto 8);
+        else                         digit_bits <= data(15 downto 12);
+        end if;
+    end process p_digits;
+
+    -- segment lookup table
+    seg_decode_p : process (digit_bits)
+    begin
+        case digit_bits is
+            when "0000" => seg_data <= "01000000"; -- "0" 
+            when "0001" => seg_data <= "01111001"; -- "1"
+.
+.
+.
+            when "1110" => seg_data <= "00000110"; -- "E"
+            when others => seg_data <= "00001110"; -- "F" (1111) 
+        end case;
+    end process seg_decode_p;
+
+    seg <= seg_data(6 downto 0);
+
+    -- anode selection is low 4-bits of the 1-8 decoder
+    anode_sel <= '0' & rfsh_cnt;
+    u_decoder : entity work.decoders_2
+        port map(
+            sel => anode_sel,
+            res => decoder_out
+        );
+    an <= decoder_out(3 downto 0);
+end Behavioral;
+```
+
+# Segment Lookup from ROM
+
+Uses a block-RAM example as ROM that loads the segment data from an external data file.
+
+Add *HDL_Coding_Techniques/rams/rams_21c.vhd* to the project.
 
 Be sure to uncomment `use IEEE.NUMERIC_STD.ALL;` to allow using _unsigned_ signals.
 
