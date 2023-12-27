@@ -183,7 +183,7 @@ end Behavioral;
 
 # Segment Lookup from ROM
 
-Uses a block-RAM example as ROM that loads the segment data from an external data file.
+The centerpiece of this design has been the VHDL _case_ block that maps a 4-bit data vector to a set of bits that selects the cathode terminals out of the seven segments needed to display the corresponding hex-digit. In the RTL schematic, it can be seen that the tool maps this VHDL construct into an RTL Memory. As a way to make the design more modular, a block-RAM can be used explicitly to infer a ROM that loads the segment data from an external data file. It's possibly that the resulting RTL schematic may not even be any different. 
 
 Add *HDL_Coding_Techniques/rams/rams_21c.vhd* to the project.
 
