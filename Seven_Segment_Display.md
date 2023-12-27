@@ -125,7 +125,7 @@ begin
 end Behavioral;
 ```
 
-The multiplexed SSD has an instance of the refresh counter and uses the lower 2-bits to the digit selection process *p_digits*. The anode selection is handled by *decoders_2* as a "One-Cold" 1-of-8 decoder, where only 2-bits input and therefore 4 of the output selections are needed.
+The multiplexed SSD has an instance of the refresh counter and uses the lower 2-bits to the digit selection process *p_digits*. The anode selection is handled by *decoders_2* as a "One-Cold" 1-of-8 decoder. Since only 2-bits input and therefore 4 of the output selections are needed from the decoder, *anode_sel* and *decoder_out* are used as intermediate signals that match up to the port width of the decoder.
 
 ```vhdl
 architecture Behavioral of ssd is
