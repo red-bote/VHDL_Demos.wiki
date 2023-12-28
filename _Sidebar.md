@@ -7,7 +7,7 @@ https://docs.github.com/en/communities/documenting-your-project-with-wikis/editi
 - [[New Vivado Project Setup|New-Vivado-Project-Setup]]
 - [[VHDL Testbench|VHDL_testbench]]
 
-## Basic Demos
+## Component Demos
 - [[Up Counter|Up_Counter]]
 - [[Cascaded-Counters]]
 - [[ROM Array|ROM_Array]]
