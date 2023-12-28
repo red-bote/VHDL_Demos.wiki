@@ -66,10 +66,15 @@ end syn;
 
 ## Tool Warnings
 
-The design operates as expected, but there is a warning from the Vivado synthesis tool:
-[Place 46-29] place_design is not in timing mode. Skip physical synthesis in placer
+A novice attempt to explain and correct some Vivado warnings.
 
-The _data_ connection inside *rams_21c* not within the synchronous process.
+### place_design is not in timing mode
+
+The design operates as expected, but there is a warning from the Vivado synthesis tool:
+
+`[Place 46-29] place_design is not in timing mode. Skip physical synthesis in placer`
+
+The _data_ connection inside *rams_21c* not within the synchronous process, and _data_ is being connected directly to _led_.
 
 The *rams_top* architecture is updated with the _led_ connection moved inside a process synchronized to rising edge of _clk_, which clears away the warning. 
 
@@ -92,6 +97,19 @@ begin
     end process out_proc;
 
 end Behavioral;
+```
+
+### TIMING input delay is missing, output delay is missing
+
+These warnings would be encountered typically when running the Design Rule Checks. Under the _SYNTHESIS_ section of the Flow Navigator, select Run Synthesis and Report Methodology.
+
+It may be safe to ignore these warnings, they have to do with the fact that Vivado doesn't have enough information to determine the timing impact of connections from the external I/O pins on the board to the FPGA. The warnings can be suppressed with directives in the constraints file telling Vivado to ignore these "false paths" and avoid adding all the verbose warnings to the message log.
+
+The Set False Path wizard tool in the Vivado IDE is available to help generate the *false_path* directives. If you know the correct syntax, the directives can be added to the constraints file directly:
+
+```
+set_false_path -from [get_ports *sw*] -to [get_clocks sys_clk_pin]
+set_false_path -from [get_clocks sys_clk_pin] -to [get_ports *led*]
 ```
 
 
