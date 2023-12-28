@@ -64,6 +64,35 @@ begin
 end syn;
 ```
 
+## Tool Warnings
+
+The design operates as expected, but there is a warning from the Vivado synthesis tool:
+[Place 46-29] place_design is not in timing mode. Skip physical synthesis in placer
+
+The _data_ connection inside *rams_21c* not within the synchronous process.
+
+The *rams_top* architecture is updated with the _led_ connection moved inside a process synchronized to rising edge of _clk_, which clears away the warning. 
+
+```vhdl
+begin
+    ram_addr <= sw(5 downto 0);
+    u_rom : entity work.rams_21c
+    port map (
+        clk => clk,
+        en => '1',
+        addr => ram_addr,
+        data => ram_data
+    );
+
+    out_proc : process(clk)
+    begin
+        if rising_edge(clk) then
+            led <= ram_data(15 downto 0);
+        end if;
+    end process out_proc;
+
+end Behavioral;
+```
 
 
 
