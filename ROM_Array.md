@@ -116,57 +116,22 @@ The Set False Path wizard tool in the Vivado IDE is available to help generate t
 
 [[images/rams/rb0pkT.png]]
 
-In the *Set False Path* dialog shown below, the _sw_ is searched in endpoints of type I/O port and the Set button populates the Command string with the *get_ports* directive. 
+In the *Set False Path* dialog shown below, the _sw_ input port is searched in endpoints of type I/O port and the Set button populates the Command string with the *get_ports* directive. 
 
 [[images/rams/tEkLl7.png]]
 
-In a similar fashion *sys_clk_pin is appended to the command string as the End Point of the false path. 
+In a similar fashion *sys_clk_pin* is appended to the command string as the End Point of the false path. 
+
 [[images/rams/OarrYc.png]]
 
+The false path for the _led_ output ports is specified as **From** *sys_clk_pin* and **To** _led*_.
 
+[[images/rams/5V2dRC.png]]
 
-uncomment `use IEEE.NUMERIC_STD.ALL;` in the generated top file to make the VHDL _unsigned_ type available.
+The newly generated false path directives must be added to the constraints configuration of the project. When the synthesized design is closed, Vivado will show the *Save Constraints* prompt where *Basys-3-Master.xdc* can be selected for update. 
 
-Add Sources, Add Files and browse to *xstug_examples/HDL_Coding_Techniques/counters/counters_8.vhd*
+[[images/rams/pBEuyp.png]]
 
-Add Sources, Add Files and browse to *xstug_examples/HDL_Coding_Techniques/rams/rams_21c.vhd*
-
-*rams_21c* describes a read-only-memory realized as a VHDL array that implements a lookup table. In the code below, the address input of *rams_21c* is driven from output _Q_ of the counter. 
-
-The data from the ROM is used to drive patterns onto the LEDs.
-
-```vhdl
-architecture archi of rams_top is
-    signal counter_out : integer range 0 to 2**CNTR_BITS-1;
-    signal ram_address : std_logic_vector(5 downto 0);
-    signal ram_data : std_logic_vector(19 downto 0);
-begin
-    u_counter : entity work.counters_8
-        generic map(MAX => 2**CNTR_BITS-1)
-        port map(
-            C => clk,
-            CLR => reset, -- active high
-            Q => counter_out); -- integer output
-
-    clk_proc : process(clk)
-        variable counter_reg : unsigned (CNTR_BITS-1 downto 0);
-    begin
-        if rising_edge (clk)
-        then
-            counter_reg := to_unsigned(counter_out, counter_reg'length);
-            ram_address <= std_logic_vector(counter_reg(CNTR_BITS-1 downto 25));
-        end if;
-    end process clk_proc;
-
-    u_rom : entity work.rams_21c
-        port map(
-            clk => clk,
-            en => '1',
-            addr => ram_address,
-            data => ram_data
-        );
-
-    led(15 downto 0) <= ram_data(15 downto 0);
-```
+Reopen Synthesis and Rerun Report Methodology, there should be “No Violations Found”.
 
 [[Next|Seven_Segment_Display]]
