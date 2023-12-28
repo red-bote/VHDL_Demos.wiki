@@ -116,11 +116,12 @@ The Set False Path wizard tool in the Vivado IDE is available to help generate t
 
 [[images/rams/rb0pkT.png]]
 
-In the *Set False Path* dialog shown below, the _sw_ is searched in endpoints of type I/O port and the Set button populates the Command string with the *get_ports* directive. In a similar fashion *sys_clk_pin is appended to the command string as the End Point of the false path. 
+In the *Set False Path* dialog shown below, the _sw_ is searched in endpoints of type I/O port and the Set button populates the Command string with the *get_ports* directive. 
 
 [[images/rams/tEkLl7.png]]
 
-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
+In a similar fashion *sys_clk_pin is appended to the command string as the End Point of the false path. 
+[[images/rams/OarrYc.png]]
 
 
 
