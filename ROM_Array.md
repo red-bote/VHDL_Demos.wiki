@@ -105,7 +105,7 @@ These warnings would be encountered typically when running the Design Rule Check
 
 It may be safe to ignore these warnings, they have to do with the fact that Vivado doesn't have enough information to determine the timing impact of connections from the external I/O pins on the board to the FPGA. The warnings can be suppressed with directives in the constraints file telling Vivado to ignore these "false paths" and avoid adding all the verbose warnings to the message log.
 
-The Set False Path wizard tool in the Vivado IDE is available to help generate the *false_path* directives. If you know the correct syntax, the directives can be added to the constraints file directly:
+The Set False Path wizard tool in the Vivado IDE is available to help generate the *false_path* directives. If you know the correct syntax, the directives can be added directly to the constraints file:
 
 ```
 set_false_path -from [get_ports *sw*] -to [get_clocks sys_clk_pin]
