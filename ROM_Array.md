@@ -6,7 +6,12 @@ The complete demo project can be found [in the VHDL Demos repo](../blob/main/xst
 
 You can [clone a github repo](https://github.com/thomasrussellmurphy/xilinx_xstug_examples) to obtain the code files for the [Xilinx XST Examples](https://support.xilinx.com/s/question/0D52E00006hpNo9SAE/xstugexamples-disappeared?language=en_US).
 
-In a [[new Vivado project|New-Vivado-Project-Setup]], uncomment `use IEEE.NUMERIC_STD.ALL;` in the generated top file to make the VHDL _unsigned_ type available.
+## Setup
+
+In a [[new Vivado project|New-Vivado-Project-Setup]], the top file should have external ports for _clk_, _reset_, _sw_, and _led_.
+
+
+uncomment `use IEEE.NUMERIC_STD.ALL;` in the generated top file to make the VHDL _unsigned_ type available.
 
 Add Sources, Add Files and browse to *xstug_examples/HDL_Coding_Techniques/counters/counters_8.vhd*
 
