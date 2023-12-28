@@ -81,7 +81,8 @@ end Behavioral;
 
 # Multiplexed Digits
 
-images/ssd/w9ZUxt.png
+[[images/ssd/w9ZUxt.png]]
+
 The SSD is used to display a 16-bit value in hexadecimal format. A 2-bit counter provides the timing that cycles the anode driving logic between the 4 digits. The refresh counter also works to split the 16-bit value into the sets of 4-bits that comprise each hex digit for display on the appropriate SSD.  
 
 From  *xstug_examples* add to the project:
