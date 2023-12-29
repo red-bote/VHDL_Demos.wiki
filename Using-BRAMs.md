@@ -1,4 +1,4 @@
-# ROMs Using Block RAM Resources
+# Xilinx Block RAMs
 
 Attempting to infer BRAM resources for ROM application on Xilinx FPGA with VHDL.
 
@@ -131,3 +131,21 @@ The following code illustrates entity instantiation with the architecture name d
         data => ram_data
         );
 ```
+
+
+## Inferring BRAM Examples 
+
+VHDL code for a single-port RAM with synchronous read (read through):
+
+*xstug_examples/HDL_Coding_Techniques/rams/rams_07.vhd*
+
+"A true synchronous read is the synchronization mechanism available in Virtex block RAMs, where the read address is registered on the RAM clock edge."
+
+Downloadable vhd file equivalent to the Xilinx XST User Guide single-port RAM with synchronous read (read through):
+
+https://forum.digikey.com/t/ram-vhdl/12846
+
+"This RAM uses a write-before-read architecture. During a write cycle, the RAM writes the data before reading it on the output port, so the data shown on the output port is the same as that being written, rather than the old data that is being overwritten."
+
+VHDL code for a single-port block RAM with enable: rams_08.vhd
+
