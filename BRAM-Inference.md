@@ -66,6 +66,10 @@ begin
 end behavioral;
 ```
 
+Run synthesis (or implementation) tool an check the results under the Design Runs tab, or run Utilization for more detailed information:
+[[images/rams/SQCrpV.png]]
+
+
 ## Multiple Architectures in VHDL Module
 
 The *ram_comp* entity shows an example of multiple alternate architectures that can instantiated from the component. 
