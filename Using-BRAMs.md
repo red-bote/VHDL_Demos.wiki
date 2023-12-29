@@ -6,6 +6,17 @@ You can [clone a github repo](https://github.com/thomasrussellmurphy/xilinx_xstu
 
 [Vivado Design Suite User Guide Synthesis UG901](https://www.amd.com/content/dam/xilinx/support/documents/sw_manuals/xilinx2022_1/ug901-vivado-synthesis.pdf) is the newer document, the archive of the code samples, as mentioned on [edaboard](https://www.edaboard.com/threads/looking-for-ug901-vivado-synthesis-examples-zip.393493/) is a [registered download](https://www.xilinx.com/cgi-bin/docs/ctdoc?cid=bb4afc47-ac18-4267-8a5c-5eaa2c3f21d8;d=ug901-vivado-synthesis-examples.zip), there is no direct link.
 
+## Block Memory on the FPGA
+
+Bulk memory storage is important for many applications. Blocks of memory can be constructed on the FPGA from the basic building elements of flip-flops and lookup-tables. An FPGA device is likely to offer some amount of dedicated bulk memory, typically referred to as block-RAM or _BRAM_ storage. 
+
+HDL memory descriptions aren't completely analogous to discrete "physical" component RAMs and ROMs. 
+
+In order to synthesize a BRAM, the HDL must describe a synchronous memory, where either the data or the address, or both, are synchronized to the clock. One important consideration for the application is that there may need to be some compensation in the design to account for the clock-cycle consumed to read data from the block RAM. This is encountered in video image generation where the pixel data coming from a video-RAM has to be synchronized exactly to the raster scan timing in order for the image to display properly on the screen at the intended location.
+
+If the HDL does not describe a synchronous memory, a distributed RAM will be synthesized on the FPGA. It may be an advantage to use an asynchronous memory, but the size will be limited compared to that which is typically available from block-RAM resources.
+
+
 ## ROMs Using Block RAM Resources
 
 - `rams_21c` is a ROM with registered address 
