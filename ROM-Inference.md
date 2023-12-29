@@ -4,3 +4,62 @@ Another archive of Xilinx code sample, as mentioned on [edaboard](https://www.ed
 
 [ug901-vivado-synthesis-examples.zip](https://www.xilinx.com/cgi-bin/docs/ctdoc?cid=bb4afc47-ac18-4267-8a5c-5eaa2c3f21d8;d=ug901-vivado-synthesis-examples.zip)
 
+The *ram_comp* entity shows an example of multiple alternate architectures that can instantiated from the component. *rams_21c* is VHDL code for a ROM with registered address (ROMs Using Block RAM Resources). *roms_1* was imported from *ug901-vivado-synthesis-examples* and infers a BRAM. 
+
+```vhdl
+entity ram_comp is
+    Port ( clk : in STD_LOGIC;
+           addr : in STD_LOGIC_VECTOR(5 downto 0);
+           data : out STD_LOGIC_VECTOR(19 downto 0));
+end ram_comp;
+
+architecture arch_rams_21c of ram_comp is
+    signal ram_addr : std_logic_vector(5 downto 0);
+    signal ram_data : std_logic_vector(19 downto 0);
+begin
+    ram_addr <= addr;
+
+    u_rom : entity work.rams_21c
+    port map (
+        clk => clk,
+        en => '1',
+        addr => ram_addr, -- in std_logic_vector(5 downto 0);
+        data => ram_data -- out std_logic_vector(19 downto 0));
+    );
+    data <= ram_data;
+end arch_rams_21c;
+
+architecture arch_roms_1 of ram_comp is
+    signal ram_addr : std_logic_vector(5 downto 0);
+    signal ram_data : std_logic_vector(19 downto 0);
+begin
+    ram_addr <= addr;
+
+    u_rom : entity work.roms_1
+    port map (
+        clk => clk,
+        en => '1',
+        addr => ram_addr, -- in std_logic_vector(5 downto 0);
+        data => ram_data -- out std_logic_vector(19 downto 0));
+    );
+    data <= ram_data;
+end arch_roms_1;
+```
+
+The following code illustrates entity instantiation with the architecture name designated explicitly:
+
+```
+    u_ram : entity work.ram_comp(arch_roms_1)
+    Port map(
+        clk => clk,
+        addr => ram_addr,
+        data => ram_data
+        );
+
+    u_ram : entity work.ram_comp(arch_rams_21c)
+    Port map(
+        clk => clk,
+        addr => ram_addr,
+        data => ram_data
+        );
+```
