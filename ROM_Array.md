@@ -101,9 +101,11 @@ end Behavioral;
 
 ### TIMING input delay is missing, output delay is missing
 
-These warnings would be encountered typically when running the Design Rule Checks. Under the _SYNTHESIS_ section of the Flow Navigator, select Run Synthesis and Report Methodology.
+These warnings may not be noticed unless you happen to run the Design Rule Checks. Under the _SYNTHESIS_ section of the Flow Navigator, select Run Synthesis and Report Methodology.
 
 It may be safe to ignore these warnings, they have to do with the fact that Vivado doesn't have enough information to determine the timing impact of connections from the external I/O pins on the board to the FPGA. The warnings can be suppressed with directives in the constraints file telling Vivado to ignore these "false paths" and avoid adding all the verbose warnings to the message log.
+
+There's a comment [here](https://electronics.stackexchange.com/questions/635516/basys-3-fpga-7-segment-display-output-delay) and hopefully update with some additional information.
 
 If you know the correct syntax, the directives can be added directly to the constraints file:
 
