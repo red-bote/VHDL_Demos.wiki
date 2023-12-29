@@ -13,7 +13,7 @@ entity ram_comp is
            data : out STD_LOGIC_VECTOR(19 downto 0));
 end ram_comp;
 
-architecture arch_rams_21c of ram_comp is
+architecture arch_rams_21c of ram_comp is              -- arch_rams_21c
     signal ram_addr : std_logic_vector(5 downto 0);
     signal ram_data : std_logic_vector(19 downto 0);
 begin
@@ -29,7 +29,7 @@ begin
     data <= ram_data;
 end arch_rams_21c;
 
-architecture arch_roms_1 of ram_comp is
+architecture arch_roms_1 of ram_comp is              -- arch_roms_1
     signal ram_addr : std_logic_vector(5 downto 0);
     signal ram_data : std_logic_vector(19 downto 0);
 begin
