@@ -30,7 +30,7 @@ If the HDL does not describe a synchronous memory, a distributed RAM will be syn
 - `rams_21a` is a ROM with registered output (template 1)
 - `roms_1` is nearly identical to *rams_21a*, it was imported from *ug901-vivado-synthesis-examples* and infers a BRAM. 
 
-Only the circuit using *roms_1* inferred a BRAM in this test. `roms_1` has 2 lines of code that *rams_21a* does not have:
+Only the circuit using *roms_1* inferred a BRAM in this test. `roms_1` has The RAM_STYLE attribute (discussed in Chapter 4: HDL Coding Techniques of [Vivado User Guide Synthesis UG901](https://www.amd.com/content/dam/xilinx/support/documents/sw_manuals/xilinx2022_1/ug901-vivado-synthesis.pdf)) which *rams_21a* does not have:
 ```vhdl
   attribute rom_style : string;
   attribute rom_style of ROM : signal is "block";
