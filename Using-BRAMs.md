@@ -2,9 +2,8 @@
 
 Attempting to infer BRAM resources for ROM application on Xilinx FPGA with VHDL.
 
-Another archive of Xilinx code sample, as mentioned on [edaboard](https://www.edaboard.com/threads/looking-for-ug901-vivado-synthesis-examples-zip.393493/) but it is a registered download, there is no direct link
+The archive of the [Xilinx UG901](https://www.amd.com/content/dam/xilinx/support/documents/sw_manuals/xilinx2022_1/ug901-vivado-synthesis.pdf) code samples, as mentioned on [edaboard](https://www.edaboard.com/threads/looking-for-ug901-vivado-synthesis-examples-zip.393493/) is a [registered download](https://www.xilinx.com/cgi-bin/docs/ctdoc?cid=bb4afc47-ac18-4267-8a5c-5eaa2c3f21d8;d=ug901-vivado-synthesis-examples.zip), there is no direct link.
 
-[ug901-vivado-synthesis-examples.zip](https://www.xilinx.com/cgi-bin/docs/ctdoc?cid=bb4afc47-ac18-4267-8a5c-5eaa2c3f21d8;d=ug901-vivado-synthesis-examples.zip)
 
 ## ROMs Using Block RAM Resources
 
