@@ -1,10 +1,22 @@
-Another page on ROM resources on Xilinx FPGA with VHDL.
+# Attempting to infer BRAM resources for ROM application on Xilinx FPGA with VHDL.
 
 Another archive of Xilinx code sample, as mentioned on [edaboard](https://www.edaboard.com/threads/looking-for-ug901-vivado-synthesis-examples-zip.393493/) but it is a registered download, there is no direct link
 
 [ug901-vivado-synthesis-examples.zip](https://www.xilinx.com/cgi-bin/docs/ctdoc?cid=bb4afc47-ac18-4267-8a5c-5eaa2c3f21d8;d=ug901-vivado-synthesis-examples.zip)
 
-The *ram_comp* entity shows an example of multiple alternate architectures that can instantiated from the component. *rams_21c* is VHDL code for a ROM with registered address (ROMs Using Block RAM Resources). *roms_1* was imported from *ug901-vivado-synthesis-examples* and infers a BRAM. 
+## ROMs Using Block RAM Resources
+
+- `rams_21c` is a ROM with registered address 
+- `rams_21a` is a ROM with registered output (template 1)
+- `roms_1` is nearly identical to *rams_21a*, it was imported from *ug901-vivado-synthesis-examples* and infers a BRAM. 
+
+Only the circuit using *roms_1* inferred a BRAM in this test. `roms_1` has 2 lines of code that *rams_21a* does not have:
+```vhdl
+  attribute rom_style : string;
+  attribute rom_style of ROM : signal is "block";
+```
+
+The *ram_comp* entity shows an example of multiple alternate architectures that can instantiated from the component. 
 
 ```vhdl
 entity ram_comp is
@@ -23,8 +35,8 @@ begin
     port map (
         clk => clk,
         en => '1',
-        addr => ram_addr, -- in std_logic_vector(5 downto 0);
-        data => ram_data -- out std_logic_vector(19 downto 0));
+        addr => ram_addr,
+        data => ram_data
     );
     data <= ram_data;
 end arch_rams_21c;
@@ -39,8 +51,8 @@ begin
     port map (
         clk => clk,
         en => '1',
-        addr => ram_addr, -- in std_logic_vector(5 downto 0);
-        data => ram_data -- out std_logic_vector(19 downto 0));
+        addr => ram_addr,
+        data => ram_data
     );
     data <= ram_data;
 end arch_roms_1;
