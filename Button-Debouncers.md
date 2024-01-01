@@ -1,4 +1,6 @@
-First attempt at button debouncing from scratch. Recalling the idea of holding a string of samples in a series of latches or a shift register to allow the button contacts to settle. Also wanting to have buttons that could act on momentary presses and releases, and to also detect a held down button. The code below is the crude attempt using a few registers to buffer the button sample. The momentary _make_ **almost** works glitch-free.
+First attempt at button debouncing from scratch. Recalling the idea of holding a string of samples in a series of latches or a shift register to allow the button contacts to settle. Also wanting to have buttons that could act on momentary presses and releases, and to also detect a held down button.
+
+The code below is the crude attempt using a few registers to buffer the button sample. It creates a button action that increments a counter. The counter should increment 1 for each press (or release, depending upon the action desired). The momentary _make_ **almost** works glitch-free, but occasionally the counter increments a couple times on a button press rather than just once. The _break_ action surprisingly seems to operate without error and counter is incremented just once per button press (upon release of button).
 
 ```vhdl
     p_clk_pr : process(clk) is
