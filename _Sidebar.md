@@ -13,6 +13,7 @@ https://docs.github.com/en/communities/documenting-your-project-with-wikis/editi
 - [[ROM Array|ROM_Array]]
 - [[Seven Segment Display|Seven_Segment_Display]]
 - [[BCD Counter|BCD-Counter]]
+- [[Accumulator and Button Debouncer|Button-Debounce]]
 
 ## VGA Display
 - [[VGA Sync|VGA_sync]]
