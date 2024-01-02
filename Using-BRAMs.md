@@ -1,0 +1,169 @@
+# Xilinx Block RAMs
+
+Attempting to infer BRAM resources for ROM application on Xilinx FPGA with VHDL. This guide is based mostly on information from [Xilinx XST User Guide UG687](https://docs.xilinx.com/v/u/en-US/xst_v6s6).
+
+You can [clone a github repo](https://github.com/thomasrussellmurphy/xilinx_xstug_examples) to obtain the code files for the [Xilinx XST Examples](https://support.xilinx.com/s/question/0D52E00006hpNo9SAE/xstugexamples-disappeared?language=en_US).
+
+[Vivado Design Suite User Guide Synthesis UG901](https://www.amd.com/content/dam/xilinx/support/documents/sw_manuals/xilinx2022_1/ug901-vivado-synthesis.pdf) is the newer document, the archive of the code samples, as mentioned on [edaboard](https://www.edaboard.com/threads/looking-for-ug901-vivado-synthesis-examples-zip.393493/) is a [registered download](https://www.xilinx.com/cgi-bin/docs/ctdoc?cid=bb4afc47-ac18-4267-8a5c-5eaa2c3f21d8;d=ug901-vivado-synthesis-examples.zip), there is no direct link.
+
+## Block Memory on the FPGA
+
+Bulk memory storage is important for many applications. Blocks of memory can be constructed on the FPGA from the basic building elements of flip-flops and lookup-tables. An FPGA device is likely to offer some amount of dedicated bulk memory, typically referred to as block-RAM or _BRAM_ storage. 
+
+HDL memory descriptions aren't completely analogous to discrete "physical" component RAMs and ROMs. 
+
+### Asynchronous or Synchronous Memory
+
+In order to synthesize a BRAM, the HDL must describe a synchronous memory, where either the data or the address, or both, are synchronized to the clock. One important consideration for the application is that there may need to be some compensation in the design to account for the clock-cycle consumed to read data from the block RAM. This is encountered in video image generation where the pixel data coming from a video-RAM has to be synchronized exactly to the raster scan timing in order for the image to display properly on the screen at the intended location.
+
+If the HDL does not describe a synchronous memory, a distributed RAM will be synthesized on the FPGA. It may be an advantage to use an asynchronous memory, but the size will be limited compared to that which is typically available from block-RAM resources.
+
+### Inferred RAM Primitives
+
+*Infer* used here refers to the ability of the synthesis tool to take a "generic" HDL description (no vendor-specific attributes) and realize the implementation that is best optimized for the underlying FPGA technology. The code examples discussed on this page and presented in the referenced Xilinx documents demonstrate how Xilinx advises to write vendor-neutral HDL code that will cue the tool to infer the intended implementation without explicitly referencing the underlying vendor IP. 
+
+
+
+## ROMs Using Block RAM Resources
+
+- `rams_21c` is a ROM with registered address 
+- `rams_21a` is a ROM with registered output (template 1)
+- `roms_1` is nearly identical to *rams_21a*, it was imported from *ug901-vivado-synthesis-examples* and infers a BRAM. 
+
+Only the circuit using *roms_1* inferred a BRAM in this test. `roms_1` has The RAM_STYLE attribute (discussed in Chapter 4: HDL Coding Techniques of [Vivado User Guide Synthesis UG901](https://www.amd.com/content/dam/xilinx/support/documents/sw_manuals/xilinx2022_1/ug901-vivado-synthesis.pdf)) which *rams_21a* does not have:
+```vhdl
+  attribute rom_style : string;
+  attribute rom_style of ROM : signal is "block";
+```
+
+Complete *roms_1.vhdl* listing (cleaned up on [VHDL Beautifier, Formatter](https://g2384.github.io/work/VHDLformatter.html)):
+```vhdl
+-- ROM Inference on array
+-- File: roms_1.vhd
+library ieee;
+use ieee.std_logic_1164.all;
+use ieee.std_logic_unsigned.all;
+
+entity roms_1 is
+    port (
+        clk : in std_logic;
+        en : in std_logic;
+        addr : in std_logic_vector(5 downto 0);
+        data : out std_logic_vector(19 downto 0)
+    );
+end roms_1;
+
+architecture behavioral of roms_1 is
+    type rom_type is array (63 downto 0) of std_logic_vector(19 downto 0);
+    signal ROM : rom_type := (
+        X"0200A", X"00300", X"08101", X"04000", X"08601", X"0233A", 
+        X"00300", X"08602", X"02310", X"0203B", X"08300", X"04002", 
+        X"08201", X"00500", X"04001", X"02500", X"00340", X"00241", 
+        X"04002", X"08300", X"08201", X"00500", X"08101", X"00602", 
+        X"04003", X"0241E", X"00301", X"00102", X"02122", X"02021", 
+        X"00301", X"00102", X"02222", X"04001", X"00342", X"0232B", 
+        X"00900", X"00302", X"00102", X"04002", X"00900", X"08201", 
+        X"02023", X"00303", X"02433", X"00301", X"04004", X"00301", 
+        X"00102", X"02137", X"02036", X"00301", X"00102", X"02237", 
+        X"04004", X"00304", X"04040", X"02500", X"02500", 
+        X"02500", X"0030D", X"02341", X"08201", X"0400D"
+    );
+    attribute rom_style : string;
+    attribute rom_style of ROM : signal is "BLOCK";
+
+begin
+    process (clk)
+    begin
+        if rising_edge(clk) then
+            if (en = '1') then
+                data <= ROM(conv_integer(addr));
+            end if;
+        end if;
+    end process;
+
+end behavioral;
+```
+
+Run synthesis (or implementation) tool an check the results under the Design Runs tab, or run Utilization for more detailed information:
+[[images/rams/SQCrpV.png]]
+
+
+## Multiple Architectures in VHDL Module
+
+The *ram_comp* entity shows an example of multiple alternate architectures that can instantiated from the component. 
+
+```vhdl
+entity ram_comp is
+    Port ( clk : in STD_LOGIC;
+           addr : in STD_LOGIC_VECTOR(5 downto 0);
+           data : out STD_LOGIC_VECTOR(19 downto 0));
+end ram_comp;
+
+architecture arch_rams_21c of ram_comp is              -- arch_rams_21c
+    signal ram_addr : std_logic_vector(5 downto 0);
+    signal ram_data : std_logic_vector(19 downto 0);
+begin
+    ram_addr <= addr;
+
+    u_rom : entity work.rams_21c
+    port map (
+        clk => clk,
+        en => '1',
+        addr => ram_addr,
+        data => ram_data
+    );
+    data <= ram_data;
+end arch_rams_21c;
+
+architecture arch_roms_1 of ram_comp is              -- arch_roms_1
+    signal ram_addr : std_logic_vector(5 downto 0);
+    signal ram_data : std_logic_vector(19 downto 0);
+begin
+    ram_addr <= addr;
+
+    u_rom : entity work.roms_1
+    port map (
+        clk => clk,
+        en => '1',
+        addr => ram_addr,
+        data => ram_data
+    );
+    data <= ram_data;
+end arch_roms_1;
+```
+
+The following code illustrates entity instantiation with the architecture name designated explicitly:
+
+```
+    u_ram : entity work.ram_comp(arch_roms_1)
+    Port map(
+        clk => clk,
+        addr => ram_addr,
+        data => ram_data
+        );
+
+    u_ram : entity work.ram_comp(arch_rams_21c)
+    Port map(
+        clk => clk,
+        addr => ram_addr,
+        data => ram_data
+        );
+```
+
+
+## Inferring BRAM Examples 
+
+VHDL code for a single-port RAM with synchronous read (read through):
+
+*xstug_examples/HDL_Coding_Techniques/rams/rams_07.vhd*
+
+"A true synchronous read is the synchronization mechanism available in Virtex block RAMs, where the read address is registered on the RAM clock edge."
+
+Downloadable vhd file equivalent to the Xilinx XST User Guide single-port RAM with synchronous read (read through):
+
+https://forum.digikey.com/t/ram-vhdl/12846
+
+"This RAM uses a write-before-read architecture. During a write cycle, the RAM writes the data before reading it on the output port, so the data shown on the output port is the same as that being written, rather than the old data that is being overwritten."
+
+VHDL code for a single-port block RAM with enable: rams_08.vhd
+
