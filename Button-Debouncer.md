@@ -126,7 +126,7 @@ The _make_ action of the push button turns out to be more problematic to detect 
 
 ## Counter with Adder and Register
 
-The accumulator from the previous example code can be replaced with discrete register and adder components for a more-or-less functionally equivalent counter. (*registers_5* initializes to "1111" on reset). There is an additional signal to connected _Q_ from *registers_5* to _A_ of *adders_1*.
+The accumulator from the previous example code can be replaced with discrete register and adder components for a more-or-less functionally equivalent counter. (*registers_5* initializes to "1111" on reset). There is an additional signal to connect `Q` from *registers_5* to `A` of *adders_1*.
 
 ```vhdl
     u_cntr_reg : entity work.registers_5
