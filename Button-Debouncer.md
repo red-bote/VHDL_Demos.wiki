@@ -2,7 +2,7 @@ Demonstration of [accumulator](../blob/main/xst/accumulator/) template with butt
 
 [[images/accumulator/OgajnO.png]]
 
-The top-level VHDL sets up 2 instances of a de-bounced button with one acting on the button "make" event (momentary press) and the other de-bouncer acts on the "break" event (moment of button release). The accumulator increment is then set on either condition and it's value shown on the LEDs. *accumulator_2* from xstug examples is used and allows the accumulator register widths to be specificed in the Generic port. 
+The top-level VHDL sets up 2 instances of a de-bounced button with one *btn_debounce* instance acting on a button "make" event (momentary press) and the other de-bouncer acts on the "break" event (moment of button release). The accumulator increment is then set on either condition and the accumulator output shown on the LEDs. *accumulator_2* from [xilinx_xstug_examples](https://github.com/red-bote/xilinx_xstug_examples) is used and allows the accumulator register widths to be specified as a Generic port. 
 
 ```vhdl
 architecture Behavioral of rtl_top is
