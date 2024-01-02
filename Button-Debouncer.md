@@ -78,7 +78,7 @@ The code below is the crude attempt using a few registers to buffer the button s
     end process p_clk_pr;
 ```
 
-Recalling the idea of holding a string of samples in a series of latches or a shift register to allow the button contacts to settle. A  serial-in/parallel-out shift register is used in place of the flip-flops used in the crude example. A given instance of *btn_debounce* handles a single button. The *btn_make* and *btn_break* outputs provide indicate a momentary condition of the button that registers for 1-clock cycle. On each rising clock, the state of the button input port is sampled and clocked into the 8-bit wide shift register. Comparing the shift register parallel out value to 0xFF is considered fully debounced and pressed. On a value of 0x00 the button is considered fully debounced and released. The *pressed_flag* allows the transition of the button condition to be detected so that the momentary make or break status can be determined. 
+Recalling the idea of holding a string of samples in a series of latches or a shift register to allow the button contacts to settle. A  serial-in/parallel-out shift register is used in place of the flip-flops used in the crude example. A given instance of *btn_debounce* handles a single button. The *btn_make* and *btn_break* outputs provide a momentary condition of the button that registers for 1-clock cycle. On each rising clock, the state of the button input port is sampled and clocked into the 8-bit wide shift register. Comparing the shift register parallel out value to 0xFF is considered fully debounced and pressed. On a value of 0x00 the button is considered fully debounced and released. The *pressed_flag* allows the transition of the button condition to be detected so that the momentary make or break status can be determined. 
 
 ```vhdl
 architecture Behavioral of btn_debounce is
@@ -119,3 +119,6 @@ begin
     btn_pressed <= pressed_flag;
 end Behavioral;
 ```
+
+The _make_ action of the push button turns out to be more problematic to detect without bouncing. The mechanics of the low-cost push-buttons on the Basys 3 board allow the button state to be toggled by wiggling your finger around on the button without fully releasing it. In the debounce circuit design presented, the _break_ detection seems to be completely effective for the purpose of reliably triggering a single increment of the accumulator on an individual button press.
+
