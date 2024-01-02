@@ -122,3 +122,4 @@ end Behavioral;
 
 The _make_ action of the push button turns out to be more problematic to detect without bouncing. The mechanics of the low-cost push-buttons on the Basys 3 board allow the button state to be toggled by wiggling your finger around on the button without fully releasing it. In the debounce circuit design presented, the _break_ detection seems to be completely effective for the purpose of reliably triggering a single increment of the accumulator on an individual button press.
 
+[[Next|VGA_sync]]
