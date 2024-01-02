@@ -78,6 +78,8 @@ The code below is the crude attempt using a few registers to buffer the button s
     end process p_clk_pr;
 ```
 
+## Debounce with shift-register
+
 Recalling the idea of holding a string of samples in a series of latches or a shift register to allow the button contacts to settle. A  serial-in/parallel-out shift register is used in place of the flip-flops used in the crude example. A given instance of *btn_debounce* handles a single button. The *btn_make* and *btn_break* outputs provide a momentary condition of the button that registers for 1-clock cycle. On each rising clock, the state of the button input port is sampled and clocked into the 8-bit wide shift register. Comparing the shift register parallel out value to 0xFF is considered fully debounced and pressed. On a value of 0x00 the button is considered fully debounced and released. The *pressed_flag* allows the transition of the button condition to be detected so that the momentary make or break status can be determined. 
 
 ```vhdl
@@ -121,5 +123,27 @@ end Behavioral;
 ```
 
 The _make_ action of the push button turns out to be more problematic to detect without bouncing. The mechanics of the low-cost push-buttons on the Basys 3 board allow the button state to be toggled by wiggling your finger around on the button without fully releasing it. In the debounce circuit design presented, the _break_ detection seems to be completely effective for the purpose of reliably triggering a single increment of the accumulator on an individual button press.
+
+## The accumulator from the previous example code can be replaced with discrete register and adder components for a more-or-less functionally equivalent counter. (*registers_5* initializes to "1111" on reset). There is an additional signal to connected _Q_ from *registers_5* to _A_ of *adders_1*.
+
+```vhdl
+    u_cntr_reg : entity work.registers_5
+    port map (
+        C => clk,
+        CE => '1',
+        PRE => reset,
+        D => acc_cnt, -- in std_logic_vector (3 downto 0);
+        Q => adder_in_a -- out std_logic_vector (3 downto 0));
+    );
+
+    u_uns_adder : entity work.adders_1
+    generic map (
+        WIDTH => COUNT_BITS)
+    port map (
+        A => adder_in_a,
+        B => acc_add,
+        SUM => acc_cnt
+    );
+```
 
 [[Next|VGA_sync]]
