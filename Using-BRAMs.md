@@ -16,12 +16,11 @@ HDL memory descriptions aren't completely analogous to discrete "physical" compo
 
 In order to synthesize a BRAM, the HDL must describe a synchronous memory, where either the data or the address, or both, are synchronized to the clock. One important consideration for the application is that there may need to be some compensation in the design to account for the clock-cycle consumed to read data from the block RAM. This is encountered in video image generation where the pixel data coming from a video-RAM has to be synchronized exactly to the raster scan timing in order for the image to display properly on the screen at the intended location.
 
-If the HDL does not describe a synchronous memory, a distributed RAM will be synthesized on the FPGA. It may be an advantage to use an asynchronous memory, but the size will be limited compared to that which is typically available from block-RAM resources.
+If the HDL does not describe a synchronous memory, a distributed RAM will be synthesized on the FPGA. There may be an advantage to using an asynchronous memory, but the size of the memory will be limited compared to that which is typically available from block-RAM resources.
 
 ### Inferred RAM Primitives
 
-*Infer* used here refers to the ability of the synthesis tool to take a "generic" HDL description (no vendor-specific attributes) and realize the implementation that is best optimized for the underlying FPGA technology. The code examples discussed on this page and presented in the referenced Xilinx documents demonstrate how Xilinx advises to write vendor-neutral HDL code that will cue the tool to infer the intended implementation without explicitly referencing the underlying vendor IP. 
-
+*Infer* as used in this context pertains to the ability of the synthesis tool to take a "generic" HDL description (no vendor-specific attributes) and realize the implementation that is best optimized for the underlying FPGA technology. The code examples discussed on this page are intended to demonstrate the Xilinx templates for writing vendor-neutral HDL code from which the tool is most likely to infer the intended implementation without explicitly referencing any underlying vendor IP. 
 
 
 ## ROMs Using Block RAM Resources
@@ -149,7 +148,6 @@ The following code illustrates entity instantiation with the architecture name d
         data => ram_data
         );
 ```
-
 
 ## Inferring BRAM Examples 
 
