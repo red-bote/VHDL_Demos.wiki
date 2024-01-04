@@ -1,4 +1,4 @@
-The example project presented on this page demonstrates reading and writing a block RAM in VHDL. 
+The example project presented on this page demonstrates [reading and writing a block RAM](../blob/main/xst/ram_cntr/) in VHDL. 
 
 [[images/bram/XlBYeU.png]]
 
