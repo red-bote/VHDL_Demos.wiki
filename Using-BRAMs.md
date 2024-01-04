@@ -165,3 +165,4 @@ https://forum.digikey.com/t/ram-vhdl/12846
 
 VHDL code for a single-port block RAM with enable: rams_08.vhd
 
+[[Next|BRAM-Example]]
