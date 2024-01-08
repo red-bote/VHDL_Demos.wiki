@@ -1,6 +1,6 @@
 # Xilinx Block RAMs
 
-Attempting to infer BRAM resources for ROM application on Xilinx FPGA with VHDL. This guide is based mostly on information from [Xilinx XST User Guide UG687](https://docs.xilinx.com/v/u/en-US/xst_v6s6).
+Discusses the use of BRAM resources on Xilinx FPGA with VHDL. This guide is based mostly on information from [Xilinx XST User Guide UG687](https://docs.xilinx.com/v/u/en-US/xst_v6s6).
 
 You can [clone a github repo](https://github.com/thomasrussellmurphy/xilinx_xstug_examples) to obtain the code files for the [Xilinx XST Examples](https://support.xilinx.com/s/question/0D52E00006hpNo9SAE/xstugexamples-disappeared?language=en_US).
 
