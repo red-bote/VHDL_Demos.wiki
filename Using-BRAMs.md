@@ -1,10 +1,13 @@
 # Xilinx Block RAMs
 
-Discusses the use of BRAM resources on Xilinx FPGA with VHDL. This guide is based mostly on information from [Xilinx XST User Guide UG687](https://docs.xilinx.com/v/u/en-US/xst_v6s6).
+Discusses the use of BRAM resources on Xilinx FPGA with VHDL. This guide is based mostly on information from the following Xilinx manuals:
+ - [Vivado Design Suite User Guide Synthesis UG901 (v2022.1) June 6, 2022](https://www.amd.com/content/dam/xilinx/support/documents/sw_manuals/xilinx2022_1/ug901-vivado-synthesis.pdf)
+ - [XST User Guide for Virtex-6, Spartan-6, and 7 Series Devices UG687 (v 14.5) March 20, 2013](https://docs.xilinx.com/v/u/en-US/xst_v6s6)
+ - [XST User Guide for Virtex-4, Virtex-5, Spartan-3 UG627 (v 14.5) March 20, 2013](https://www.xilinx.com/content/dam/xilinx/support/documents/sw_manuals/xilinx14_7/xst.pdf)
 
 You can [clone a github repo](https://github.com/thomasrussellmurphy/xilinx_xstug_examples) to obtain the code files for the [Xilinx XST Examples](https://support.xilinx.com/s/question/0D52E00006hpNo9SAE/xstugexamples-disappeared?language=en_US).
 
-[Vivado Design Suite User Guide Synthesis UG901](https://www.amd.com/content/dam/xilinx/support/documents/sw_manuals/xilinx2022_1/ug901-vivado-synthesis.pdf) is the newer document, the archive of the code samples, as mentioned on [edaboard](https://www.edaboard.com/threads/looking-for-ug901-vivado-synthesis-examples-zip.393493/) is a [registered download](https://www.xilinx.com/cgi-bin/docs/ctdoc?cid=bb4afc47-ac18-4267-8a5c-5eaa2c3f21d8;d=ug901-vivado-synthesis-examples.zip), there is no direct link.
+The archive of the code samples for [UG901](https://www.amd.com/content/dam/xilinx/support/documents/sw_manuals/xilinx2022_1/ug901-vivado-synthesis.pdf) is a [registered download](https://www.xilinx.com/cgi-bin/docs/ctdoc?cid=bb4afc47-ac18-4267-8a5c-5eaa2c3f21d8;d=ug901-vivado-synthesis-examples.zip), there is [no direct link](https://www.edaboard.com/threads/looking-for-ug901-vivado-synthesis-examples-zip.393493/).
 
 ## Block Memory on the FPGA
 
