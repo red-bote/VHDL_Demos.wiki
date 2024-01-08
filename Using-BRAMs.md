@@ -158,7 +158,7 @@ The table below reproduced from [Xilinx XST User Guide UG687](https://docs.xilin
 
 VHDL code for a single-port RAM with synchronous read (read through):
 
-*xstug_examples/HDL_Coding_Techniques/rams/rams_07.vhd*
+*xstug_examples/HDL_Coding_Techniques/rams/rams_08.vhd*
 
 "A true synchronous read is the synchronization mechanism available in Virtex block RAMs, where the read address is registered on the RAM clock edge."
 
@@ -168,6 +168,14 @@ https://forum.digikey.com/t/ram-vhdl/12846
 
 "This RAM uses a write-before-read architecture. During a write cycle, the RAM writes the data before reading it on the output port, so the data shown on the output port is the same as that being written, rather than the old data that is being overwritten."
 
-VHDL code for a single-port block RAM with enable: rams_08.vhd
+
+A RAM is typically implemented as a table, but can just as well be implemented as a case.
+As a table, the table is indexed by the RAM address which must be an integer. Therefore, if the address is input to the RAM as a SLV, it must be converted to integer.
+
+BRAMs must be described in VHDL in such a way that the address, or the data out, or both, are registered. The typical RAM synchronizing topologies in Xilinx are:
+  - write first
+  - read first
+  - no change
+
 
 [[Next|BRAM-Example]]
