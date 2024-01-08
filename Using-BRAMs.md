@@ -151,6 +151,11 @@ The following code illustrates entity instantiation with the architecture name d
 
 ## Inferring BRAM Examples 
 
+The table below reproduced from [Xilinx XST User Guide UG687](https://docs.xilinx.com/v/u/en-US/xst_v6s6) describes minimum sizes of BRAMs in the Xilinx ISE tool suite that preceded Vivado.  
+
+[[images/bram/4jeOhB.png]]
+
+
 VHDL code for a single-port RAM with synchronous read (read through):
 
 *xstug_examples/HDL_Coding_Techniques/rams/rams_07.vhd*
