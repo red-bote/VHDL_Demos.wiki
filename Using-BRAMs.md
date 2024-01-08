@@ -151,6 +151,11 @@ The following code illustrates entity instantiation with the architecture name d
 
 ## Inferring BRAM Examples 
 
+### Single Port and Dual Port RAMs
+
+Single-port RAMs will be introduced first. Simple dual-port RAMs where one input source is read-write and the other source is read-only will be considered (typical for video-RAM application).
+
+
 The table below reproduced from [Xilinx XST User Guide UG687](https://docs.xilinx.com/v/u/en-US/xst_v6s6) describes minimum sizes of BRAMs in the Xilinx ISE tool suite that preceded Vivado.  
 
 [[images/bram/4jeOhB.png]]
