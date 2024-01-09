@@ -11,6 +11,9 @@ The archive of the code samples for [UG901](https://www.amd.com/content/dam/xili
 
 ## Block Memory on the FPGA
 
+A RAM is typically implemented as a table, but can just as well be implemented as a case.
+As a table, the table is indexed by the RAM address which must be an integer. Therefore, if the address is input to the RAM as a SLV, it must be converted to integer.
+
 Bulk memory storage is important for many applications. Blocks of memory can be constructed on the FPGA from the basic building elements of flip-flops and lookup-tables. An FPGA device is likely to offer some amount of dedicated bulk memory, typically referred to as block-RAM or _BRAM_ storage. 
 
 HDL memory descriptions aren't completely analogous to discrete "physical" component RAMs and ROMs. 
@@ -164,6 +167,15 @@ The table below reproduced from [Xilinx XST User Guide UG687](https://docs.xilin
 [[images/bram/4jeOhB.png]]
 
 
+### BRAM Synchronization Modes
+
+BRAMs must be described in VHDL in such a way that the address, or the data out, or both, are registered. The typical RAM synchronizing topologies in Xilinx are:
+
+  - write first (aka read-through)
+  - read first
+  - no change
+
+
 VHDL code for a single-port RAM with synchronous read (read through):
 
 *xstug_examples/HDL_Coding_Techniques/rams/rams_08.vhd*
@@ -175,15 +187,6 @@ Downloadable vhd file equivalent to the Xilinx XST User Guide single-port RAM wi
 https://forum.digikey.com/t/ram-vhdl/12846
 
 "This RAM uses a write-before-read architecture. During a write cycle, the RAM writes the data before reading it on the output port, so the data shown on the output port is the same as that being written, rather than the old data that is being overwritten."
-
-
-A RAM is typically implemented as a table, but can just as well be implemented as a case.
-As a table, the table is indexed by the RAM address which must be an integer. Therefore, if the address is input to the RAM as a SLV, it must be converted to integer.
-
-BRAMs must be described in VHDL in such a way that the address, or the data out, or both, are registered. The typical RAM synchronizing topologies in Xilinx are:
-  - write first
-  - read first
-  - no change
 
 
 [[Next|BRAM-Example]]
