@@ -175,6 +175,55 @@ BRAMs must be described in VHDL in such a way that the address, or the data out,
   - read first
   - no change
 
+The following top-level VHdL code was used to simulate BRAM synchronization modes in Vivado. The accumulator implements an unsigned up-counter with increment of 1. The accumulator has a synchronous reset which is preferred for use with BRAMs. The counter provides data input to the RAM, and address for the RAM, as well as an arbitrary periodic write-enable signal to test writing to the RAM.
+
+
+```vhdl
+----------------------------------------------------------------------------------
+library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+use IEEE.NUMERIC_STD.ALL;
+
+entity rtl_top is
+    Generic (constant COUNTER_BITS : integer := 16);
+    Port ( clk : in STD_LOGIC;
+           reset : in STD_LOGIC;
+           led : out STD_LOGIC_VECTOR (15 downto 0));
+end rtl_top;
+
+architecture Behavioral of rtl_top is
+    signal count : std_logic_vector (COUNTER_BITS-1 downto 0);
+    signal ram_wre : std_logic;
+    signal ram_addr : std_logic_vector (5 downto 0);
+    signal ram_din : std_logic_vector (COUNTER_BITS-1 downto 0);
+    signal ram_dout : std_logic_vector (COUNTER_BITS-1 downto 0);
+begin
+    u_accum : entity work.accumulators_2
+    generic map (
+        WIDTH => COUNTER_BITS)
+    port map (
+        clk => clk,
+        rst => reset,
+        D => std_logic_vector(to_unsigned(1, COUNTER_BITS)),
+        Q => count
+    );
+    ram_addr <= count(9 downto 4);
+    ram_din <= count;
+    ram_wre <= count(2) and count(1);
+
+    u_rams_02a : entity work.rams_02a
+    port map (
+        clk => clk,
+        we => ram_wre,
+        en => '1',
+        addr => ram_addr,
+        di => ram_din,
+        do => ram_dout
+    );
+    led <= ram_dout;
+end Behavioral;
+```
+
 
 VHDL code for a single-port RAM with synchronous read (read through):
 
