@@ -241,18 +241,36 @@ https://forum.digikey.com/t/ram-vhdl/12846
 #### RAM with Asynchronous Read
 [Single-Port RAM with Asynchronous Read (Distributed RAM)](https://github.com/red-bote/xilinx_xstug_examples/blob/master/HDL_Coding_Techniques/rams/rams_04.vhd)
 
+[[images/Using-BRAMs/vCrk0Z.png]]
 
-#### BRAM Read-First Mode
-[Single-Port BRAM Read-First Mode](https://github.com/red-bote/xilinx_xstug_examples/blob/master/HDL_Coding_Techniques/rams/rams_01.vhd)
+The write-cycle is synchronized to the clock but the new data is also written immediately to the output port independent of the clocked process. Therefore new data is available immediately as it is written.  
+
+On a read-cycle, data is available from addressed location immediately as ram address changes. 
+Data out is not in the clocked process (although still occurs with the clock edge as the rom address is driven by counter derived from the clock).
 
 
 #### BRAM Write-First Mode
 [Single-Port BRAM Write-First Mode (recommended template)](https://github.com/red-bote/xilinx_xstug_examples/blob/master/HDL_Coding_Techniques/rams/rams_02a.vhd)
 
+[[images/Using-BRAMs/gBwQ2z.png]]
+
+In a write-cycle new data is simultaneously stored to the addressed location as well as copied to an output register in the same clock period .
+
+
+#### BRAM Read-First Mode
+[Single-Port BRAM Read-First Mode](https://github.com/red-bote/xilinx_xstug_examples/blob/master/HDL_Coding_Techniques/rams/rams_01.vhd)
+
+[[images/Using-BRAMs/NwYQKW.png]]
+
+In a write-cycle, stored data is "read first" with newest data appearing on the following clock period. 
+
 
 #### BRAM No-Change Mode
 [Single-Port BRAM No-Change Mode](https://github.com/red-bote/xilinx_xstug_examples/blob/master/HDL_Coding_Techniques/rams/rams_03.vhd)
 
+[[images/Using-BRAMs/0VoxxI.png]]
+
+Data output register is not updated during the write-cycle so new data can't appear until the next read occurs at that address.
 
 
 [[Next|BRAM-Example]]
