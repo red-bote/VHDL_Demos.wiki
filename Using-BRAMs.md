@@ -238,4 +238,21 @@ https://forum.digikey.com/t/ram-vhdl/12846
 "This RAM uses a write-before-read architecture. During a write cycle, the RAM writes the data before reading it on the output port, so the data shown on the output port is the same as that being written, rather than the old data that is being overwritten."
 
 
+#### RAM with Asynchronous Read
+[Single-Port RAM with Asynchronous Read (Distributed RAM)](https://github.com/red-bote/xilinx_xstug_examples/blob/master/HDL_Coding_Techniques/rams/rams_04.vhd)
+
+
+#### BRAM Read-First Mode
+[Single-Port BRAM Read-First Mode](https://github.com/red-bote/xilinx_xstug_examples/blob/master/HDL_Coding_Techniques/rams/rams_01.vhd)
+
+
+#### BRAM Write-First Mode
+[Single-Port BRAM Write-First Mode (recommended template)](https://github.com/red-bote/xilinx_xstug_examples/blob/master/HDL_Coding_Techniques/rams/rams_02a.vhd)
+
+
+#### BRAM No-Change Mode
+[Single-Port BRAM No-Change Mode](https://github.com/red-bote/xilinx_xstug_examples/blob/master/HDL_Coding_Techniques/rams/rams_03.vhd)
+
+
+
 [[Next|BRAM-Example]]
