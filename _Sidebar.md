@@ -14,6 +14,7 @@ https://docs.github.com/en/communities/documenting-your-project-with-wikis/editi
 - [[Seven Segment Display|Seven_Segment_Display]]
 - [[BCD Counter|BCD-Counter]]
 - [[Accumulator and Button Debouncer|Button-Debouncer]]
+- [[Xilinx Block RAMs|Using-BRAMs]]
 - [[Counter and BRAM|BRAM-Example]]
 
 ## VGA Display
