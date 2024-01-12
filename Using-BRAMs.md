@@ -191,7 +191,7 @@ entity rtl_top is
            led : out STD_LOGIC_VECTOR (15 downto 0));
 end rtl_top;
 
-architecture Behavioral of rtl_top is
+architecture test_arch of rtl_top is
     signal count : std_logic_vector (COUNTER_BITS-1 downto 0);
     signal ram_wre : std_logic;
     signal ram_addr : std_logic_vector (5 downto 0);
@@ -207,10 +207,13 @@ begin
         D => std_logic_vector(to_unsigned(1, COUNTER_BITS)),
         Q => count
     );
-    ram_addr <= count(9 downto 4);
     ram_din <= count;
-    ram_wre <= count(2) and count(1);
+    ram_addr <= count(8 downto 3); -- 6-bit address is held for 8 clock cycles
+    ram_wre <= (not count(9))      -- allows 64 bytes of RAM to be initialized at startup
+                or (count(3) and not count(2) and count(1) and count(0))
+                or (count(2) and not count(1));
 
+    -- modify section to instantiate the RAM to be tested
     u_rams_02a : entity work.rams_02a
     port map (
         clk => clk,
@@ -220,23 +223,10 @@ begin
         di => ram_din,
         do => ram_dout
     );
+
     led <= ram_dout;
-end Behavioral;
+end test_arch;
 ```
-
-
-VHDL code for a single-port RAM with synchronous read (read through):
-
-*xstug_examples/HDL_Coding_Techniques/rams/rams_08.vhd*
-
-"A true synchronous read is the synchronization mechanism available in Virtex block RAMs, where the read address is registered on the RAM clock edge."
-
-Downloadable vhd file equivalent to the Xilinx XST User Guide single-port RAM with synchronous read (read through):
-
-https://forum.digikey.com/t/ram-vhdl/12846
-
-"This RAM uses a write-before-read architecture. During a write cycle, the RAM writes the data before reading it on the output port, so the data shown on the output port is the same as that being written, rather than the old data that is being overwritten."
-
 
 #### RAM with Asynchronous Read
 [Single-Port RAM with Asynchronous Read (Distributed RAM)](https://github.com/red-bote/xilinx_xstug_examples/blob/master/HDL_Coding_Techniques/rams/rams_04.vhd)
@@ -250,12 +240,17 @@ Data out is not in the clocked process (although still occurs with the clock edg
 
 
 #### BRAM Write-First Mode
+
 [Single-Port BRAM Write-First Mode (recommended template)](https://github.com/red-bote/xilinx_xstug_examples/blob/master/HDL_Coding_Techniques/rams/rams_02a.vhd)
 
 [[images/Using-BRAMs/gBwQ2z.png]]
 
 In a write-cycle new data is simultaneously stored to the addressed location as well as copied to an output register in the same clock period .
 
+rams_02b (registered read address template) can also infer a BRAM in write-first mode. 
+ram_07 is very similar and described with the terminology "Synchronous Read (Read Through)".
+
+This description is found in the older documentation [XST User Guide for Virtex-4, Virtex-5, Spartan-3 UG627](https://www.xilinx.com/content/dam/xilinx/support/documents/sw_manuals/xilinx14_7/xst.pdf) "A true synchronous read is the synchronization mechanism available in Virtex block RAMs, where the read address is registered on the RAM clock edge."
 
 #### BRAM Read-First Mode
 [Single-Port BRAM Read-First Mode](https://github.com/red-bote/xilinx_xstug_examples/blob/master/HDL_Coding_Techniques/rams/rams_01.vhd)
