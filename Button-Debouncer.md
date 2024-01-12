@@ -148,4 +148,4 @@ The accumulator from the previous example code can be replaced with discrete reg
     );
 ```
 
-[[Next|BRAM-Example]]
+[[Next|Using-BRAMs]]
