@@ -6,7 +6,7 @@ Class notes for Electrical Computer Engineering at The University of Alabama in 
 
 # Project Setup
 
-Create a new RTL project in Vivado, create a top VHDL file, and copy the Basys3 constraints into the project. External ports are created for _clk_ and _reset_, and enabled in the constraints file.
+In a [[new Vivado project|New-Vivado-Project-Setup]], create a top VHDL file, and copy the Basys3 constraints into the project. External ports are created for _clk_ and _reset_, and enabled in the constraints file.
 
 Add (copy) *counters_5.vhd* file from the [XSTUG examples](https://github.com/red-bote/xilinx_xstug_examples/blob/master/HDL_Coding_Techniques/counters/counters_5.vhd) to the project. *counters_5* is a 4-bit Unsigned Up Counter with Asynchronous Reset and Clock Enable.
 
