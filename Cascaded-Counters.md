@@ -14,9 +14,9 @@ Add (copy) *counters_5.vhd* file from the [XSTUG examples](https://github.com/re
 
 ```vhdl
 architecture Behavioral of rtl_project_top is
-    signal cntr5_out_n0 : std_logic_vector(3 downto 0);
     signal cntr5_ce0 : std_logic;
     signal cntr5_ce1 : std_logic;
+    signal cntr5_out_n0 : std_logic_vector(3 downto 0);
     signal cntr5_out_n1 : std_logic_vector(3 downto 0);
     signal count_reg : std_logic_vector(7 downto 0);
 begin
