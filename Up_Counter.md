@@ -13,7 +13,7 @@ Add Sources, Add Files and browse to *xstug_examples/HDL_Coding_Techniques/count
 </p>
 
 <p align="center">
-[[images/new_prj/7iSmc1.png]]
+[[images/new_prj/7iSmc1.png|width=696px|height=351px]]
 </p>
 
 A description of *counters_8* is provided in the comment block, shown here along with the entity declaration:
