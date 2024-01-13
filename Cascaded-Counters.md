@@ -8,7 +8,7 @@ Class notes for Electrical Computer Engineering at The University of Alabama in 
 
 In a [[new Vivado project|New-Vivado-Project-Setup]], create a top VHDL file, and copy the Basys3 constraints into the project. External ports are created for _clk_ and _reset_, and enabled in the constraints file.
 
-Add (copy) *counters_5.vhd* file from the [XSTUG examples](https://github.com/red-bote/xilinx_xstug_examples/blob/master/HDL_Coding_Techniques/counters/counters_5.vhd) to the project. *counters_5* is a 4-bit Unsigned Up Counter with Asynchronous Reset and Clock Enable.
+Add (copy) *counters_5.vhd* to the project from the [XSTUG examples](https://github.com/red-bote/xilinx_xstug_examples/blob/master/HDL_Coding_Techniques/counters/counters_5.vhd) repo. *counters_5* is a 4-bit Unsigned Up Counter with Asynchronous Reset and Clock Enable.
 
 *counters_5* is instantiated as *u_cntr5_0* to implement the first (lowest-order) counter, with its _CE_ port connected to logic high (1) to increment on every _clk_ edge. The output port _Q_ connected to the 4-bit signal *cntr5_out_n0*. 
 
