@@ -50,9 +50,8 @@ Successive instances of *counters_5* are added, with a carry-in bit simulated on
 The simulation waveform shows that the cascade counter provides an 8-bit count. Also noting that the effect of the asynchronous reset is shown on *u_cntr5_0*, it is held in reset for a few clock cycles before the count commences.  
 
 <p align="center">
-[[images/counter/0diOba.png]]
+[[images/counter/0diOba.png|width=1156px|height=220px]]
 </p>
-
 
 ## LEDs from counter
 
