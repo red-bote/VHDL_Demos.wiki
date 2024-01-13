@@ -12,14 +12,14 @@ Click the _Create File_ button to add a new source file to the project
 <p align="center">
 [[images/new_prj/RUjKIr.png|alt="New file"|width=765px|height=552px]]
 </p>
-765
+
 Add Constraints file for the Basys 3 board
 - download constraints files for Digilent boards from [their GitHub repo](https://github.com/Digilent/digilent-xdc)
 - click _Add Files_ and browse to select _Basys-3-Master.xdc_
 - “Copy constraints files into project” should usually be checked 
 
 <p align="center">
-[[images/new_prj/KmWMlH.png|alt="Constraints file"]]
+[[images/new_prj/KmWMlH.png|alt="Constraints file"|width=756px|height=600px]]
 </p>
 
 
