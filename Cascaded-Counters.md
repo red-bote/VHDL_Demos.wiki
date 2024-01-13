@@ -44,7 +44,7 @@ Successive instances of *counters_5* are added, with a carry-in bit simulated on
         Q => cntr5_out_n1
         );
     count_reg <= cntr5_out_n1 & cntr5_out_n0;
-    led(7 downto 0) <= count_reg;
+    led(7 downto 0) <= x"00" & count_reg;
 ```
 
 The simulation waveform shows that the cascade counter provides an 8-bit count. Also noting that the effect of the asynchronous reset is shown on *u_cntr5_0*, it is held in reset for a few clock cycles before the count commences.  
@@ -67,7 +67,6 @@ entity rtl_project_top is
            reset : in STD_LOGIC;
            led : out STD_LOGIC_VECTOR (15 downto 0));
 end rtl_project_top;
-
 
 architecture Behavioral of rtl_project_top is
     signal clk_mod_cnt : integer range 0 to CNT_MAX-1;
