@@ -76,9 +76,9 @@ begin
 end whatever;
 ```
 
-In order to implement the design and program it to the FPGA, it will be necessary to finish setting up the constraints file for the Basys3 Board
- - Inside the project open _Basys3-Master.xdc_
- - uncomment the lines under Clock signal, Switches, LEDs (line in the .xdc file are commented with __#__ character)
+In order to implement the design and program it to the FPGA, it will be necessary to finish setting up the constraints file for the Basys3 board:
+ - inside the project open _Basys3-Master.xdc_
+ - uncomment the lines under Clock signal, Switches, LEDs (lines in the .xdc file are commented with __#__ character)
  - Tip: highlight a series of lines, right-click and select "Toggle Line Comments" (or Ctrl+'/')
 
 ```
