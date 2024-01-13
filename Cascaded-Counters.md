@@ -18,6 +18,7 @@ architecture Behavioral of rtl_project_top is
     signal cntr5_ce0 : std_logic;
     signal cntr5_ce1 : std_logic;
     signal cntr5_out_n1 : std_logic_vector(3 downto 0);
+    signal count_reg : std_logic_vector(7 downto 0);
 begin
     cntr5_ce0 <= '1';
 
@@ -42,6 +43,8 @@ Successive instances of *counters_5* are added, with a carry-in bit simulated on
         CE => cntr5_ce1,
         Q => cntr5_out_n1
         );
+    count_reg <= cntr5_out_n1 & cntr5_out_n0;
+    led(7 downto 0) <= count_reg;
 ```
 
 The simulation waveform shows that the cascade counter provides an 8-bit count. Also noting that the effect of the asynchronous reset is shown on *u_cntr5_0*, it is held in reset for a few clock cycles before the count commences.  
