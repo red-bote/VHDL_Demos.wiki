@@ -9,7 +9,7 @@ Create a [[new Vivado project|New-Vivado-Project-Setup]]. In the generated top f
 Add Sources, Add Files and browse to *xstug_examples/HDL_Coding_Techniques/counters/counters_8.vhd*
 
 <p align="center">
-[[images/new_prj/B1ayWb.png]]
+[[images/new_prj/B1ayWb.png|width=756px|height=546px]]
 </p>
 
 <p align="center">
