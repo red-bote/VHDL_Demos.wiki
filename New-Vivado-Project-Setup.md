@@ -10,9 +10,9 @@ Click the _Create File_ button to add a new source file to the project
 - File name: the top-level entity is often named *your-project-name_top.vhd*
 
 <p align="center">
-[[images/new_prj/RUjKIr.png|alt="New file"|width=1022px|height=738px]]
+[[images/new_prj/RUjKIr.png|alt="New file"|width=765px|height=552px]]
 </p>
-
+765
 Add Constraints file for the Basys 3 board
 - download constraints files for Digilent boards from [their GitHub repo](https://github.com/Digilent/digilent-xdc)
 - click _Add Files_ and browse to select _Basys-3-Master.xdc_
