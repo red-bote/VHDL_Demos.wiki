@@ -1,20 +1,20 @@
 # VHDL Testbench and Counters Demo
 
-This demo presents a simple example of a VHDL design with a basic test bench (simulation environment).
+This [demo](https://github.com/red-bote/VHDL_Demos/tree/main/counter) presents a simple example of a VHDL design with a basic test bench (simulation environment).
 
 Several demos on this site make use of the example code made available from Xilinx in accompaniment to [XST User Guide for Virtex-6, Spartan-6, and 7 Series Devices UG687](https://docs.xilinx.com/v/u/en-US/xst_v6s6). UG687 was written in support of Xilinx ISE (previous generation FPGA tool-suite), and those devices may be out of production, but the information and code examples still seem to be useful overall. Unfortunately there is apparently no longer an official direct link to the *XSTUG Examples* archive, but it may still be posted [in the AMD Xilinx support forum](https://support.xilinx.com/s/question/0D52E00006hpNo9SAE/xstugexamples-disappeared?language=en_US). Alternatively, the *XSTUG Examples* files have been made available [on github](https://github.com/thomasrussellmurphy/xilinx_xstug_examples).
 
 In a [[new Vivado project|New-Vivado-Project-Setup]]:
 
 - create new top-level *counters_top*
-- add *counters_1.vhd* from "xstug_examples"
+- add *counters_1.vhd* from "xstug_examples" 
 - add _Basys3.xdc_ constraints file
 - I/O Port Definitions _clk_, _reset_, _led_
 
 
 ## Device Under Test
 
-The following [example](https://github.com/red-bote/VHDL_Demos/tree/main/counter) instantiates a counter from *counters_1.vhd* to use for the DUT. New signals are added for the counter output. 
+The VHDL top-level instantiates a [4-bit unsigned up counter with an asynchronous reset](https://github.com/red-bote/xilinx_xstug_examples/blob/master/HDL_Coding_Techniques/counters/counters_1.vhd). The top-level is instantiated as the DUT in a VHDL benchtest. New signals are added for the counter output. 
 
 ```vhdl
 architecture archi of counters_top is
