@@ -6,7 +6,7 @@ You can [clone a github repo](https://github.com/thomasrussellmurphy/xilinx_xstu
 
 In a [[new Vivado project|New-Vivado-Project-Setup]], create a top VHDL file, and copy the Basys3 constraints into the project. External ports are created for _clk_ and _reset_, and enabled in the constraints file. In the generated top file, uncomment `use IEEE.NUMERIC_STD.ALL;` to make the VHDL _unsigned_ type available.
 
-Add Sources, Add Files and browse to *xstug_examples/HDL_Coding_Techniques/counters/counters_8.vhd*
+Add Sources, Add Files and browse to *counters_8.vhd* in [XSTUG examples](https://github.com/red-bote/xilinx_xstug_examples/blob/master/HDL_Coding_Techniques/counters/counters_8.vhd)
 
 <p align="center">
 [[images/new_prj/B1ayWb.png|width=756px|height=546px]]
