@@ -6,7 +6,9 @@ The complete demo project can be found [in the VHDL Demos repo](../blob/main/xst
 
 ## Setup
 
-In a [[new Vivado project|New-Vivado-Project-Setup]], the top file should have external ports for _clk_, _reset_, _sw_, and _led_. *rams_21c* is added/copied to the project from [Xilinx XST Examples](https://github.com/red-bote/xilinx_xstug_examples/blob/master/HDL_Coding_Techniques/rams/rams_21c.vhd).
+In a [[new Vivado project|New-Vivado-Project-Setup]], the top file should have external ports for _clk_, _reset_, _sw_, and _led_.
+
+*rams_21c* is added/copied to the project from [Xilinx XST Examples](https://github.com/red-bote/xilinx_xstug_examples/blob/master/HDL_Coding_Techniques/rams/rams_21c.vhd).
 
 The *rams_21c* instance is instantiated and signals are defined for the 6-bit *addr* input vector and the 20-bit *data* output vector. The address vector is input to the ROM from switches [0:6]. The data in the ROM array, although 20-bits wide, has the upper 4 bits set to 0, and the output data will use the lower 16-bits to drive the 16 LEDs on the Basys3 board.
 
