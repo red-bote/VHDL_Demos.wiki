@@ -5,7 +5,7 @@ https://docs.github.com/en/communities/documenting-your-project-with-wikis/editi
 
 ## Project Setup
 - [[New Vivado Project Setup|New-Vivado-Project-Setup]]
-- [[VHDL Testbench|VHDL_testbench]]
+- [[VHDL Testbench|VHDL-Testbench]]
 
 ## Component Demos
 - [[Up Counter|Up_Counter]]
