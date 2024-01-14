@@ -113,4 +113,4 @@ Additional notes on working with the hardware within a Virtual Box environment:
 - avoid switching out of the VM and then back to the Host, as HM may not be able to connect to target again other than rebooting the VM
 
 
-[Next](VHDL_testbench)
+[Next](VHDL-Testbench)
