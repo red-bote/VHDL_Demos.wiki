@@ -147,4 +147,4 @@ end archi;
 
 `signal tmp` is now type _unsigned_, but otherwise is still a vector of 4 logic bits. However, the assignment to _Q_ becomes `Q <= std_logic_vector(tmp)`. 
 
-[[Next|Up_Counter]]
+[[Next|Up-Counter]]
