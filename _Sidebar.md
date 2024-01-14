@@ -11,7 +11,7 @@ https://docs.github.com/en/communities/documenting-your-project-with-wikis/editi
 - [[Up Counter|Up_Counter]]
 - [[Cascaded-Counters]]
 - [[ROM Array|ROM_Array]]
-- [[Seven Segment Display|Seven_Segment_Display]]
+- [[Seven Segment Display|Seven-Segment-Display]]
 - [[BCD Counter|BCD-Counter]]
 - [[Accumulator and Button Debouncer|Button-Debouncer]]
 - [[Xilinx Block RAMs|Using-BRAMs]]
