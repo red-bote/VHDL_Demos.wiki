@@ -10,7 +10,7 @@ https://docs.github.com/en/communities/documenting-your-project-with-wikis/editi
 ## Component Demos
 - [[Up Counter|Up-Counter]]
 - [[Cascaded-Counters]]
-- [[ROM Array|ROM_Array]]
+- [[ROM Array|ROM-Array]]
 - [[Seven Segment Display|Seven-Segment-Display]]
 - [[BCD Counter|BCD-Counter]]
 - [[Accumulator and Button Debouncer|Button-Debouncer]]
