@@ -69,13 +69,13 @@ A novice attempt to explain and correct some Vivado warnings.
 
 ## place_design is not in timing mode
 
-The design operates as expected, but there is a warning from the Vivado synthesis tool:
+Run Implementation emits a warning from the Vivado synthesis tool:
 
 `[Place 46-29] place_design is not in timing mode. Skip physical synthesis in placer`
 
-The _data_ connection inside *rams_21c* not within the synchronous process, and _data_ is being connected directly to _led_.
+The warning is a result of the _data_ signal being connected directly to _led_.
 
-The *rams_top* architecture is updated with the _led_ connection moved inside a process synchronized to rising edge of _clk_, which clears away the warning. 
+In the following code, the warning is eliminated by moving the _led_ connection into a process synchronized to rising edge of _clk_,
 
 ```vhdl
 begin
