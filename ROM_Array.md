@@ -1,14 +1,12 @@
 # rams_21c Example
 
-Introduces working with Block RAM resource in VHDL using an example from the [Xilinx XST User Guide UG687](https://docs.xilinx.com/v/u/en-US/xst_v6s6). 
+Introduces ROMs Using Block RAM Resources in VHDL using a template from the [Xilinx XST User Guide UG687](https://docs.xilinx.com/v/u/en-US/xst_v6s6). 
 
 The complete demo project can be found [in the VHDL Demos repo](../blob/main/xst/rams21c).
 
-You can [clone a github repo](https://github.com/thomasrussellmurphy/xilinx_xstug_examples) to obtain the code files for the [Xilinx XST Examples](https://support.xilinx.com/s/question/0D52E00006hpNo9SAE/xstugexamples-disappeared?language=en_US).
-
 ## Setup
 
-In a [[new Vivado project|New-Vivado-Project-Setup]], the top file should have external ports for _clk_, _reset_, _sw_, and _led_.
+In a [[new Vivado project|New-Vivado-Project-Setup]], the top file should have external ports for _clk_, _reset_, _sw_, and _led_. *rams_21c* is added/copied to the project from [Xilinx XST Examples](https://github.com/red-bote/xilinx_xstug_examples/blob/master/HDL_Coding_Techniques/rams/rams_21c.vhd).
 
 The *rams_21c* instance is instantiated and signals are defined for the 6-bit *addr* input vector and the 20-bit *data* output vector. The address vector is input to the ROM from switches [0:6]. The data in the ROM array, although 20-bits wide, has the upper 4 bits set to 0, and the output data will use the lower 16-bits to drive the 16 LEDs on the Basys3 board.
 
