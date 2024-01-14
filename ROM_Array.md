@@ -135,4 +135,4 @@ The newly generated false path directives must be added to the constraints confi
 
 Reopen Synthesis and Rerun Report Methodology, there should be “No Violations Found”.
 
-[[Next|Seven_Segment_Display]]
+[[Next|Seven-Segment-Display]]
