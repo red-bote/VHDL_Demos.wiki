@@ -8,7 +8,7 @@ https://docs.github.com/en/communities/documenting-your-project-with-wikis/editi
 - [[VHDL Testbench|VHDL-Testbench]]
 
 ## Component Demos
-- [[Up Counter|Up_Counter]]
+- [[Up Counter|Up-Counter]]
 - [[Cascaded-Counters]]
 - [[ROM Array|ROM_Array]]
 - [[Seven Segment Display|Seven-Segment-Display]]
