@@ -1,8 +1,9 @@
-# VGA Demo in VHDL on Basys3
 
 This demo uses the [VGA Controller](https://forum.digikey.com/t/vga-controller-vhdl/12794) tutorial from the DigiKey TechForum presented by [Scott_1767 DigiKey Employee](https://forum.digikey.com/u/Scott_1767), please checkout that tutorial but any questions about the information on this wiki page should be directed to [me](red.bote.dev@gmail.com).
 
-Interfacing the Basys3 to a VGA monitor requires a circuit that drives 5 signals to the monitor:
+# Interfacing the Basys3 to a VGA Display
+
+The circuit drives 5 signals to the monitor:
  
  - Red
  - Green
@@ -10,7 +11,7 @@ Interfacing the Basys3 to a VGA monitor requires a circuit that drives 5 signals
  - Vsync
  - Hsync
 
-The Basys3 design provides for 12-bit color to drive the VGA output, that is, 4-bits for each of red, green and blue color components.
+The Basys3 hardware interface provides for 12-bit color to drive the VGA output, that is, 4-bits for each of red, green and blue color components.
 
 The new project will require the following output pins defined. Note about case of port names: VHDL is not case sensitive. However, it seems that the Port Names must match the case of the pin labels given in the constraints (.xdc) file.  
 
