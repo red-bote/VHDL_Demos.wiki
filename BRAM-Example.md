@@ -114,4 +114,4 @@ end Behavioral;
 ```
 The output to external _led_ ports occurs within the *p_led_outp* process synchronized with _clk_ (*led_reg* in RTL schematic).
 
-[[Next|VGA_sync]]
+[[Next|VGA-Sync]]
