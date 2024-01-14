@@ -1,10 +1,9 @@
-# rams_21c Example
 
 Introduces ROMs Using Block RAM Resources in VHDL using a template from the [Xilinx XST User Guide UG687](https://docs.xilinx.com/v/u/en-US/xst_v6s6). 
 
 The complete demo project can be found [in the VHDL Demos repo](../blob/main/xst/rams21c).
 
-## Setup
+# Setup
 
 In a [[new Vivado project|New-Vivado-Project-Setup]], the top file should have external ports for _clk_, _reset_, _sw_, and _led_.
 
@@ -64,11 +63,11 @@ begin
 end syn;
 ```
 
-## Tool Warnings
+# Tool Warnings
 
 A novice attempt to explain and correct some Vivado warnings.
 
-### place_design is not in timing mode
+## place_design is not in timing mode
 
 The design operates as expected, but there is a warning from the Vivado synthesis tool:
 
@@ -99,7 +98,7 @@ begin
 end Behavioral;
 ```
 
-### TIMING input delay is missing, output delay is missing
+## TIMING input delay is missing, output delay is missing
 
 These warnings may not be noticed unless you happen to run the Design Rule Checks. Under the _SYNTHESIS_ section of the Flow Navigator, select Run Synthesis and Report Methodology.
 
