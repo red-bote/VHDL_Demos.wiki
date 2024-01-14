@@ -1,4 +1,3 @@
-# Seven Segment Display Demo
 
 The built-in peripherals integrated onto the Basys 3 board include a seven-segment display with 4 digits. For reference regarding the pinout from the Artix-7, it shown in the [Basys 3 user manual](https://digilent.com/reference/_media/basys3:basys3_rm.pdf) or a quick link to the diagram is [[here|Home]].
 
