@@ -35,7 +35,7 @@ begin
 end Behavioral;
 ```
 
-Note that in the architecture definition of *rams_21c*, the *rom_type* is defined as a descending order array, so address "000000" should be expected to output 0x0400D.
+Note that in the architecture definition of *rams_21c*, the *rom_type* is defined as a descending order array `(63 downto 0)`, so address "000000" should be expected to output 0x0400D.
 
 ```vhdl
 architecture syn of rams_21c is
@@ -46,7 +46,7 @@ architecture syn of rams_21c is
 .
 .
                              X"04004", X"00304", X"04040", X"02500", X"02500", X"02500",
-                             X"0030D", X"02341", X"08201", X"0400D");                        
+                             X"0030D", X"02341", X"08201", X"0400D"); --<<<<<<<<<<<<<<<<<< address "000000"
 
     signal raddr : std_logic_vector(5 downto 0);
 begin
