@@ -44,39 +44,6 @@ I will incorporate [Scott's VGA Controller](https://forum.digikey.com/t/vga-cont
 Download VGA Controller VHDL from the Code Downloads on [the project page](https://forum.digikey.com/t/vga-controller-vhdl/12794). Import *counters_1.vhd* from the XST examples in a new Vivado project.
 
 
-## Create simulation test bench
-Simulation is used to show that the counter is divided to create a VGA clock of 25 Mhz. 
-
-These steps create a VHDL file that instantiates the VHDL circuit design into a simulation test-bench environment.
-- In Add Sources dialog, select _Add or create simulation sources_
-- In Create Source File, enter e.g. "vga_tb" as the file name
-- Test benches have no external ports so just hit OK in Module Definition to finish creating the file
-
-This test bench is not very original or sophisticated, it instantiates the device-under-test and generates signals to drive the _clk_ and _reset_ input ports. Unused outputs are mapped to the VHDL reserved word _open_. The clock period of 10 ns signifies the 100 Mhz system clock on the Basys3.
-
-```vhdl
-architecture Behavioral of vga_tb is
-    SIGNAL clk : std_logic := '0'; -- must be initialized
-    SIGNAL reset : std_logic;
-begin
-    clk <= NOT clk AFTER 5ns;
-    reset <= '1', '0' AFTER 10ns;
-
-    dut : entity work.vga_top
-    port map(
-        clk => clk,
-        reset => reset,
-        sw => (others => '0'),
-        led => open,
-        Hsync => open,
-        Vsync => open,
-        vgaRed => open,
-        vgaGreen => open,
-        vgaBlue => open
-        );
-end Behavioral;
-```
-
 ## Clock Divider
 
 Instantiate clock divider from *counters_1.vhd*. New signals are added for the counter output, VGA clock, inverted reset, and video on.
