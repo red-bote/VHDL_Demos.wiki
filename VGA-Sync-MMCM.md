@@ -19,3 +19,6 @@ After hitting OK on the Clocking Wizard dialog, hit _Generate_ from the Generate
 
 [[images/VGA-Sync-MMCM/Ll7rKX.png]]
 
+In the Sources window, select IP Sources and then expand under `clk_wiz_0`. Expand Instantiation Template then open `clk_wiz_0.vho` to find the Component Declaration and Instantiation Template that should be copied into the project. 
+
+[[images/VGA-Sync-MMCM/UBEdu7.png]]
