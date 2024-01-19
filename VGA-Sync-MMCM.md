@@ -22,3 +22,6 @@ After hitting OK on the Clocking Wizard dialog, hit _Generate_ from the Generate
 In the Sources window, select IP Sources and then expand under `clk_wiz_0`. Expand Instantiation Template then open `clk_wiz_0.vho` to find the Component Declaration and Instantiation Template that should be copied into the project. 
 
 [[images/VGA-Sync-MMCM/UBEdu7.png]]
+
+
+The Clocking Wizard generated a template for the [MMCME2_ADV](https://docs.xilinx.com/r/en-US/ug953-vivado-7series-libraries/MMCME2_ADV) component. 
