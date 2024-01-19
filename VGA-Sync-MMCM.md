@@ -7,11 +7,12 @@ Open the _Clocking Wizard_ by selecting it from the IP Catalog.
 [[images/VGA-Sync-MMCM/VKqJhr.png]]
 
 (Optionally) uncheck “Show disabled ports”. 
-In the Board tab, _sys clock_ and _reset_ are selected under the Board Interface column .
+On the **Board** tab, _sys clock_ and _reset_ are selected under the Board Interface column .
 
 [[images/VGA-Sync-MMCM/efZL5P.png]]
 
-Under _Output Freq_, 25.0 Mhz is entered for use as the pixel clock for a VGA screen size of 800x600.
+On the **Output Clocks** tab, under _Output Freq_, 25.0 Mhz is entered for use as the pixel clock for a VGA screen size of 800x600.
+On the **Summary** tab, the Mult Counter field is set to 9.125 and the Divider Value is 36.5 which provide a 25 Mhz clock from the 100 Mhz system clock.
 
 [[images/VGA-Sync-MMCM/dTAUfU.png]]
 
