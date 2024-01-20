@@ -32,7 +32,6 @@ In the Sources window, select IP Sources and then expand under `clk_wiz_0`. Expa
 
 [[images/VGA-Sync-MMCM/UBEdu7.png]]
 
-The Clocking Wizard generated a template for the [MMCME2_ADV](https://docs.xilinx.com/r/en-US/ug953-vivado-7series-libraries/MMCME2_ADV) component. 
 
 
 # IP Generator
