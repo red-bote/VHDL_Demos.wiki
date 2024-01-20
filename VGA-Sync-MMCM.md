@@ -35,20 +35,24 @@ vga_mmcm.cache/ip/2020.2/3a08821f3800a1b4/clk_wiz_0_sim_netlist.vhdl
 
 
 # IP Generator
-Create new RTL project with Basys3 constraints and board definition. It will be a temporary project for running the Clock Wizard
+Create new RTL project with Basys3 constraints and board definition. It will be a temporary project for running the Clock Wizard.
 
-From PROJECT MANAGER, IP INTEGRATOR, Create Block Design
+In FLOW NAVIGATOR pane, open IP INTEGRATOR, Create Block Design.
 
-Design name: default (`design_1`)
-Director: <Local to Project>  (or Choose Location...)
-Specify source set: Design Sources
+Design name: The default *design_1* can be changed to something more meaningful like `mmcm`
+Directory: <Local to Project>  (or Choose Location...)
+Specify source set: the default *Design Sources* seems fine
 
-Press the **+** button to add IP. Search 'clk' and choose Clocking Wizard
+In the Diagram pane: Press the **+** button to add IP. Search 'clk' and choose Clocking Wizard.
 
-Designer Assistance available. Run Connection Automation
-Check `clk_wiz_0` and *clk_in1* and *reset* should be populated. After clicking OK the *clk_in1* port should be connected to *sys_clock*. 
 
-In the Diagram double click the *Clocking Wizard* component. Proceed with clock settings as described in the section above.
+In the Diagram pane, **Designer Assistance available**. *Run Connection Automation*
+Check `clk_wiz_0`. *clk_in1* and *reset* should be populated in Select Board Part Interface. After clicking OK, *clk_in1* and *reset* have external port connection. 
+
+[[images/VGA-Sync-MMCM/YlNPul.png]]
+
+
+In the Diagram double-click the *Clocking Wizard* component. Proceed with clock settings as described in the section above.
 
 Under the Design Sources Hierarchy, right-click on *design_1 (design_1.bd)* and select *Generate Output Products* from the menu. Under Synthesis Options, *Out of context per IP* (default).
 
