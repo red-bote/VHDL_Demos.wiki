@@ -1,5 +1,10 @@
 Demonstrates Vivado IP Catalog, Clocking Wizard and instantiation of the Xilinx MMCM PRIMITIVE. First part of the guide shows how to use the IP with the clocking wizard added into the Vivado project. For situations where there is just a one-time need to setup an MMCM template for a certain configuration of clock reference then the second part of the guide shows how to generate the parameterized MMCM instance in a separate project and then import only the generated VHDL module without adding the clocking wizard to the final project. 
 
+References:
+[Vivado Design Suite 7 Series FPGA and Zynq 7000 SoC Libraries Guide (UG953)](https://docs.xilinx.com/r/en-US/ug953-vivado-7series-libraries/MMCME2_ADV)
+[7 Series FPGAs Clocking Resources User Guide (UG472)](https://docs.xilinx.com/v/u/en-US/ug472_7Series_Clocking)
+
+
 # Vivado Clocking Wizard
 
 Open the _Clocking Wizard_ by selecting it from the IP Catalog.
@@ -95,6 +100,8 @@ begin
     );
 ```
 
-Notes:
-Some [discussion on Digilent](https://forum.digilent.com/topic/4180-mmcm-dynamic-clocking/) was helpful as there did not seem to be a lot of examples of using the MMCM templates.
+Other helpful sources of information:
+ - Some discussions on Digilent [here](https://forum.digilent.com/topic/4180-mmcm-dynamic-clocking/) and [here](https://forum.digilent.com/topic/24429-mmcm-configuration/)
+ - [Duckworth Class Notes](https://users.wpi.edu/~rjduck/MMCM%20Vivado%20example%20VHDL.pdf)
+ - [FPGA-Design-Flow-using-Vivado](https://github.com/xupgit/FPGA-Design-Flow-using-Vivado/blob/master/lab4.md)
 
