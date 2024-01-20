@@ -52,7 +52,10 @@ Check `clk_wiz_0`. *clk_in1* and *reset* should be populated in Select Board Par
 [[images/VGA-Sync-MMCM/YlNPul.png]]
 
 
-In the Diagram double-click the *Clocking Wizard* component. Proceed with clock settings as described in the section above.
+In the Diagram double-click the *Clocking Wizard* component (or select `Customize Block...` from *clk_wiz_0* in the menu). Proceed with clock settings as described in the section above.
+
+[[images/VGA-Sync-MMCM/7DuanO.png]]
+
 
 Under the Design Sources Hierarchy, right-click on *design_1 (design_1.bd)* and select *Generate Output Products* from the menu. Under Synthesis Options, *Out of context per IP* (default).
 
