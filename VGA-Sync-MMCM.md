@@ -39,10 +39,24 @@ Create new RTL project with Basys3 constraints and board definition. It will be 
 
 From PROJECT MANAGER, IP INTEGRATOR, Create Block Design
 
-Design name: default
+Design name: default (design_1)
 Director: <Local to Project>  (or Choose Location...)
 Specify source set: Design Sources
 
 Press the **+** button to add IP. Search 'clk' and choose Clocking Wizard
+
+Designer Assistance available. Run Connection Automation
+Check `clk_wiz_0` and *clk_in1* and *reset* should be populated. After clicking OK the *clk_in1* port should be connected to *sys_clock*. 
+
 In the Diagram double click the *Clocking Wizard* component. Proceed with clock settings as described in the section above.
 
+Under the Design Sources Hierarchy, right-click on *design_1 (design_1.bd)* and select *Generate Output Products* from the menu. Under Synthesis Options, *Out of context per IP* (default).
+
+
+project_1/project_1.gen/sources_1/bd/design_1/ip/design_1_clk_wiz_0_0/design_1_clk_wiz_0_0_sim_netlist.vhdl
+
+Comment out or remove:
+```
+  attribute NotValidForBitStream : boolean;
+  attribute NotValidForBitStream of design_1_clk_wiz_0_0 : entity is true;
+```
