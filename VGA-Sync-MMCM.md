@@ -19,7 +19,9 @@ On the **Summary** tab, the Mult Counter field is set to 9.125 and the Divider V
 
 After hitting OK on the Clocking Wizard dialog, hit _Generate_ from the Generate Output Products setup confirmation.
 
-[[images/VGA-Sync-MMCM/Ll7rKX.png]]
+<p align="center">
+[[images/VGA-Sync-MMCM/Ll7rKX.png|alt="Generate Output"|width=464px|height=552px]]
+</p>
 
 In the Sources window, select IP Sources and then expand under `clk_wiz_0`. Expand Instantiation Template then open `clk_wiz_0.vho` to find the Component Declaration and Instantiation Template that should be copied into the project. 
 
