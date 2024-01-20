@@ -1,4 +1,4 @@
-Demonstrate VGA Controller with clock reference from Xilinx MMCM.
+Demonstrates Vivado IP Catalog, Clocking Wizard and instantiation of the Xilinx MMCM PRIMITIVE. 
 
 # Vivado Clocking Wizard
 
@@ -28,12 +28,6 @@ In the Sources window, select IP Sources and then expand under `clk_wiz_0`. Expa
 [[images/VGA-Sync-MMCM/UBEdu7.png]]
 
 The Clocking Wizard generated a template for the [MMCME2_ADV](https://docs.xilinx.com/r/en-US/ug953-vivado-7series-libraries/MMCME2_ADV) component. 
-
-See example:
-https://forum.digilent.com/topic/4180-mmcm-dynamic-clocking/
-
-From Clocking Wizard project:
-vga_mmcm.cache/ip/2020.2/3a08821f3800a1b4/clk_wiz_0_sim_netlist.vhdl
 
 
 # IP Generator
@@ -100,3 +94,7 @@ begin
         clk_in1 => clk
     );
 ```
+
+Notes:
+Some [discussion on Digilent](https://forum.digilent.com/topic/4180-mmcm-dynamic-clocking/) was helpful as there did not seem to be a lot of examples of using the MMCM templates.
+
