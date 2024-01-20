@@ -3,7 +3,8 @@ Demonstrates Vivado IP Catalog, Clocking Wizard and instantiation of the Xilinx 
 References:
  - [Vivado Design Suite 7 Series FPGA and Zynq 7000 SoC Libraries Guide (UG953)](https://docs.xilinx.com/r/en-US/ug953-vivado-7series-libraries/MMCME2_ADV)
  - [7 Series FPGAs Clocking Resources User Guide (UG472)](https://docs.xilinx.com/v/u/en-US/ug472_7Series_Clocking)
-
+ - [Clocking Wizard LogiCORE IP Product Guide (PG065)
+](https://docs.xilinx.com/r/en-US/pg065-clk-wiz/Customizing-and-Generating-the-Core)
 
 # Vivado Clocking Wizard
 
