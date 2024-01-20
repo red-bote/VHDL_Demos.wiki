@@ -33,3 +33,16 @@ https://forum.digilent.com/topic/4180-mmcm-dynamic-clocking/
 From Clocking Wizard project:
 vga_mmcm.cache/ip/2020.2/3a08821f3800a1b4/clk_wiz_0_sim_netlist.vhdl
 
+
+# IP Generator
+Create new RTL project with Basys3 constraints and board definition. It will be a temporary project for running the Clock Wizrd
+
+From PROJECT MANAGER, IP INTEGRATOR, Create Block Design
+
+Design name: default
+Director: <Local to Project>  (or Choose Location...)
+Specify source set: Design Sources
+
+Press the **+** button to add IP. Search 'clk' and choose Clocking Wizard
+In the Diagram double click the *Clocking Wizard* component. Proceed with clock settings as described in the section above.
+
