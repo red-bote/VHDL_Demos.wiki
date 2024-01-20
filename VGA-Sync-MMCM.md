@@ -52,6 +52,12 @@ Check `clk_wiz_0`. *clk_in1* and *reset* should be populated in Select Board Par
 [[images/VGA-Sync-MMCM/YlNPul.png]]
 
 
+# Customizing Block Design
+After creating the new IP Block from the Clocking Wizard, the Block Design environment is active and the Diagram pane is opened up to the `clk_wiz_0` block. Otherwise the Block Design is opened by selecting _Open File_ from the properties menu.
+
+[[images/VGA-Sync-MMCM/zhu5Va.png]]
+
+
 In the Diagram double-click the *Clocking Wizard* component (or select `Customize Block...` from *clk_wiz_0* in the menu). Proceed with clock settings as described in the section above.
 
 [[images/VGA-Sync-MMCM/7DuanO.png]]
