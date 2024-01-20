@@ -65,8 +65,11 @@ In the Diagram double-click the *Clocking Wizard* component (or select `Customiz
 
 Under the Design Sources Hierarchy, right-click on *design_1 (design_1.bd)* and select *Generate Output Products* from the menu. Under Synthesis Options, *Out of context per IP* (default).
 
+[[images/VGA-Sync-MMCM/lCFDws.png]]
+
+
 Generated instance of MMCM:
-`project_1/project_1.gen/sources_1/bd/design_1/ip/design_1_clk_wiz_0_0/design_1_clk_wiz_0_0_sim_netlist.vhdl`
+`<project>/ip/design_1_clk_wiz_0_0/design_1_clk_wiz_0_0_sim_netlist.vhdl`
 
 Comment out or remove:
 ```
