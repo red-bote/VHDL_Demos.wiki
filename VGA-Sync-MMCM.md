@@ -99,6 +99,13 @@ begin
     );
 ```
 
+## Simulation Result
+
+Simulation shows nearly 1us until the MMCM output clock is established. The output waveform period is 40 ns.
+
+[[images/VGA-Sync-MMCM/WdyVUM.png]]
+
+
 Other helpful sources of information:
  - Some discussions on Digilent [here](https://forum.digilent.com/topic/4180-mmcm-dynamic-clocking/) and [here](https://forum.digilent.com/topic/24429-mmcm-configuration/)
  - Dr. R. James Duckworth [ECE 574: Modeling and Synthesis of digital systems](https://users.wpi.edu/~rjduck/ece574.htm) [MMCM Tutorial](https://users.wpi.edu/~rjduck/MMCM%20Vivado%20example%20VHDL.pdf)
