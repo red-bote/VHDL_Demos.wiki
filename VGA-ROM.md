@@ -1,6 +1,8 @@
 # Loading Bitmap Image Data from ROM
 
-Demonstrates [initializing Block RAM from external data file](https://github.com/red-bote/xilinx_xstug_examples/blob/master/HDL_Coding_Techniques/rams/rams_20c.vhd) for loading image data to display on a VGA monitor.
+Demonstrates [initializing Block RAM from external data file](https://github.com/red-bote/xilinx_xstug_examples/blob/master/HDL_Coding_Techniques/rams/rams_20c.vhd) for loading image data to display on a VGA monitor. 
+
+*rams_20c* is used in this project to demonstrate file IO with VHDL. However, on the Artix-7 it does not seem to [[infer a Block RAM|Using-BRAMs#inferring-bram-examples]] with the data only being 64-bytes long. 
 
 In a [[new Vivado project|New-Vivado-Project-Setup]] import *rams_20c.vhd* and copy the [data file](https://github.com/red-bote/xilinx_xstug_examples/blob/master/HDL_Coding_Techniques/rams/rams_20c.data) to the same directory that Vivado copied the imported *rams_20c.vhdl* e.g. 
 
@@ -46,7 +48,6 @@ begin
 end Behavioral;
 ```
 
-
 The `crtc` (CRT Controller) architecture creates an instance of *rams_20c*. It is used as a ROM so _we_ and _din_ are terminated with 0. *ram_addr* is formed from *vga_row* and *vga_col* and illustrates the conversion of a VHDL _integer_ type to a *std_logic_vector* using the `unsigned` macro (requires `use IEEE.NUMERIC_STD.ALL`). The VGA outputs are driven by arbitrary connections to signal bus *ram_dout*.  
 
 ```vhdl
@@ -68,7 +69,6 @@ architecture Behavioral of crtc is
     signal ram_addr : std_logic_vector(5 downto 0);   
     signal ram_dout : std_logic_vector(31 downto 0);
 begin
-
     u_vga_control : entity work.vga_controller
         generic map (
             h_pulse  => 96,
@@ -97,7 +97,6 @@ begin
         variable row_bits : std_logic_vector(9 downto 0) := std_logic_vector(to_unsigned(vga_row, 10));
         variable col_bits : std_logic_vector(9 downto 0) := std_logic_vector(to_unsigned(vga_col, 10));
     begin
---        ram_addr <= std_logic_vector( to_unsigned(vga_row, ram_addr'length ));
         ram_addr <= row_bits(7 downto 6) & col_bits(8 downto 5);
     end process p_addr_gen;
 
