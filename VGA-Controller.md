@@ -26,12 +26,24 @@ In a [[new Vivado project|New-Vivado-Project-Setup]] the following external port
   | vgaGreen   | out        | Checked | 3   |  0   |
   | vgaBlue    | out        | Checked | 3   |  0   |
 
-In the Basys 3 constraints (.xdc) file the center button _btnC_ is mapped to the top-level reset port:
+In the Basys 3 constraints (.xdc) file the center button _btnC_ is mapped to the top-level reset port and the VGA output port must be enabled: 
 
 ```
 ##Buttons
 set_property -dict { PACKAGE_PIN U18   IOSTANDARD LVCMOS33 } [get_ports reset]
 #set_property -dict { PACKAGE_PIN U18   IOSTANDARD LVCMOS33 } [get_ports btnC]
+
+#VGA Connector
+set_property -dict { PACKAGE_PIN G19   IOSTANDARD LVCMOS33 } [get_ports {vgaRed[0]}]
+set_property -dict { PACKAGE_PIN H19   IOSTANDARD LVCMOS33 } [get_ports {vgaRed[1]}]
+set_property -dict { PACKAGE_PIN J19   IOSTANDARD LVCMOS33 } [get_ports {vgaRed[2]}]
+.
+.
+.
+set_property -dict { PACKAGE_PIN D17   IOSTANDARD LVCMOS33 } [get_ports {vgaGreen[3]}]
+set_property -dict { PACKAGE_PIN P19   IOSTANDARD LVCMOS33 } [get_ports Hsync]
+set_property -dict { PACKAGE_PIN R19   IOSTANDARD LVCMOS33 } [get_ports Vsync]
+
 ```
 
 The VGA demo is setup to drive a display screen of size 640x480, requiring a pixel clock of just over 25 Mhz. The VGA clock is derived with a counter dividing the 100 Mhz clock by 4.
