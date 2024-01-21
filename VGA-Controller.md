@@ -1,6 +1,7 @@
-This demo uses the [VGA Controller](https://forum.digikey.com/t/vga-controller-vhdl/12794) tutorial from the DigiKey TechForum presented by [Scott_1767 DigiKey Employee](https://forum.digikey.com/u/Scott_1767). Please checkout that tutorial but any questions about the information on this wiki page should be directed to [me](red.bote.dev@gmail.com).
+This demo uses the [VGA Controller](https://forum.digikey.com/t/vga-controller-vhdl/12794) tutorial from the DigiKey TechForum presented by [Scott_1767 DigiKey Employee](https://forum.digikey.com/u/Scott_1767). Please checkout that tutorial but any questions about the information on this wiki page should be directed to [me](red.bote.dev@gmail.com). The following files are used:
 
-# Interfacing the *Basys 3* to a VGA Display
+VGA Controller: [vga_controller.vhd](https://forum.digikey.com/uploads/short-url/oX3vXrpTEHSpARgOK6ZrA00sBd.vhd)
+Test image generator: [hw_image_generator.vhd](https://forum.digikey.com/uploads/short-url/qQ6EHbTWSZa5jbn0GF21Ku6Gw5X.vhd)
 
 The circuit drives 5 signals to the monitor:
  
@@ -10,9 +11,9 @@ The circuit drives 5 signals to the monitor:
  - Vsync
  - Hsync
 
-The VGA output is, 4-bits for each of red, green and blue color components.
+The VGA output port consists of 4-bits for each of red, green and blue color components.
 
-In a new project the following external ports are defined.
+In a [[new Vivado project|New-Vivado-Project-Setup]] the following external ports are defined.
 
   | Port Name  | Direction  | Bus     | MSB | LSB  |
   | ---------- |:----------:| ------- |:---:| :---:|
@@ -57,7 +58,7 @@ begin
 
 ## VGA Controller
 
-The default timings are for an HDMI screen, the VGA controller is instantiated with the generic values setup for 640x480 VGA mode. An active low *reset_n* is generated to match the *reset_n* input to the controller. The 12-bits of color signals are connected directly to switches allowing the screen to be filled with any combination of 4-bit red green and blue.
+The default timings the VGA controller are for an HDMI screen but is instantiated with generic values set for 640x480 VGA mode. An active low *reset_n* is generated to match the *reset_n* input to the controller. The 12-bits of color signals are connected directly to switches allowing the screen to be filled with any combination of 4-bit red green and blue.
 
 ```vhdl
     reset_l <= not reset;
@@ -91,5 +92,44 @@ The default timings are for an HDMI screen, the VGA controller is instantiated w
 *pixel_x* and *pixel_y* provide the current location of the raster scan, but are not required for this simple demonstration and are wired to _open_. 
 
 The *video_on* signal is active only while the raster scan location is within the viewable area of the display. 
+
+# Test Image
+
+Import [hw_image_generator.vhd](https://forum.digikey.com/uploads/short-url/qQ6EHbTWSZa5jbn0GF21Ku6Gw5X.vhd).
+
+
+Instantiate the image generator in the top-level.
+
+```vhdl
+
+    -- new signals added in the architecture header:
+    signal RGB : std_logic_vector(23 downto 0);
+    signal vga_col : integer;
+    signal vga_row : integer;
+.
+.
+.
+    -- instantiate the image generator block
+    u_image_gen : entity work.hw_image_generator
+    generic map(
+        pixels_y => 240,
+        pixels_x => 320)
+    port map(
+        disp_ena => video_on,
+        row => vga_row,
+        column => vga_col,
+        red => RGB(23 downto 16),
+        green => RGB(15 downto 8),
+        blue => RGB(7 downto 0)
+    );
+    -- connect upper 4-bits of each color to output ports
+    vgaRed <= RGB(23 downto 20);
+    vgaGreen <= RGB(15 downto 12);
+    vgaBlue <= RGB(7 downto 4);
+```
+
+The image generator was written for a system that used 8-bits for each color. For the *Basys 3*, the upper 4-bits of each color are connected to the external RGB output ports.
+
+The complete demo project can be found [in the VHDL Demos repo](https://github.com/red-bote/VHDL_Demos/blob/main/vga/vga_sync).
 
 [Next](VGA_ROM)
