@@ -1,7 +1,8 @@
-This demo uses the [VGA Controller](https://forum.digikey.com/t/vga-controller-vhdl/12794) tutorial from the DigiKey TechForum presented by [Scott_1767 DigiKey Employee](https://forum.digikey.com/u/Scott_1767). Please checkout that tutorial but any questions about the information on this wiki page should be directed to [me](red.bote.dev@gmail.com). The following files are used:
+This demo uses the [VGA Controller](https://forum.digikey.com/t/vga-controller-vhdl/12794) tutorial from the DigiKey TechForum presented by [Scott_1767 DigiKey Employee](https://forum.digikey.com/u/Scott_1767). Please checkout that tutorial but any questions about the information on this wiki page should be directed to [me](red.bote.dev@gmail.com). 
 
-VGA Controller: [vga_controller.vhd](https://forum.digikey.com/uploads/short-url/oX3vXrpTEHSpARgOK6ZrA00sBd.vhd)
-Test image generator: [hw_image_generator.vhd](https://forum.digikey.com/uploads/short-url/qQ6EHbTWSZa5jbn0GF21Ku6Gw5X.vhd)
+The following files are used:
+ - VGA Controller: [vga_controller.vhd](https://forum.digikey.com/uploads/short-url/oX3vXrpTEHSpARgOK6ZrA00sBd.vhd)
+ - Test image generator: [hw_image_generator.vhd](https://forum.digikey.com/uploads/short-url/qQ6EHbTWSZa5jbn0GF21Ku6Gw5X.vhd)
 
 The circuit drives 5 signals to the monitor:
  
