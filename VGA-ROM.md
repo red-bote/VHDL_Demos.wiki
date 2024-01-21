@@ -1,4 +1,3 @@
-# Loading Bitmap Image Data from ROM
 
 Demonstrates [initializing Block RAM from external data file](https://github.com/red-bote/xilinx_xstug_examples/blob/master/HDL_Coding_Techniques/rams/rams_20c.vhd) for loading image data to display on a VGA monitor. 
 
@@ -50,7 +49,7 @@ end Behavioral;
 
 The `crtc` (CRT Controller) architecture creates an instance of *rams_20c*. It is used as a ROM so _we_ and _din_ are terminated with 0. 
 
-*ram_addr* is formed from *vga_row* and *vga_col* and illustrates the conversion of a VHDL _integer_ type to a *std_logic_vector* using the `unsigned` macro (requires `use IEEE.NUMERIC_STD.ALL`). 
+*ram_addr* is a 6-bit but formed from *vga_row* and *vga_col* and illustrates the conversion of a VHDL _integer_ type to a *std_logic_vector* using the `unsigned` macro (requires `use IEEE.NUMERIC_STD.ALL`). 
 
 The VGA outputs are driven by arbitrary connections to signal bus *ram_dout*.  
 
@@ -101,6 +100,7 @@ begin
         variable row_bits : std_logic_vector(9 downto 0) := std_logic_vector(to_unsigned(vga_row, 10));
         variable col_bits : std_logic_vector(9 downto 0) := std_logic_vector(to_unsigned(vga_col, 10));
     begin
+        -- decode row and column into a 6-bit RAM address
         ram_addr <= row_bits(7 downto 6) & col_bits(8 downto 5);
     end process p_addr_gen;
 
