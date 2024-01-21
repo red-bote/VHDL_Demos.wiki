@@ -19,7 +19,7 @@ https://docs.github.com/en/communities/documenting-your-project-with-wikis/editi
 
 ## VGA Display
 - [[VGA Sync|VGA-Controller]]
-- [[VGA ROM|VGA_ROM]]
+- [[VGA ROM|VGA-ROM]]
 - [[VGA Test Image|VGA_image]]
 - [[VGA Read File|VGA_file]]
 - [[VGA Bitmap Image|VGA_bmp_gen]]
