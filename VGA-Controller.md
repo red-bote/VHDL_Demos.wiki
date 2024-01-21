@@ -149,4 +149,4 @@ The image generator was written for a system that used 8-bits for each color. Fo
 
 The complete demo project can be found [in the VHDL Demos repo](https://github.com/red-bote/VHDL_Demos/blob/main/vga/vga_sync).
 
-[Next](VGA_ROM)
+[Next](VGA-ROM)
