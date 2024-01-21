@@ -1,7 +1,6 @@
+This demo uses the [VGA Controller](https://forum.digikey.com/t/vga-controller-vhdl/12794) tutorial from the DigiKey TechForum presented by [Scott_1767 DigiKey Employee](https://forum.digikey.com/u/Scott_1767). Please checkout that tutorial but any questions about the information on this wiki page should be directed to [me](red.bote.dev@gmail.com).
 
-This demo uses the [VGA Controller](https://forum.digikey.com/t/vga-controller-vhdl/12794) tutorial from the DigiKey TechForum presented by [Scott_1767 DigiKey Employee](https://forum.digikey.com/u/Scott_1767), please checkout that tutorial but any questions about the information on this wiki page should be directed to [me](red.bote.dev@gmail.com).
-
-# Interfacing the Basys3 to a VGA Display
+# Interfacing the *Basys 3* to a VGA Display
 
 The circuit drives 5 signals to the monitor:
  
@@ -11,9 +10,9 @@ The circuit drives 5 signals to the monitor:
  - Vsync
  - Hsync
 
-The Basys3 hardware interface provides for 12-bit color to drive the VGA output, that is, 4-bits for each of red, green and blue color components.
+The VGA output is, 4-bits for each of red, green and blue color components.
 
-The new project will require the following output pins defined. Note about case of port names: VHDL is not case sensitive. However, it seems that the Port Names must match the case of the pin labels given in the constraints (.xdc) file.  
+In a new project the following external ports are defined.
 
   | Port Name  | Direction  | Bus     | MSB | LSB  |
   | ---------- |:----------:| ------- |:---:| :---:|
@@ -26,7 +25,7 @@ The new project will require the following output pins defined. Note about case 
   | vgaGreen   | out        | Checked | 3   |  0   |
   | vgaBlue    | out        | Checked | 3   |  0   |
 
-Uncomment the pin definitions in the Basys3 constraints (.xdc) file. The Basys3 doesn't really have a spare input that can be dedicated to reset but it's nice to have a reset button. In these examples the center button _btnC_ is mapped to the top-level reset port:
+In the Basys 3 constraints (.xdc) file the center button _btnC_ is mapped to the top-level reset port:
 
 ```
 ##Buttons
@@ -34,19 +33,11 @@ set_property -dict { PACKAGE_PIN U18   IOSTANDARD LVCMOS33 } [get_ports reset]
 #set_property -dict { PACKAGE_PIN U18   IOSTANDARD LVCMOS33 } [get_ports btnC]
 ```
 
-The VGA demo is setup to drive a display screen of size 640x480, requiring a pixel clock of just over 25 Mhz. The Basys 3 system clock is 100 Mhz. A counter is used to divide the system clock to the lower frequency, an easy workable option because 25 Mhz is can be obtained by dividing the 100 Mhz clock by 4. The resulting 25 Mhz is close enough to the standard that the monitor is able to synchronize the image. 
-
-Signals with high fanout such as clocks and resets may require special attention to be implemented correctly in the FPGA. Design rule checks inside the implementation workflow will issue warnings if the tool is not able to implement the clock signals with adequate buffering.
-
-
-I will incorporate [Scott's VGA Controller](https://forum.digikey.com/t/vga-controller-vhdl/12794) into several of my demos, I like that it can be used for the most part with essentially no modification in my projects. Even though the default timings are for an HDMI screen, the values are set with VHDL generics, allowing the screen size to be reconfigured to 640x480 without modifying the original code.
-
-Download VGA Controller VHDL from the Code Downloads on [the project page](https://forum.digikey.com/t/vga-controller-vhdl/12794). Import *counters_1.vhd* from the XST examples in a new Vivado project.
-
+The VGA demo is setup to drive a display screen of size 640x480, requiring a pixel clock of just over 25 Mhz. The VGA clock is derived with a counter dividing the 100 Mhz clock by 4.
 
 ## Clock Divider
 
-Instantiate clock divider from *counters_1.vhd*. New signals are added for the counter output, VGA clock, inverted reset, and video on.
+Instantiate clock divider from [counters_1.vhd](https://github.com/red-bote/xilinx_xstug_examples/blob/master/HDL_Coding_Techniques/counters/counters_1.vhd). New signals are added for the counter output, VGA clock, inverted reset, and video on.
 
 ```vhdl
 architecture Behavioral of vga_top is
@@ -64,14 +55,9 @@ begin
     clk_vga <= clk_count(1); -- pixel clock set to 25Mhz
 ```
 
-Simulation is used to show that the counter is divided to create a VGA clock of 25 Mhz.
-
-Ideally, the VGA clock should be brought out to a spare output pin and connected to an oscilloscope to verify the frequency. 
-
-
 ## VGA Controller
 
-The VGA controller is instantiated with the generic values setup for 640x480 VGA mode. An active low *reset_n* is generated to match the *reset_n* input to the controller. A very simple image generator uses the switches to set a 12-bit RGB color with which to fill the screen.
+The default timings are for an HDMI screen, the VGA controller is instantiated with the generic values setup for 640x480 VGA mode. An active low *reset_n* is generated to match the *reset_n* input to the controller. The 12-bits of color signals are connected directly to switches allowing the screen to be filled with any combination of 4-bit red green and blue.
 
 ```vhdl
     reset_l <= not reset;
@@ -104,6 +90,6 @@ The VGA controller is instantiated with the generic values setup for 640x480 VGA
 ```
 *pixel_x* and *pixel_y* provide the current location of the raster scan, but are not required for this simple demonstration and are wired to _open_. 
 
-The *video_on* signal is active only while the raster scan coincides with valid pixel data within the viewable area of the display. 
+The *video_on* signal is active only while the raster scan location is within the viewable area of the display. 
 
 [Next](VGA_ROM)
