@@ -48,7 +48,11 @@ begin
 end Behavioral;
 ```
 
-The `crtc` (CRT Controller) architecture creates an instance of *rams_20c*. It is used as a ROM so _we_ and _din_ are terminated with 0. *ram_addr* is formed from *vga_row* and *vga_col* and illustrates the conversion of a VHDL _integer_ type to a *std_logic_vector* using the `unsigned` macro (requires `use IEEE.NUMERIC_STD.ALL`). The VGA outputs are driven by arbitrary connections to signal bus *ram_dout*.  
+The `crtc` (CRT Controller) architecture creates an instance of *rams_20c*. It is used as a ROM so _we_ and _din_ are terminated with 0. 
+
+*ram_addr* is formed from *vga_row* and *vga_col* and illustrates the conversion of a VHDL _integer_ type to a *std_logic_vector* using the `unsigned` macro (requires `use IEEE.NUMERIC_STD.ALL`). 
+
+The VGA outputs are driven by arbitrary connections to signal bus *ram_dout*.  
 
 ```vhdl
 entity crtc is
