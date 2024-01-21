@@ -46,6 +46,9 @@ architecture Behavioral of vga_top is
     signal clk_vga : std_logic;
     signal reset_l : std_logic;
     signal video_on : std_logic;
+    signal RGB : std_logic_vector(23 downto 0);
+    signal vga_col : integer;
+    signal vga_row : integer;
 begin
     u_clkdiv : entity work.counters_1
     port map(
@@ -80,8 +83,8 @@ The default timings the VGA controller are for an HDMI screen but is instantiate
             h_sync => Hsync,
             v_sync => Vsync,
             disp_ena => video_on,
-            column => open, -- pixel_x,
-            row => open, -- pixel_y,
+            column => vga_col,
+            row => vga_row,
             n_blank => open,
             n_sync => open
         );
@@ -89,7 +92,8 @@ The default timings the VGA controller are for an HDMI screen but is instantiate
     vgaGreen  <= sw(7 downto 4) when video_on = '1' else (others => '0');
     vgaBlue   <= sw(3 downto 0) when video_on = '1' else (others => '0');
 ```
-*pixel_x* and *pixel_y* provide the current location of the raster scan, but are not required for this simple demonstration and are wired to _open_. 
+
+*pixel_x* and *pixel_y* provide the current location of the raster scan, but are not required for this simple demonstration and may be wired to _open_. 
 
 The *video_on* signal is active only while the raster scan location is within the viewable area of the display. 
 
@@ -101,9 +105,9 @@ Import [hw_image_generator.vhd](https://forum.digikey.com/uploads/short-url/qQ6E
 Instantiate the image generator in the top-level.
 
 ```vhdl
-
-    -- new signals added in the architecture header:
+    -- output of image generator is 24-bit RGB
     signal RGB : std_logic_vector(23 downto 0);
+    -- raster-scan location is used to locate the image on screen
     signal vga_col : integer;
     signal vga_row : integer;
 .
