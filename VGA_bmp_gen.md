@@ -1,6 +1,8 @@
 
 This presentation uses the example from [rams_20c.vhd](https://github.com/red-bote/xilinx_xstug_examples/blob/master/HDL_Coding_Techniques/rams/rams_20c.vhd) to load image data from a _.bmp_ file and initialize the memory array of the BRAM. 
 
+# Image File Preparation
+
 The *.bmp* file is converted to the data-file format, which is a 32-bit binary series represented as readable ASCII.
 
 See previous presentations of [VGA sync controller](VGA-Controller) and [loading image data from external file](VGA-ROM).
@@ -40,7 +42,11 @@ $ head  vga_bitmap.srcs/sources_1/imports/rams/rams_20c.data
 
 Note: requires _Reset Behavioral Simulation_ or _Reset Synthesis Run_ in order to completely "rebuild" the circuit so that alterations to the external data are propagated into the data array of the RAM. 
 
+# Pixel Generator
+
 The *hw_image_generator.vhd* file from the [VGA tutorial](https://forum.digikey.com/t/vga-controller-vhdl/12794) is modified with a crude address generator that interfaces with the data ROM and displays the image tile in a fixed location.
+
+**Note** *pix_address* is 6-bits which is the size of the ROM (64-bytes) so only 2 lines of the 32x16 pixel image are stored. 
 
 ```vhdl
 ARCHITECTURE behavior OF hw_image_generator IS
@@ -95,6 +101,8 @@ BEGIN
   END PROCESS;
 END behavior;
 ```
+
+# Simulation and Timing Analysis
 
 The test image is create with regular patterns of vertical stripes that can be identified in the simulation waveform. 
 
