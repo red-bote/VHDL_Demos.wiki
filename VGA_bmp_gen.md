@@ -1,8 +1,11 @@
-# Loading Data from Bitmap File
 
-Demonstrates using VHDL file IO to load image data from a _.bmp_ file. The file is encoded as ASCII readable characters and the data formatted as a 32-bit binary representation.
+This presentation uses the example from [rams_20c.vhd](https://github.com/red-bote/xilinx_xstug_examples/blob/master/HDL_Coding_Techniques/rams/rams_20c.vhd) to load image data from a _.bmp_ file and initialize the memory array of the BRAM. 
 
-A bitmap file can be encoded as 32-bit RGBx and to simplify things simply skip past the header to the actual image data. Header size can be expected 70 bytes. To confirm the example bitmap of 32x16 RGBx using shell commands:
+The *.bmp* file is converted to the data-file format, which is a 32-bit binary series represented as readable ASCII.
+
+See previous presentations of [VGA sync controller](VGA-Controller) and [loading image data from external file](VGA-ROM).
+
+A bitmap file can be encoded as 32-bit RGBx (24-bits + 8-bits alpha channel). Normally the image attributes and size are extracted from the bitmap header, but to simplify things the header is ignored. Header size can be expected 70 bytes. To confirm the example bitmap of 32x16 RGBx using shell commands:
 
 ```shell
 $ ls -l rgb.bmp 
@@ -11,7 +14,6 @@ $ file rgb.bmp
 rgb.bmp: PC bitmap, Adobe Photoshop with alpha channel mask, 32 x 16 x 32
 $ echo 2118-32*16*4 | bc -l 
 70
-
 ```
 
 If _imagemagick_ is installed, the `identify` command is available to provide information about the file.
