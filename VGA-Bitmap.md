@@ -146,10 +146,9 @@ Note the simulation waveforms indicate that from reset, the *disp_ena* signal is
 Test image size 16 pixels wide with columns colored for identification in simulation trace.
 
 <p align="center">
-[[images/VGA-Bitmap/rgb.bmp|alt="Bitmap test file"]
+[[images/VGA-Bitmap/rgb.bmp]]
 </p>
 
-[[images/VGA-Bitmap/rgb.bmp|alt="Bitmap test file"]
 Simulation trace shows relationship of data to the column address. Data from ROM address 0x10 appears at column 1.
 
 [[images/VGA-Bitmap/smwObK.png|alt="color-coded test image"]]
