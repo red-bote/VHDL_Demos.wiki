@@ -149,6 +149,7 @@ Test image size 16 pixels wide with columns colored for identification in simula
 [[images/VGA-Bitmap/rgb.bmp|alt="Bitmap test file"]
 </p>
 
+[[images/VGA-Bitmap/rgb.bmp|alt="Bitmap test file"]
 Simulation trace shows relationship of data to the column address. Data from ROM address 0x10 appears at column 1.
 
 [[images/VGA-Bitmap/smwObK.png|alt="color-coded test image"]]
