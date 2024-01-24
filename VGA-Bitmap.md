@@ -141,4 +141,9 @@ This waveform shows that the *pix_data* also aligns with *column_r* at the end o
 
 Note the simulation waveforms indicate that from reset, the *disp_ena* signal is not on until the first rising edge of *pixel_clk*. However on subsequent lines, rising edge of *disp_ena* will coincide with column=0.
 
+# New Test Image
+
+Simulation trace shows relationship of data to the column address. Data from ROM address 0x10 appears at column 1.
+[[color-coded test image|images/VGA-Bitmap/smwObK.png]]
+
 [Next](VGA_bitmap)
