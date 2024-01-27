@@ -113,4 +113,4 @@ The simulation waveform demonstrates the modulus counter with the prescaler *CNT
 [[images/counter/Ctf4I2.png]]
 
 
-[[Next|ROM_Array]]
+[[Next|ROM-Array]]
