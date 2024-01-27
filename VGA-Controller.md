@@ -147,6 +147,6 @@ Instantiate the image generator in the top-level.
 
 The image generator was written for a system that used 8-bits for each color. For the *Basys 3*, the upper 4-bits of each color are connected to the external RGB output ports.
 
-The complete demo project can be found [in the VHDL Demos repo](https://github.com/red-bote/VHDL_Demos/blob/main/vga/vga_sync).
+The complete demo project can be found [in the VHDL Demos repo](https://github.com/red-bote/VHDL_Demos/blob/main/vga/vga_controller).
 
 [Next](VGA-ROM)
