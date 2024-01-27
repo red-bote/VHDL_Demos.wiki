@@ -1,4 +1,0 @@
-# VGA Bitmap Tile 
-
-
-
