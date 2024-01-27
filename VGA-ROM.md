@@ -120,4 +120,4 @@ begin
 end Behavioral;
 ```
 
-[Next](VGA_image)
+[Next](VGA-Bitmap)
