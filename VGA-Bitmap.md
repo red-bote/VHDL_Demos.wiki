@@ -46,9 +46,25 @@ Note: requires _Reset Behavioral Simulation_ or _Reset Synthesis Run_ in order t
 
 The *hw_image_generator.vhd* file from the [VGA tutorial](https://forum.digikey.com/t/vga-controller-vhdl/12794) is modified with a crude address generator that interfaces with the data ROM and displays the image tile in a fixed location.
 
+ - *pixel_clk* added as input port to entity
+ - *pix_address* and *pix_data* signals added to architecture
+ - *p_pix_address* process provides the address to clock data out of the RAM
+ - *u_vram* added to generate pix_data
+ - red green and blue signals from *pix_data*
+
 **Note** *pix_address* is 6-bits which is the size of the ROM (64-bytes) so only 2 lines of the 32x16 pixel image are stored. 
 
 ```vhdl
+ENTITY hw_image_generator IS
+  GENERIC(
+    pixels_y :  INTEGER := 16;   --vertical extent of image
+    pixels_x :  INTEGER := 16);  --horizontal extent of image
+  PORT(
+    pixel_clk :  IN   STD_LOGIC;
+.
+.
+.
+END hw_image_generator;
 ARCHITECTURE behavior OF hw_image_generator IS
 
   signal pix_address : unsigned(5 downto 0) := (others => '0'); -- initialize for simulation
