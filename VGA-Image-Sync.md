@@ -14,14 +14,22 @@ hex2rom.cpp:630:8: error: ‘strcmp’ was not declared in this scope
 < #include <cstring>
 ```
 
-Convert bitmap file to VHDL :
+The bitmap file is converted to 32-bit to facilitate import into VHDL:
+
+<p align="center">
+[[images/VGA-Image-Sync/42R0mS.png]]
+</p>
+
+The bitmap file has a 70-byte information header that is stripped off so that just the RGB data is converted to a VHDL file. The file attributes of image size and data format are assumed and the header would interfere with aligning the data correctly into 32-bit words in the VHDL file.
 
 ```
+# strip .bmp header and write to intermediate file
 dd if=rgb.bmp  bs=1 skip=70 of=rgb.dat
+# convert to a VHDL file
 hex2rom -b rgb.dat bmp_rom   10l32s  >  rtl_project.srcs/sources_1/new/bitmap.vhd
 ```
 
-The arguments used are:
+The arguments used with _hex2rom_ are:
 
 ```
 -b option is specified the file is read as a binary file
@@ -32,10 +40,4 @@ The format string has the format AEDOS where:
   D = Data bits (32)
   O = ROM type: (s) for synchronous ROM
 ```
-
-The bitmap file is converted to 32-bit to facilitate import into VHDL:
-
-<p align="center">
-[[images/VGA-Image-Sync/42R0mS.png]]
-</p>
 
