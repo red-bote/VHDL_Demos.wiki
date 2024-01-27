@@ -41,3 +41,28 @@ The format string has the format AEDOS where:
   O = ROM type: (s) for synchronous ROM
 ```
 
+# Verify Timings
+
+Refer to timing chart on [Tiny VGA](http://tinyvga.com/vga-timing/640x480@60Hz)
+
+VGA Pixel clock period is 40ns (100 Mhz / 4 or 10ns * 4) which only _approximates_ correct frequency of 	25.175 MHz.
+In Vivado simulation, click wave trace, hold shift and click wave trace again to measure time between two points on waveform.
+ 
+  Horizontal Timing
+
+  | Scanline Part | Time      | Pixels | Comment
+  | ------------- | --------- | -----: | -------
+  | Visible       | 25.6 us   |    640 | 
+  | Fp            | 640.0 ns  |     16 |
+  | Bp            | 1840.0 ns |     46 | spec says 48 pixels
+  | Sync Pulse    | 3.84 us   |     96 |
+  | 1 Line        | 31.92 us  | 
+ 
+  Vertical Timing
+
+  | Frame Part | Time     | Lines | Comment
+  | ---------- | -------- | ----: | -------
+  | Visible    |          |       | 
+  | Fp         |          |       |
+  | Bp         |          |       | 
+  | Sync Pulse | 63.84 us | 2     | 0.00000004 * 800 * 2 = 0.000064
