@@ -157,7 +157,7 @@ This waveform shows that the *pix_data* also aligns with *column_r* at the end o
 
 Note the simulation waveforms indicate that from reset, the *disp_ena* signal is not on until the first rising edge of *pixel_clk*. However on subsequent lines, rising edge of *disp_ena* will coincide with column=0.
 
-# New Test Image
+# Synchronization of Image with Scan Signal
 
 Test image size 16 pixels wide with columns colored for identification in simulation trace.
 
@@ -170,4 +170,4 @@ Simulation trace shows relationship of data to the column address. Data from ROM
 [[images/VGA-Bitmap/smwObK.png|alt="color-coded test image"]]
 
 
-[Next](VGA_bitmap)
+[Next](VGA-Image-Sync)
