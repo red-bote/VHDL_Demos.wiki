@@ -21,5 +21,5 @@ https://docs.github.com/en/communities/documenting-your-project-with-wikis/editi
 - [[VGA Controller|VGA-Controller]]
 - [[VGA ROM|VGA-ROM]]
 - [[VGA Test Image|VGA-Bitmap]]
-- [[VGA Read File|VGA_file]]
+- [[VGA Image Synchronization|VGA-Image-Sync]]
 - [[VGA Clock|VGA-Sync-MMCM]]
