@@ -22,4 +22,4 @@ https://docs.github.com/en/communities/documenting-your-project-with-wikis/editi
 - [[VGA ROM|VGA-ROM]]
 - [[VGA Test Image|VGA-Bitmap]]
 - [[VGA Read File|VGA_file]]
-- [[VGA-Sync-MMCM]]
+- [[VGA Clock|VGA-Sync-MMCM]]
