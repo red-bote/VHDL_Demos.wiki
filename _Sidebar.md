@@ -18,7 +18,7 @@ https://docs.github.com/en/communities/documenting-your-project-with-wikis/editi
 - [[Counter and BRAM|BRAM-Example]]
 
 ## VGA Display
-- [[VGA Sync|VGA-Controller]]
+- [[VGA Controller|VGA-Controller]]
 - [[VGA ROM|VGA-ROM]]
 - [[VGA Test Image|VGA_image]]
 - [[VGA Read File|VGA_file]]
