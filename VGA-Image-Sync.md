@@ -36,6 +36,6 @@ The format string has the format AEDOS where:
 The bitmap file is converted to 32-bit to facilitate import into VHDL:
 
 <p align="center">
-[[GIMP Export|images/VGA-Image-Sync/42R0mS.png]]
+[[images/VGA-Image-Sync/42R0mS.png]]
 </p>
 
