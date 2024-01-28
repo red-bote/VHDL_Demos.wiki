@@ -120,54 +120,16 @@ END behavior;
 
 # Simulation and Timing Analysis
 
-The test image is create with regular patterns of vertical stripes that can be identified in the simulation waveform. 
-
-<!---
-No preview:
-![Bitmap test image](images/1WJAEZ.bmp)
---->
-
-<!--- align=center works in preview between <p> tags --->
-<p align="center">
-<!---
-    <img width="128" height="64" src="https://github.com/red-bote/VHDL_Demos/wiki/images/1WJAEZ.bmp" alt="Bitmap test file">
---->
-[[images/1WJAEZ.bmp|alt="Bitmap test file"|width=64px|height=32px]]
-</p>
-
-The screenshot below illustrates in simulation that the visible image is off by 1 pixel per column and that syncing the image to column 0 is incorrect. *pix_data* is delayed 1 clock behind the corresponding *pix_address*. As seen on the screen, the pixel data from ROM address 0x00 appears in both scan column 0 and column 1. 
-<p>
-<img src="https://github.com/red-bote/VHDL_Demos/wiki/images/a8RSXd.png">
-<p>
-
-The image displayed is visibly affected on the right side, after the 3 pixel columns of white, the violet pixel from ROM address 0x31 doesn't clock out of the ROM until column 32 is scanned.
-<p>
-<img src="https://github.com/red-bote/VHDL_Demos/wiki/images/53cvKz.png">
-<p>
-
-The following waveforms demonstrate the addition of the register *column_r*, providing the value of _column_ delayed by 1 clock. If the image display is synchronized with *column_r* the data clocked out of the ROM will align with the intended scan column on the screen. 
-<p>
-<img src="https://github.com/red-bote/VHDL_Demos/wiki/images/1L8xac.png">
-<p>
-
-This waveform shows that the *pix_data* also aligns with *column_r* at the end of the scanline, so that the right side of the displayed image will not be clipped.
-<p>
-<img src="https://github.com/red-bote/VHDL_Demos/wiki/images/KmWMlH.png">
-<p>
-
-Note the simulation waveforms indicate that from reset, the *disp_ena* signal is not on until the first rising edge of *pixel_clk*. However on subsequent lines, rising edge of *disp_ena* will coincide with column=0.
-
-# Synchronization of Image with Scan Signal
-
 Test image size 16 pixels wide with columns colored for identification in simulation trace.
 
 <p align="center">
 [[images/VGA-Bitmap/rgb.bmp]]
 </p>
 
-Simulation trace shows relationship of data to the column address. Data from ROM address 0x10 appears at column 1.
+Simulation trace shows relationship of data to the column address. Data from ROM is delayed 1 clock cycle relative to expect column for display.
 
 [[images/VGA-Bitmap/smwObK.png|alt="color-coded test image"]]
 
+Registered *column_r* delays the _column_ signal by 1 clock.
 
 [Next](VGA-Image-Sync)
