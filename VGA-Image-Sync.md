@@ -1,6 +1,6 @@
 This demo expands on the [[previous guide|VGA-Bitmap]] that discussed extracting data from bitmap a file to generate an image on a VGA display.
 
-In this guide the image is extracted from the bitmap data and converted to VHDL by a conversion utility hex2rom. The [[synchronization of the image|VGA-Bitmap#synchronization-of-image-with-scan-signal]] synchronization of the image with the scan signal is analyzed more extensively.
+In this guide the image is extracted from the bitmap data and converted to VHDL by a conversion utility hex2rom. The [[synchronization of the image|VGA-Bitmap#simulation-and-timing-analysis]] with the scan signal is compensated [in this project](https://github.com/red-bote/VHDL_Demos/tree/main/vga/vga_sync) by registering the video control signals.
 
 # Converting Test Image
 
