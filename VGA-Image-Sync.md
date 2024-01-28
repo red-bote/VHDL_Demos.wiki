@@ -43,26 +43,28 @@ The format string has the format AEDOS where:
 
 # Verify Timings
 
-Refer to timing chart on [Tiny VGA](http://tinyvga.com/vga-timing/640x480@60Hz)
+The following table is based on [Tiny VGA 640 x 480 @ 60 Hz](http://tinyvga.com/vga-timing/640x480@60Hz) but the times are measured in simulation and the length in pixels calculated based on the actual clock period. 
 
-VGA Pixel clock period is 40ns (100 Mhz / 4 or 10ns * 4) which only _approximates_ correct frequency of 	25.175 MHz.
-In Vivado simulation, click wave trace, hold shift and click wave trace again to measure time between two points on waveform.
+On the Basys 3 board, the VGA pixel clock period for 640x480@60Hz is 40 ns (100Mhz / 4 or 10ns * 4) which _approximates_ correct frequency of 25.175 MHz.
+ 
+To measure a time interval in Vivado simulation, click wave trace at measurement start point, hold shift and then click wave trace at end point.
  
   Horizontal Timing
 
   | Scanline Part | Time      | Pixels | Comment
   | ------------- | --------- | -----: | -------
-  | Visible       | 25.6 us   |    640 | 
-  | Fp            | 640.0 ns  |     16 |
-  | Bp            | 1840.0 ns |     46 | spec says 48 pixels
-  | Sync Pulse    | 3.84 us   |     96 |
-  | 1 Line        | 31.92 us  | 
+  | Visible       | 25.6 us   |    640 | 25.6us / 0.04us = 640
+  | Fp            | 640.0 ns  |     16 | 640ns / 40ns = 16
+  | Bp            | 1920.0 ns |     48 | 1920ns / 40ns = 48
+  | Sync Pulse    | 3.84 us   |     96 | 3.84us / .04us = 96
+  | 1 Line        | 32.0 us   |    800 | 32us / 0.040us = 800
  
   Vertical Timing
 
-  | Frame Part | Time     | Lines | Comment
-  | ---------- | -------- | ----: | -------
-  | Visible    |          |       | 
-  | Fp         |          |       |
-  | Bp         |          |       | 
-  | Sync Pulse | 63.84 us | 2     | 0.00000004 * 800 * 2 = 0.000064
+  | Frame Part | Time      | Lines | Comment
+  | ---------- | --------  | ----: | -------
+  | Visible    | 16.8 ms   | 525   | 16800us / 32us = 525
+  | Fp         | 320.0 us  | 10    | 320.0us / 32us = 10 (Fp starts on line 479 at RE of column 0)
+  | Bp         | 1056.0 us | 33    | 1056u / 32us = 33 (Bp ends on line 479 at FE of column 639)
+  | Sync Pulse | 64.0 us   | 2     | 64.0us /32.0us = 2
+
