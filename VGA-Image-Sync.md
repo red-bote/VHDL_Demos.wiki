@@ -43,13 +43,13 @@ The format string has the format AEDOS where:
 
 # Verify Timings
 
-The following table is based on [Tiny VGA 640 x 480 @ 60 Hz](http://tinyvga.com/vga-timing/640x480@60Hz) but the times are measured in simulation and the length in pixels calculated based on the actual clock period. 
+The following table is based on [Tiny VGA 640 x 480 @ 60 Hz](http://tinyvga.com/vga-timing/640x480@60Hz) but the times are measured in simulation and the length in pixels calculated based on a VGA clock frequency of 25 Mhz. 
 
 On the Basys 3 board, the VGA pixel clock period for 640x480@60Hz is 40 ns (100Mhz / 4 or 10ns * 4) which _approximates_ correct frequency of 25.175 MHz.
  
 To measure a time interval in Vivado simulation, click wave trace at measurement start point, hold shift and then click wave trace at end point.
  
-  Horizontal Timing
+  **Horizontal Timing**
 
   | Scanline Part | Time      | Pixels | Comment
   | ------------- | --------- | -----: | -------
@@ -59,7 +59,7 @@ To measure a time interval in Vivado simulation, click wave trace at measurement
   | Sync Pulse    | 3.84 us   |     96 | 3.84us / .04us = 96
   | 1 Line        | 32.0 us   |    800 | 32us / 0.040us = 800
  
-  Vertical Timing
+  **Vertical Timing**
 
   | Frame Part | Time      | Lines | Comment
   | ---------- | --------  | ----: | -------
