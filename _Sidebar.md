@@ -23,3 +23,4 @@ https://docs.github.com/en/communities/documenting-your-project-with-wikis/editi
 - [[VGA Test Image|VGA-Bitmap]]
 - [[VGA Image Synchronization|VGA-Image-Sync]]
 - [[VGA Clock|VGA-Sync-MMCM]]
+- [[VGA Character Generator|VGA-Tile-Map]]
