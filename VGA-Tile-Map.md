@@ -36,7 +36,7 @@ The character ROM is organized as an array 512 deep by 8-bit words. Each word is
 
 # Character Generator Test Screen
 
-The character ROM is addressed by the VGA scan row. Bits `(2 downto 0)` are decoded from the VGA scan column to select the pixel from the ROM data word.
+The character ROM is addressed by the VGA scan row and column. Bits `(2 downto 0)` are decoded from the VGA scan column to select the pixel from the ROM data word. Decoding the ROM address from the scan row and column is simplified by using 8x8 character tiles.
 
 ```vhdl 
     -- address the ROM by vga_row
@@ -44,7 +44,10 @@ The character ROM is addressed by the VGA scan row. Bits `(2 downto 0)` are deco
     begin
         row_vector <= std_logic_vector(to_unsigned(vga_row, row_vector'length));
         col_vector <= std_logic_vector(to_unsigned(vga_col, col_vector'length));
-        charg_rom_addr <= row_vector(8 downto 0);
+        --charg_rom_addr <= row_vector(8 downto 0);
+        --All 64 characters fit on 1 row of 640x480 display
+        charg_rom_addr(8 downto 3) <= col_vector(8 downto 3);
+        charg_rom_addr(2 downto 0) <= row_vector(2 downto 0);
     end process p_charg_rom_addrgen;
 
     u_charg_rom : entity work.charg_rom
