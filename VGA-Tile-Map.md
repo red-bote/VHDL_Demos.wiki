@@ -2,18 +2,26 @@ Display an image using alpha-numeric characters, demonstrates a video RAM using 
 
 # Image Preparation
 
-Scale the image to 80 x 60 pixels (640/8 x 480/8 tiles)
+Requires a bitmap image scaled to 80 x 60 pixels to fit a VGA display (640/8 x 480/8 tiles). Used Windows Paint for this, tried converting from GIMP but it converted to 4-bit index color and wouldn't convert to 8-bit color for some reason.
 
  - Clip [source image](https://github.com/neiderm/pgge/blob/master/android/assets/data/redbote.png) to 960 x 720 (1.33 aspect ratio)
  - Scale image to 80 x 60
  - Flip vertical (bitmap files encode image data upside-down)
- - Save as 256 color bitmap (Used Windows Paint for this, could not get GIMP to convert to 8-bit index color)
- 
-od the file to find data offset (`file` command _may_ give this info)
+ - Save as 256 color bitmap 
 
-DataOffset	4 bytes	000Ah	Offset from beginning of file to the beginning of the bitmap data
+Determine the data offset (4 byte word at 000Ah)  `file` command _may_ give this info. This one has a header length of 0x0436==1078
+`0000000 42 4d f6 16 00 00 00 00 00 00 36 04 00 00 28 0`
 
-dd if=redbote_80x60_8bpp_test.bmp  of=tempvram.bin  bs=1 > tempvram.bin 
+```
+$ file redbote_80x60_8bpp_test.bmp 
+redbote_80x60_8bpp_test.bmp: PC bitmap, Windows 3.x format, 80 x 60 x 8, image size 4800, cbSize 5878, bits offset 1078
+```
+
+Convert bitmap file to binary and then to VHDL (includes header, the VHDL code will ignore the header using the offset determined in previous step).
+
+```
+dd if=redbote_80x60_8bpp_test.bmp  of=tempvram.bin  bs=1 > tempvram.bin
 
 hex2rom -b tempvram.bin char_vram 14l8s > vga_tilemap.srcs/sources_1/imports/vga/char_vram.vhd
+```
 
