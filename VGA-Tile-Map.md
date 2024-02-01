@@ -2,18 +2,13 @@ Display an image using alpha-numeric characters, demonstrates a video RAM using 
 
 # Image Preparation
 
-## Scale the image to 80x60 tiles (640/8 x 480/8)
+Scale the image to 80 x 60 pixels (640/8 x 480/8 tiles)
 
-Used Windows Paint for this, could not get GIMP to convert to 8-bit index color.
-
-Clip [source image](https://github.com/neiderm/pgge/blob/master/android/assets/data/redbote.png) to 960x720 (1.33 aspect ratio)
-
-Scale image to 80x60
-
-Flip vertical
-
-Save as 256 color bitmap 
-
+ - Clip [source image](https://github.com/neiderm/pgge/blob/master/android/assets/data/redbote.png) to 960 x 720 (1.33 aspect ratio)
+ - Scale image to 80 x 60
+ - Flip vertical (bitmap files encode image data upside-down)
+ - Save as 256 color bitmap (Used Windows Paint for this, could not get GIMP to convert to 8-bit index color)
+ 
 od the file to find data offset (`file` command _may_ give this info)
 
 DataOffset	4 bytes	000Ah	Offset from beginning of file to the beginning of the bitmap data
