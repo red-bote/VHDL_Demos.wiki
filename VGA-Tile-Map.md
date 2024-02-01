@@ -9,8 +9,11 @@ Requires a bitmap image scaled to 80 x 60 pixels to fit a VGA display (640/8 x 4
  - Flip vertical (bitmap files encode image data upside-down)
  - Save as 256 color bitmap 
 
-Determine the data offset (4 byte word at 000Ah)  `file` command _may_ give this info. This one has a header length of 0x0436==1078
+Determine the data offset (4 byte word at 000Ah)
+
 `0000000 42 4d f6 16 00 00 00 00 00 00 36 04 00 00 28 0`
+
+`file` command _may_ give this info. This one has a header length of 0x0436==1078
 
 ```
 $ file redbote_80x60_8bpp_test.bmp 
