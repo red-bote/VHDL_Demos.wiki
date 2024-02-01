@@ -2,7 +2,7 @@ Display an image using alpha-numeric characters, demonstrates a video RAM using 
 
 # Image Preparation
 
-Requires a bitmap image scaled to 80 x 60 pixels to fit a VGA display (640/8 x 480/8 tiles). Used Windows Paint for this, tried converting from GIMP but it converted to 4-bit index color and wouldn't convert to 8-bit color for some reason.
+A [bitmap image](https://www.ece.ualberta.ca/~elliott/ee552/studentAppNotes/2003_w/misc/bmp_file_format/bmp_file_format.htm) is loaded into a block memory simulating a tile-RAM. The data does not generate individual colored pixels but instead is used as indices into a character-generator ROM. The character ROM should also have 256 elements. An 8-bit bitmap is scaled to 80 x 60 pixels to fit a VGA display (640/8 x 480/8 tiles). Used Windows Paint for this, tried converting from GIMP but it converted to 4-bit index color and wouldn't convert to 8-bit color for some reason.
 
  - Clip [source image](https://github.com/neiderm/pgge/blob/master/android/assets/data/redbote.png) to 960 x 720 (1.33 aspect ratio)
  - Scale image to 80 x 60
@@ -19,6 +19,8 @@ Determine the data offset (4 byte word at 000Ah)
 $ file redbote_80x60_8bpp_test.bmp 
 redbote_80x60_8bpp_test.bmp: PC bitmap, Windows 3.x format, 80 x 60 x 8, image size 4800, cbSize 5878, bits offset 1078
 ```
+
+An 8-bit bitmap formatted this way uses an 8-bit index into a color-table of 256*4==1024 bytes. Color table offset is 0x36 (54) so 1024+54==1078.
 
 Convert bitmap file to binary and then to VHDL (includes header, the VHDL code will ignore the header using the offset determined in previous step).
 
