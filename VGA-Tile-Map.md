@@ -30,3 +30,15 @@ dd if=redbote_80x60_8bpp_test.bmp  of=tempvram.bin  bs=1 > tempvram.bin
 hex2rom -b tempvram.bin char_vram 14l8s > vga_tilemap.srcs/sources_1/imports/vga/char_vram.vhd
 ```
 
+# Clocks
+
+The [[mmcm|VGA-Sync-MMCM]] clock is really slow to simulate for some reason. Clock divider has worked adequately. DRC errors with BRAMs addressing associated with anything resembling an aync reset. 
+
+Synchronous? counters with sync reset won't simulate unless the `tmp` variable is initialized.
+```vhdl
+-- 4-bit Unsigned Up Counter with Synchronous Load with a Constant
+-- File: HDL_Coding_Techniques/counters/counters_4.vhd
+-- 4-bit Unsigned Up Accumulator with synchronous Reset
+-- File: HDL_Coding_Techniques/accumulators/accumulators_2.vhd
+```
+
