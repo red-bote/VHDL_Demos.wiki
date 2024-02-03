@@ -5,19 +5,19 @@ Renders text on a VGA display using a [character generator ROM](https://github.c
 Build the binary image of the zx81 character set (64 8x8 characters):
 
 ```shell
-xubuntu@xubuntu-VirtualBox:~/hdl/chargen-maker$ ls -l  zx81.txt 
+~/hdl/chargen-maker$ ls -l  zx81.txt 
 -rw-rw-r-- 1 xubuntu xubuntu 4671 Jan 28 20:50 zx81.txt
-xubuntu@xubuntu-VirtualBox:~/hdl/chargen-maker$ ./build.sh 
-xubuntu@xubuntu-VirtualBox:~/hdl/chargen-maker$ ls -l  zx81.bin 
+~/hdl/chargen-maker$ ./build.sh 
+~/hdl/chargen-maker$ ls -l  zx81.bin 
 -rw-rw-r-- 1 xubuntu xubuntu 512 Jan 28 20:52 zx81.bin
 ```
 
 Create new VHDL file in the project. Run _hex2rom_ to convert character set binary image to VHDL ROM and write output to new VHDL file:
 
 ```shell
-xubuntu@xubuntu-VirtualBox:~/hdl/VHDL_Coding/vga/vga_tilemap$ hex2rom -b ~/hdl/chargen-maker/zx81.bin charg_rom 9l8s > vga_tilemap.srcs/sources_1/imports/vga/charg_rom.vhd
+~/hdl/VHDL_Coding/vga/vga_tilemap$ hex2rom -b ~/hdl/chargen-maker/zx81.bin charg_rom 9l8s > vga_tilemap.srcs/sources_1/imports/vga/charg_rom.vhd
 
-xubuntu@xubuntu-VirtualBox:~/hdl/VHDL_Coding/vga/vga_tilemap$ tail -n12  vga_tilemap.srcs/sources_1/imports/vga/charg_rom.vhd
+~/hdl/VHDL_Coding/vga/vga_tilemap$ tail -n12  vga_tilemap.srcs/sources_1/imports/vga/charg_rom.vhd
 		when 000504 => D <= "00000000";	-- 0x01F8
 		when 000505 => D <= "01111110";	-- 0x01F9
 		when 000506 => D <= "00000100";	-- 0x01FA
