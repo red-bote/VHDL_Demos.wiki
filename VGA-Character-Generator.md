@@ -10,7 +10,13 @@ Build the binary image of the zx81 character set (64 8x8 characters):
 -rw-rw-r-- 1 xubuntu xubuntu 512 Jan 28 20:52 zx81.bin
 ```
 
-Create new VHDL file in the project. Run _hex2rom_ to convert character set binary image to VHDL ROM and write output to new VHDL file:
+Create new VHDL file in the project. Run _hex2rom_ to convert character set binary image to VHDL ROM and write output to new VHDL file. The format string has the format AEDOS where:
+ * A = 9 Address bits
+ * E = L Endianness LSB
+ * D = 8 Data bits
+ * O = s for synchronous ROM
+
+The ROM is formatted as a lookup table in VHDL in the form of a _case_ block with 512 entries:
 
 ```shell
 $ hex2rom -b ~/chargen-maker/zx81.bin charg_rom 9l8s > vga_tilemap.srcs/sources_1/imports/vga/charg_rom.vhd
@@ -30,11 +36,13 @@ $ tail -n12  vga_tilemap.srcs/sources_1/imports/vga/charg_rom.vhd
 end;
 ```
 
-The character ROM is organized as an array 512 deep by 8-bit words. Each word is 1 row of a 8x8 pixel character with 64 tiles in all.
+The resulting character ROM is organized as an array 512 deep by 8-bit words. Each word is 1 row of a 8x8 pixel character with 64 tiles in all.
+
+
 
 # Character Generator Test Screen
 
-The character ROM is addressed by the VGA scan row and column. Bits `(2 downto 0)` are decoded from the VGA scan column to select the pixel from the ROM data word. Decoding the ROM address from the scan row and column is simplified by using 8x8 character tiles.
+The character ROM is addressed by the VGA scan row and column. Bits `(2 downto 0)` are decoded from the VGA scan column to select the pixel from the ROM data word. Decoding the ROM address from the scan row and column is simplified with 8x8 character tiles.
 
 ```vhdl 
     -- address the ROM by vga_row
