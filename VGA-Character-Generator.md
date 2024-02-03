@@ -45,12 +45,24 @@ The resulting character ROM is organized as an array 512 deep by 8-bit words. Ea
 The character ROM is addressed by the VGA scan row and column. Bits `(2 downto 0)` are decoded from the VGA scan column to select the pixel from the ROM data word. Decoding the ROM address from the scan row and column is simplified with 8x8 character tiles.
 
 ```vhdl 
-    -- address the ROM by vga_row
-    p_charg_rom_addrgen : process(vga_row, vga_col)
+entity char_gen is
+    Port ( clk : in STD_LOGIC;
+           row : in STD_LOGIC_VECTOR (9 downto 0);
+           col : in STD_LOGIC_VECTOR (9 downto 0);
+           rgb : out STD_LOGIC_VECTOR (23 downto 0));
+end char_gen;
+
+architecture Behavioral of char_gen is
+    signal charg_rom_addr : std_logic_vector(8 downto 0);
+    signal charg_rom_data : std_logic_vector(7 downto 0);
+    signal pixel_bit : std_logic;
+
+    signal row_vector : std_logic_vector (9 downto 0) := row;
+    signal col_vector : std_logic_vector (9 downto 0) := col;
+begin
+    -- character ROM address generator
+    p_charg_rom_addrgen : process(row_vector, col_vector)
     begin
-        row_vector <= std_logic_vector(to_unsigned(vga_row, row_vector'length));
-        col_vector <= std_logic_vector(to_unsigned(vga_col, col_vector'length));
-        --charg_rom_addr <= row_vector(8 downto 0);
         --All 64 characters fit on 1 row of 640x480 display
         charg_rom_addr(8 downto 3) <= col_vector(8 downto 3);
         charg_rom_addr(2 downto 0) <= row_vector(2 downto 0);
@@ -58,7 +70,7 @@ The character ROM is addressed by the VGA scan row and column. Bits `(2 downto 0
 
     u_charg_rom : entity work.charg_rom
 	port map (
-        Clk => clk_vga,
+        Clk => clk,
         A => charg_rom_addr, -- in std_logic_vector(8 downto 0);
         D => charg_rom_data -- out std_logic_vector(7 downto 0)
 	);
@@ -70,7 +82,9 @@ The character ROM is addressed by the VGA scan row and column. Bits `(2 downto 0
         sel => col_vector(2 downto 0),
         do => pixel_bit
     );
-    RGB <= (others => '1') when pixel_bit = '1' else (others => '0') ;
+    rgb <= (others => '1') when pixel_bit = '1' else (others => '0') ;
+
+end Behavioral;
 ```
 
 [Complete project](../blob/main/vga/vga_chargen/)
