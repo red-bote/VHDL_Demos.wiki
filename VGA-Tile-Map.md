@@ -42,12 +42,12 @@ Synchronous? counters with sync reset won't simulate unless the `tmp` variable i
 -- File: HDL_Coding_Techniques/accumulators/accumulators_2.vhd
 ```
 
-Character ROM
+# Character ROM
 
-Demonstration of CRT controller with character output. 
+[[Character Generator|VGA-Character-Generator]] provides a demonstration of a CRT controller with a character ROM. 
 
 
-Tile RAM Address Generator
+# Tile RAM Address Generator
 
 A dual-port Block RAM stores the character codes to be displayed. The address generator converts the raster scan location into the corresponding address in the video RAM. A [workable approach](https://github.com/neiderm/VHDL_Coding/blob/main/vga/vga_chargen/vga_chargen.srcs/sources_1/new/char_addresser.vhd) is to implement the address calculation in a VHDL process with explicit multiplication and division:
 
