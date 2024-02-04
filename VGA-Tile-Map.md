@@ -67,3 +67,28 @@ The synthesis result exhibits a fairly elaborate circuit that includes a DSP blo
 </p>
 
 
+# Tile RAM Video RAM
+
+[Prepare the test image|VGA-Tile-Map#image-preparation] and instantiate the VRAM.
+
+```vhdl
+    u_vram : entity work.char_vram
+	port map (
+        Clk => clk,
+        A => vram_addr,-- in std_logic_vector(13 downto 0);
+        D => vram_data -- out std_logic_vector(7 downto 0)
+	);
+```
+
+Create new VRAM address generator module:
+
+```vhdl
+entity vram_addr_gen is
+    Port ( clk : in STD_LOGIC;
+           row : in STD_LOGIC_VECTOR (9 downto 0);
+           col : in STD_LOGIC_VECTOR (9 downto 0);
+           address : out STD_LOGIC_VECTOR (13 downto 0));
+end vram_addr_gen;
+```
+
+
