@@ -22,10 +22,10 @@ redbote_80x60_8bpp_test.bmp: PC bitmap, Windows 3.x format, 80 x 60 x 8, image s
 
 An 8-bit bitmap formatted this way uses an 8-bit index into a color-table of 256*4==1024 bytes. Color table offset is 0x36 (54) so 1024+54==1078.
 
-Convert bitmap file to binary and then to VHDL (includes header, the VHDL code will ignore the header using the offset determined in previous step).
+Convert bitmap file to binary and then to VHDL. Note _skip_ argument to `dd`. If _skip_ is not used and bitmap data includes header, the VHDL code must have logic to read past the bitmap header using the offset determined in previous step.
 
 ```
-dd if=redbote_80x60_8bpp_test.bmp  of=tempvram.bin  bs=1 > tempvram.bin
+dd if=redbote_80x60_8bpp_test.bmp  of=tempvram.bin  bs=1  skip=1077 > tempvram.bin
 
 hex2rom -b tempvram.bin char_vram 14l8s > vga_tilemap.srcs/sources_1/imports/vga/char_vram.vhd
 ```
