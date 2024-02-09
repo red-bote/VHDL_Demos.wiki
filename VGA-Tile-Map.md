@@ -69,7 +69,9 @@ The synthesis result exhibits a fairly elaborate circuit that includes a DSP blo
 
 # Tile RAM Video RAM
 
-[Prepare the test image|VGA-Tile-Map#image-preparation] and instantiate the VRAM.
+A simulated tile-RAM is created with the static image data encode in the ROM. 
+
+[[Prepare the test image|VGA-Tile-Map#image-preparation]] and instantiate the VRAM.
 
 ```vhdl
     u_vram : entity work.char_vram
