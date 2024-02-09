@@ -22,10 +22,10 @@ redbote_80x60_8bpp_test.bmp: PC bitmap, Windows 3.x format, 80 x 60 x 8, image s
 
 An 8-bit bitmap formatted this way uses an 8-bit index into a color-table of 256*4==1024 bytes. Color table offset is 0x36 (54) so 1024+54==1078.
 
-Convert bitmap file to binary and then to VHDL (includes header, the VHDL code will ignore the header using the offset determined in previous step).
+Convert bitmap file to binary and then to VHDL. Note _skip_ argument to `dd`. If _skip_ is not used and bitmap data includes header, the VHDL code must have logic to read past the bitmap header using the offset determined in previous step.
 
 ```
-dd if=redbote_80x60_8bpp_test.bmp  of=tempvram.bin  bs=1 > tempvram.bin
+dd if=redbote_80x60_8bpp_test.bmp  of=tempvram.bin  bs=1  skip=1077 > tempvram.bin
 
 hex2rom -b tempvram.bin char_vram 14l8s > vga_tilemap.srcs/sources_1/imports/vga/char_vram.vhd
 ```
@@ -42,14 +42,14 @@ Synchronous? counters with sync reset won't simulate unless the `tmp` variable i
 -- File: HDL_Coding_Techniques/accumulators/accumulators_2.vhd
 ```
 
-Character ROM
+# Character ROM
 
-Demonstration of CRT controller with character output. 
+[[Character Generator|VGA-Character-Generator]] provides a demonstration of a CRT controller with a character ROM. 
 
 
-Tile RAM Address Generator
+# Tile RAM Address Generator
 
-A dual-port Block RAM stores the character codes to be displayed. The address generator converts the raster scan location into the corresponding address in the video RAM. A [workable approach](https://github.com/neiderm/VHDL_Coding/blob/main/vga/vga_chargen/vga_chargen.srcs/sources_1/new/char_addresser.vhd):
+A dual-port Block RAM stores the character codes to be displayed. The address generator converts the raster scan location into the corresponding address in the video RAM. A [workable approach](https://github.com/neiderm/VHDL_Coding/blob/main/vga/vga_chargen/vga_chargen.srcs/sources_1/new/char_addresser.vhd) is to implement the address calculation in a VHDL process with explicit multiplication and division:
 
 ```
 	process (pixel_r, pixel_c)
@@ -59,5 +59,36 @@ A dual-port Block RAM stores the character codes to be displayed. The address ge
            address <= std_logic_vector(to_unsigned(v_addr, address'length));
 	end process;
 ```
-[[images/VGA-Tile-Map/zz6NLZ.png]]
+
+The synthesis result exhibits a fairly elaborate circuit that includes a DSP block.
+
+<p align="center">
+[[images/VGA-Tile-Map/zz6NLZ.png|alt="DSP"|width=1035px|height=759px]]
+</p>
+
+
+# Tile RAM Video RAM
+
+[Prepare the test image|VGA-Tile-Map#image-preparation] and instantiate the VRAM.
+
+```vhdl
+    u_vram : entity work.char_vram
+	port map (
+        Clk => clk,
+        A => vram_addr,-- in std_logic_vector(13 downto 0);
+        D => vram_data -- out std_logic_vector(7 downto 0)
+	);
+```
+
+Create new VRAM address generator module:
+
+```vhdl
+entity vram_addr_gen is
+    Port ( clk : in STD_LOGIC;
+           row : in STD_LOGIC_VECTOR (9 downto 0);
+           col : in STD_LOGIC_VECTOR (9 downto 0);
+           address : out STD_LOGIC_VECTOR (13 downto 0));
+end vram_addr_gen;
+```
+
 

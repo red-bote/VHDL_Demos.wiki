@@ -47,8 +47,8 @@ The character ROM is addressed by the VGA scan row and column. Bits `(2 downto 0
 ```vhdl 
 entity char_gen is
     Port ( clk : in STD_LOGIC;
-           row : in STD_LOGIC_VECTOR (9 downto 0);
-           col : in STD_LOGIC_VECTOR (9 downto 0);
+           row_vector : in STD_LOGIC_VECTOR (9 downto 0);
+           col_vector : in STD_LOGIC_VECTOR (9 downto 0);
            rgb : out STD_LOGIC_VECTOR (23 downto 0));
 end char_gen;
 
@@ -56,9 +56,6 @@ architecture Behavioral of char_gen is
     signal charg_rom_addr : std_logic_vector(8 downto 0);
     signal charg_rom_data : std_logic_vector(7 downto 0);
     signal pixel_bit : std_logic;
-
-    signal row_vector : std_logic_vector (9 downto 0) := row;
-    signal col_vector : std_logic_vector (9 downto 0) := col;
 begin
     -- character ROM address generator
     p_charg_rom_addrgen : process(row_vector, col_vector)
