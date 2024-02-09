@@ -39,7 +39,6 @@ end;
 The resulting character ROM is organized as an array 512 deep by 8-bit words. Each word is 1 row of a 8x8 pixel character with 64 tiles in all.
 
 
-
 # Character Generator Test Screen
 
 The character ROM is addressed by the VGA scan row and column. Bits `(2 downto 0)` are decoded from the VGA scan column to select the pixel from the ROM data word. Decoding the ROM address from the scan row and column is simplified with 8x8 character tiles.
@@ -83,5 +82,34 @@ begin
 
 end Behavioral;
 ```
+
+# Compensation for Clock Delay of Character ROM
+
+Reading data from the ROM takes a clock cycle. The ROM is addressed by scan column but the data will be delayed 1 pixel-clock with respect to the intended destination scan column. This manifests as appearing to lose the leftmost pixel column of a character, or to have the rightmost pixel of the previous character showing up in the left-most character column.   
+
+<p align="center">
+[[VGA-Character-Generator/QgUWn3.png|alt="Pixel sync"]]
+</p>
+
+The corrected character generator block derives the pixel-shift from bits (2..0) of the column but is registered to compensate for the clock cycle taken by reading the character data from the ROM.
+
+```vhdl
+    -- register the pixel shift to sync with 1-clock latency of ROM access
+    p_pix_sync : process(clk)
+    begin
+        if rising_edge(clk) then
+            pixel_shift <= col_vector(2 downto 0);
+        end if;
+    end process p_pix_sync;
+
+    -- "shift" the pixel of the current scan column out of the character row data
+    u_char_pix_mux: entity work.multiplexers_1
+    port map(
+        di => charg_rom_data,
+        sel => pixel_shift, -- col_vector(2 downto 0),
+        do => pixel_bit
+    );
+``` 
+
 
 [Complete project](../blob/main/vga/vga_chargen/)
