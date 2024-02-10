@@ -93,4 +93,16 @@ entity vram_addr_gen is
 end vram_addr_gen;
 ```
 
+# Tile RAM Operation
+
+The components of the tile-mapped display are:
+
+- VRAM address generator: calculate tile address from current raster-scan coordinate
+- Tile RAM: video RAM organized as array of codes corresponding to the character tile in every tile location on the display
+- Character generator ROM: bitmaps of each tile that can be displayed
+- Pixel shift generator: selects from the character ROM the pixel that should appear at the current raster-scan coordinate
+
+<p align="center">
+[[images/VGA-Tile-Map/GKhcmR.png|alt="Characer Generator"]]
+</p>
 
