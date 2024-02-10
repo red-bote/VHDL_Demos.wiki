@@ -44,7 +44,7 @@ Synchronous? counters with sync reset won't simulate unless the `tmp` variable i
 
 # Character ROM
 
-[[Character Generator|VGA-Character-Generator]] provides a demonstration of a CRT controller with a character ROM. 
+[[Character Generator|VGA-Character-Generator]] provides a demonstration of a CRT controller with a character ROM. [[Synchronization of signals and data|VGA-Character-Generator#compensation-for-clock-delay-of-character-rom]] also applies here.
 
 
 # Tile RAM Address Generator
@@ -69,7 +69,9 @@ The synthesis result exhibits a fairly elaborate circuit that includes a DSP blo
 
 # Tile RAM Video RAM
 
-[Prepare the test image|VGA-Tile-Map#image-preparation] and instantiate the VRAM.
+A simulated tile-RAM is created with the static image data encode in the ROM. 
+
+[[Prepare the test image|VGA-Tile-Map#image-preparation]] and instantiate the VRAM.
 
 ```vhdl
     u_vram : entity work.char_vram
