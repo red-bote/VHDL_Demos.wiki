@@ -32,7 +32,33 @@ hex2rom -b tempvram.bin char_vram 14l8s > vga_tilemap.srcs/sources_1/imports/vga
 
 # Clocks
 
-The [[mmcm|VGA-Sync-MMCM]] clock is really slow to simulate for some reason. Clock divider has worked adequately. DRC errors with BRAMs addressing associated with anything resembling an aync reset. 
+The [[mmcm|VGA-Sync-MMCM]] clock is really slow to simulate for some reason. The VGA clock is derived from a clock divider. The clock is implemented by a 4-bit up-counter with synchronous reset.
+
+```vhdl
+begin
+    u_adder : entity work.adders_1
+    generic map (
+        WIDTH => 4)
+    port map (
+        A => "0001",
+        B => count_reg,
+        SUM => adder_out
+        );
+
+    p_clock_reg : process(C)
+    begin
+        if rising_edge(C) then
+            if CLR = '1' then
+                count_reg <= "0000";
+            else
+                count_reg <= adder_out;
+            end if;
+        end if;
+    end process p_clock_reg;
+
+    Q <= count_reg;
+end Behavioral;
+```
 
 Synchronous? counters with sync reset won't simulate unless the `tmp` variable is initialized.
 ```vhdl
