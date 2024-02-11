@@ -60,6 +60,19 @@ begin
 end Behavioral;
 ```
 
+With the input clock of 100 Mhz, the clock divider bit-1 is tapped for divide-by-4 yielding a 25 Mhz reference suitable for the VGA display 640 x 480 @ 60Hz. 
+
+```vhdl
+    u_clk : entity work.clock_div
+    port map (
+        C => clk,
+        CLR => reset,
+        Q => clk_cnt -- out std_logic_vector(3 downto 0)
+        );
+    vga_clk <= clk_cnt(1);
+```
+
+If the synthesis schematic is opened it can be seen that the tool has implemented a BUFG on the clock divider output to stabilize the signal.
 # Character ROM
 
 [[Character Generator|VGA-Character-Generator]] provides a demonstration of a CRT controller with a character ROM. [[Synchronization of signals and data|VGA-Character-Generator#compensation-for-clock-delay-of-character-rom]] also applies here.
