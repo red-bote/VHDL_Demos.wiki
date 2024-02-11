@@ -32,7 +32,7 @@ hex2rom -b tempvram.bin char_vram 14l8s > vga_tilemap.srcs/sources_1/imports/vga
 
 # Clocks
 
-The [[mmcm|VGA-Sync-MMCM]] clock is really slow to simulate for some reason. The VGA clock is derived from a clock divider. The clock is implemented by a 4-bit up-counter with synchronous reset.
+The [[mmcm|VGA-Sync-MMCM]] clock is really slow to simulate for some reason. The VGA clock is derived from a clock divider. The clock is implemented by a 4-bit up-counter with synchronous reset. An unsigned adder is imported from [xstug_examples](https://github.com/red-bote/xilinx_xstug_examples/blob/master/HDL_Coding_Techniques/adders/adders_1.vhd).
 
 ```vhdl
 begin
@@ -58,14 +58,6 @@ begin
 
     Q <= count_reg;
 end Behavioral;
-```
-
-Synchronous? counters with sync reset won't simulate unless the `tmp` variable is initialized.
-```vhdl
--- 4-bit Unsigned Up Counter with Synchronous Load with a Constant
--- File: HDL_Coding_Techniques/counters/counters_4.vhd
--- 4-bit Unsigned Up Accumulator with synchronous Reset
--- File: HDL_Coding_Techniques/accumulators/accumulators_2.vhd
 ```
 
 # Character ROM
