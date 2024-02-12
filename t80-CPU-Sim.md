@@ -1,1 +1,67 @@
-New wiki page
+# t80 VHDL CPU IP Core
+
+On [Open Cores](https://opencores.org/projects/t80) (requires registration).
+
+Equivalent to Open Cores [Version : 0247](https://github.com/lipro/t80)
+
+From [Pac-Man VHDL original sources](https://github.com/GadgetFactory/Papilio-Arcade/tree/master/pacman_rel004_sp3e_papilio/original_sources/pacman_rel004_sp3e.zip)
+... pacman_rel004_sp3e/t80_latest/T80_v301.zip
+... T80/t80_original_latest/t80.tar.gz
+
+Version 0350 [standalone project repo](https://github.com/EisernSchild/t80)
+
+Version 351 [MIST FPGA board github](https://github.com/mist-devel/T80]
+
+
+# Minimal t80 Instantiation
+
+Import files from trunk/rtl/vhdl/:
+ - T80s.vhd (synchronous version)
+ - T80.vhd
+ - T80_MCode.vhd
+ - T80_ALU.vhd
+ - T80_Reg.vhd (not extended register set)
+ - T80_Pack.vhd (T80 package library)
+
+Instantiate T80 Minimal Connections
+
+```vhdl
+architecture Behavioral of rtl_top is
+    signal reset_l : std_logic;
+    signal clk_cpu : std_logic;
+    signal clk_cnt : std_logic_vector (3 downto 0);
+    signal cpu_addr : std_logic_vector (15 downto 0);
+    signal cpu_data_in : std_logic_vector (7 downto 0);
+    signal cpu_data_out : std_logic_vector (7 downto 0);
+begin
+    u_clk : entity work.clock_div
+    port map (
+        C => clk,
+        CLR => reset,
+        Q => clk_cnt -- out std_logic_vector(3 downto 0)
+        );
+    clk_cpu <= clk_cnt(3);
+
+    reset_l <= reset;
+
+    u_cpu : entity work.T80s
+        port map(
+            RESET_n => reset_l,
+            CLK_n   => clk_cpu,
+            WAIT_n  => '1', -- cpu_wait_l,
+            INT_n   => '1', -- cpu_int_l,
+            NMI_n   => '1', -- cpu_nmi_l,
+            BUSRQ_n => '1', -- cpu_busrq_l,
+            M1_n    => open, -- cpu_m1_l,
+            MREQ_n  => open, -- cpu_mreq_l,
+            IORQ_n  => open, -- cpu_iorq_l,
+            RD_n    => open, -- cpu_rd_l,
+            WR_n    => open, -- cpu_wr_l,
+            A       => cpu_addr,
+            DI      => cpu_data_in,
+            DO      => cpu_data_out
+        );
+    led <= cpu_addr;
+end Behavioral;
+```
+
