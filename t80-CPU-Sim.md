@@ -42,7 +42,7 @@ begin
         );
     clk_cpu <= clk_cnt(3);
 
-    reset_l <= reset;
+    reset_l <= not reset;
 
     u_cpu : entity work.T80s
         port map(
@@ -63,5 +63,24 @@ begin
         );
     led <= cpu_addr;
 end Behavioral;
+```
+
+# Program ROM
+
+Create z80 test code and run assembler:
+
+```
+org 0
+l_loop:
+  inc a             ;0100   3c
+  jr  l_loop        ;0101   18 fd  (jr $-1)
+```
+
+Disassembly in code comments from output of `z80dasm -t a.bin`
+
+Convert binary to VHDL:
+
+```shell
+hex2rom -b  a.bin  prog_rom 6l8s > t80_vga/t80_vga.srcs/sources_1/new/prog_rom.vhd 
 ```
 
