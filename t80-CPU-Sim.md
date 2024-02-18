@@ -99,3 +99,42 @@ Convert binary to VHDL:
 hex2rom -b  a.bin  prog_rom 6l8s > t80_vga/t80_vga.srcs/sources_1/new/prog_rom.vhd 
 ```
 
+The T80 with program ROM (but no work RAM), enables the data bus from the ROM to the CPU using only the `RD_n` signal from T80.
+
+```vhdl
+    u_prog_rom : entity work.prog_rom
+	port map (
+        Clk => clk_cpu,
+        A => cpu_addr(5 downto 0),
+        D => rom_data_out
+    );
+    cpu_data_in <= rom_data_out when cpu_rd_l = '0' else (others => '1');
+
+    u_cpu : entity work.T80se
+        port map(
+            RESET_n => reset_l,
+            CLK_n   => clk_cpu,
+            CLKEN   => '1',
+            WAIT_n  => '1',
+            INT_n   => '1',
+            NMI_n   => '1',
+            BUSRQ_n => '1',
+            M1_n    => open,
+            MREQ_n  => open,
+            IORQ_n  => open,
+            RD_n    => cpu_rd_l,
+            WR_n    => open,
+            A       => cpu_addr,
+            DI      => cpu_data_in,
+            DO      => open
+        );
+```
+
+[[images/t80-CPU-Sim/uEJ1gz.png]]
+
+- 3 bytes program code: $3C $18 $FD
+- address bus shows op-code bytes fetched from $0000, $0001, $0002
+- address bus also shows refresh accesses e.g. R==$02, R==$03
+- after fetch address $0002, PC:=$0003 but then jr ($18 $FD) back to $0000
+
+# Adding Work RAM
