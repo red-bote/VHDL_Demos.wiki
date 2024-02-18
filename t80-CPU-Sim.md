@@ -16,7 +16,7 @@ Version 351 [MIST FPGA board github](https://github.com/mist-devel/T80]
 # Minimal t80 Instantiation
 
 Import files from trunk/rtl/vhdl/:
- - T80s.vhd (synchronous version)
+ - T80se.vhd (synchronous version with clock-enable)
  - T80.vhd
  - T80_MCode.vhd
  - T80_ALU.vhd
@@ -64,6 +64,21 @@ begin
     led <= cpu_addr;
 end Behavioral;
 ```
+
+With only a clock source connected, the Z80 state can be evaluated for some minimal functionality.
+
+[[images/t80-CPU-Sim/HxiUzl.png]]
+
+* At init: PC=0, SP=$FFFF
+* DI tied to $FF (RST $38)
+* @t= ?ns, M1=0, read $FF from DI and PC+=1
+* RST $38: push PCl and PCh to stack
+* SP decrement, $FFFE to address bus, PCh ($00) to DO
+* SP decrement, $FFFD to address bus, PCl ($01) to DO
+* DI tied to $FF (RST $38)
+* @t=?ns, Read $FF from DI and PC+=1: RST $38 again
+* $0038 to A, then read opcode $FF to DI 
+* PC=$0038+1=$0039, $0039 pushed to $FFFC and $FFFB
 
 # Program ROM
 
