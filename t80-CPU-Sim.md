@@ -38,7 +38,7 @@ begin
     port map (
         C => clk,
         CLR => reset,
-        Q => clk_cnt -- out std_logic_vector(3 downto 0)
+        Q => clk_cnt
         );
     clk_cpu <= clk_cnt(3);
 
@@ -58,10 +58,9 @@ begin
             RD_n    => open, -- cpu_rd_l,
             WR_n    => open, -- cpu_wr_l,
             A       => cpu_addr,
-            DI      => cpu_data_in,
+            DI      => (others => '1'), -- cpu_data_in,
             DO      => cpu_data_out
         );
-    led <= cpu_addr;
 end Behavioral;
 ```
 
@@ -70,15 +69,16 @@ With only a clock source connected, the Z80 state can be evaluated for some mini
 [[images/t80-CPU-Sim/HxiUzl.png]]
 
 * At init: PC=0, SP=$FFFF
-* DI tied to $FF (RST $38)
-* @t= ?ns, M1=0, read $FF from DI and PC+=1
+* DI tied to $FF
+* @ M1:=0, read opcode $FF (RST $38) from DI and PC+=1
 * RST $38: push PCl and PCh to stack
 * SP decrement, $FFFE to address bus, PCh ($00) to DO
 * SP decrement, $FFFD to address bus, PCl ($01) to DO
-* DI tied to $FF (RST $38)
-* @t=?ns, Read $FF from DI and PC+=1: RST $38 again
+* DI tied to $FF
+* @ next M1, Read $FF from DI and PC+=1 (opcode RST $38 again)
 * $0038 to A, then read opcode $FF to DI 
-* PC=$0038+1=$0039, $0039 pushed to $FFFC and $FFFB
+* PC:=$0038+1=$0039, $0039 pushed to $FFFC and $FFFB
+
 
 # Program ROM
 
