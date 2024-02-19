@@ -136,5 +136,26 @@ The T80 with program ROM (but no work RAM), enables the data bus from the ROM to
 - address bus shows op-code bytes fetched from $0000, $0001, $0002
 - address bus also shows refresh accesses e.g. R==$02, R==$03
 - after fetch address $0002, PC:=$0003 but then jr ($18 $FD) back to $0000
+- Refresh reads are distinguished from normal memory reads because `RD_n` is not active
+
 
 # Adding Work RAM
+
+[Work RAM](https://github.com/red-bote/xilinx_xstug_examples/blob/master/HDL_Coding_Techniques/rams/rams_08.vhd)
+
+Z80 code to test writing to RAM:
+
+```asm
+org 0
+  ld hl, l_ram_start  ;0100  21 00 80
+l_loop:
+  inc a               ;0103  3c
+  ld (hl), a          ;0104  77
+  inc l               ;0105  2c
+  jr  l_loop          ;0106  18 fb  (jr $-3)
+
+org 0x8000
+l_ram_start:
+  db  0x00
+```
+
