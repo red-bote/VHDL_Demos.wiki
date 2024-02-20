@@ -143,6 +143,38 @@ The T80 with program ROM (but no work RAM), enables the data bus from the ROM to
 
 [Work RAM](https://github.com/red-bote/xilinx_xstug_examples/blob/master/HDL_Coding_Techniques/rams/rams_08.vhd)
 
+Simple example of RAM and ROM chip selection:
+
+```vhdl
+    ram_cs <= cpu_addr(15);
+    mem_rd <= not(cpu_rd_l or cpu_mreq_l);
+
+    process(ram_cs, mem_rd)
+    begin
+        cpu_data_in <= (others => '1');
+        if mem_rd = '1' then
+            if ram_cs = '1' then
+                cpu_data_in <= ram_data_out(7 downto 0);
+            else
+                cpu_data_in <= rom_data_out;
+            end if;
+        end if;
+    end process;
+
+    ram_wr_en <= not cpu_wr_l;
+    ram_data_in <= x"00" & cpu_data_out;
+
+    u_work_ram : entity work.rams_08
+    port map (
+        clk => clk, -- in std_logic;
+        en => ram_cs, -- in std_logic;
+        we => ram_wr_en, -- in std_logic;
+        a => cpu_addr(5 downto 0), -- in std_logic_vector(5 downto 0);
+        di => ram_data_in, -- in std_logic_vector(15 downto 0);
+        do => ram_data_out -- out std_logic_vector(15 downto 0)
+        );
+```
+
 Z80 code to test writing to RAM:
 
 ```asm
