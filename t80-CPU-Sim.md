@@ -191,3 +191,7 @@ l_ram_start:
   db  0x00
 ```
 
+The simulation trace show all the opcode read from ROM on the DI bus. Address $8000 is accessed to write data to RAM. The RAM is shown with the first few location written. There is no read from RAM.
+
+[[images/t80-CPU-Sim/lyrwek.png]]
+
