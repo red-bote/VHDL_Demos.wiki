@@ -134,7 +134,7 @@ The T80 with program ROM (but no work RAM), enables the data bus from the ROM to
 
 - 4 bytes program code: $C6 $5A $18 $FC
 - address bus shows op-code bytes fetched from $0000, $0001, $0002, $0003
-- address bus also shows refresh accesses e.g. R==$02, R==$03
+- address bus also shows refresh accesses R==$00, R==$01, R==$02
 - Refresh reads are distinguished from normal memory reads because `RD_n` is not active
 
 The T80 has separate In and Out data bus. Although the program has no operation to write data out, the $5A appears on DO bus (have not confirmed if this mimics a real Z80 behavior).
