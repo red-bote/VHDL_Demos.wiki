@@ -87,8 +87,8 @@ Create z80 test code and run assembler:
 ```
 org 0
 l_loop:
-  inc a             ;0100   3c
-  jr  l_loop        ;0101   18 fd  (jr $-1)
+  add a, 0x5A      ;0100  c6 5a
+  jr  l_loop       ;0102  18 fc  (jr $-3)
 ```
 
 Disassembly in code comments from output of `z80dasm -t a.bin`
@@ -132,12 +132,12 @@ The T80 with program ROM (but no work RAM), enables the data bus from the ROM to
 
 [[images/t80-CPU-Sim/uEJ1gz.png]]
 
-- 3 bytes program code: $3C $18 $FD
-- address bus shows op-code bytes fetched from $0000, $0001, $0002
+- 4 bytes program code: $C6 $5A $18 $FC
+- address bus shows op-code bytes fetched from $0000, $0001, $0002, $0003
 - address bus also shows refresh accesses e.g. R==$02, R==$03
-- after fetch address $0002, PC:=$0003 but then jr ($18 $FD) back to $0000
 - Refresh reads are distinguished from normal memory reads because `RD_n` is not active
 
+The T80 has separate In and Out data bus. Although the program has no operation to write data out, the $5A appears on DO bus (have not confirmed if this mimics a real Z80 behavior).
 
 # Adding Work RAM
 
