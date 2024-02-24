@@ -137,7 +137,7 @@ The T80 with program ROM (but no work RAM), enables the data bus from the ROM to
 - address bus also shows refresh accesses R==$00, R==$01, R==$02
 - Refresh reads are distinguished from normal memory reads because `RD_n` is not active
 
-The T80 has separate In and Out data bus. Although the program has no operation to write data out, the $5A appears on DO bus (have not confirmed if this mimics a real Z80 behavior).
+Unlike a real Z80, the T80 has separate In and Out data bus. Although the program has no operation to write data out, the `$5A` of the `ld A, 0x5A` appears on DO bus (have not confirmed if this mimics a real Z80 behavior).
 
 # Adding Work RAM
 
