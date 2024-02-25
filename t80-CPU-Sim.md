@@ -1,4 +1,4 @@
-# t80 VHDL CPU IP Core
+# T80 VHDL CPU IP Core
 
 On [Open Cores](https://opencores.org/projects/t80) (requires registration).
 
@@ -13,7 +13,7 @@ Version 0350 [standalone project repo](https://github.com/EisernSchild/t80)
 Version 351 [MIST FPGA board github](https://github.com/mist-devel/T80]
 
 
-# Minimal t80 Instantiation
+# Minimal T80 Circuit
 
 Import files from trunk/rtl/vhdl/:
  - T80se.vhd (synchronous version with clock-enable)
@@ -191,7 +191,7 @@ l_ram_start:
   db  0x00
 ```
 
-The simulation trace show all the opcode read from ROM on the DI bus. Address $8000 is accessed to write data to RAM. The RAM is shown with the first few location written. There is no read from RAM.
+In the simulation trace the opcodes are read from ROM and appear on the DI bus. Address $8000 is accessed to write data to RAM. The RAM is shown with the first few RAM locations written. There is no read from RAM.
 
 [[images/t80-CPU-Sim/lyrwek.png]]
 
@@ -220,4 +220,6 @@ Test trace exhibits that `inc (hl)` is more or less equivalent to:
 ```
 
 [[images/t80-CPU-Sim/ZucZGc.png]]
+
+[Project source files](https://github.com/red-bote/VHDL_Demos/tree/main/cpu/t80_sim).
 
