@@ -195,3 +195,29 @@ The simulation trace show all the opcode read from ROM on the DI bus. Address $8
 
 [[images/t80-CPU-Sim/lyrwek.png]]
 
+
+The following simple test writes the starting value $5A to RAM[0] and then increments it in a loop.
+
+```asm
+org 0
+l_0:
+  ld hl, l_ram_start  ;0100  21 00 80
+  ld a, 0x5A          ;0103  3e 5a
+  ld (hl), a          ;0105  77
+l_loop:
+  inc (hl)            ;0106  34
+  jr  l_loop          ;0107  18 fd  (jr $-1)
+org 0x8000
+l_ram_start:
+  db  0x00
+```
+
+Test trace exhibits that `inc (hl)` is more or less equivalent to:
+```asm
+  ld a, (hl)
+  inc a
+  ld (hl), a
+```
+
+[[images/t80-CPU-Sim/ZucZGc.png]]
+
