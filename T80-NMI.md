@@ -1,0 +1,40 @@
+# Non-maskable Interrupt on Z80 (T80 VHDL)
+
+[VHDL project](https://github.com/red-bote/VHDL_Demos/tree/main/cpu/t80_sim) demonstrating the non-maskable interrupt vector of the T80 CPU core. 
+
+In the assembly code the entry/reset vector at $0000 initializes the stack-pointer (SP) to the top of RAM. The Z80 fixes the NMI vector at address 0x0066. `l_entry` sets the address to `jp` past the interrupt vectors following the required power-up initialization. The NMI handler increment the content of the RAM location pointed to by `HL`. At `l_entry` the program initializes the RAM location `(HL)` and then goes into an infinite loop that does nothing but increment the `A` register. RAM is mapped to $8000 and the top of stack is initially set to $0040 for a 64-byte RAM. The `ds` and `org` assembler directives allow the ROM image to be filled with 0's with code located to fixed position addresses. Program main entry point is arbitrarily fixed at $0100. 
+
+```asm
+
+org 0
+  ld sp, l_stack_top
+  jp l_entry
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+ds  0x0066-$
+org 0x0066
+;;=============================================================================
+    ld (hl), a
+    retn
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+ds 0x0100-$
+org 0x0100
+;;=============================================================================
+l_entry:
+  ld hl, l_ram_start
+  ld a, 0x5A
+  ld (hl), a
+
+l_loop:
+  inc a
+  jr l_loop
+
+org 0x8000
+l_ram_start:
+  db 00
+org 0x8040
+l_stack_top:
+
+```
+
