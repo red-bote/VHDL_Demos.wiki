@@ -14,8 +14,8 @@ org 0
 ds  0x0066-$
 org 0x0066
 ;;=============================================================================
-    ld (hl), a
-    retn
+    ld (hl), a   ; $77
+    retn         ; $ed $45
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ds 0x0100-$
@@ -42,5 +42,12 @@ A [VGA controller](https://github.com/red-bote/VHDL_Demos/tree/main/vga) has bee
 
 [[images/T80-NMI/BYaaEG.png]]
 
+The simulation trace shows the NMI detail:
+- content of Program Counter $0106 pushed to stack (SP address $803F and $803E)
+- NMI ISR address $0066 to PC 
+- ISR code: $77 $ED $45
+- return from interrupt pops return address $0106 to PC
+- $3C next opcode fetched from $0106
 
+[[images/T80-NMI/km3wFo.png]]
 
