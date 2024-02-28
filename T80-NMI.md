@@ -40,7 +40,7 @@ l_stack_top:
 
 A [VGA controller](https://github.com/red-bote/VHDL_Demos/tree/main/vga) has been added to the [T80 VHDL simulation](https://github.com/red-bote/VHDL_Demos/tree/main/cpu/t80_sim) and will drive the NMI input signal into the T80. 
 
-[[BYaaEG.png]]
+[[images/T80-NMI/BYaaEG.png]]
 
 
 
