@@ -223,3 +223,4 @@ Test trace exhibits that `inc (hl)` is more or less equivalent to:
 
 [Project source files](https://github.com/red-bote/VHDL_Demos/tree/main/cpu/t80_sim).
 
+[[Next|T80-NMI]]
