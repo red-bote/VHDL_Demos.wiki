@@ -10,7 +10,7 @@ From [Pac-Man VHDL original sources](https://github.com/GadgetFactory/Papilio-Ar
 
 Version 0350 [standalone project repo](https://github.com/EisernSchild/t80)
 
-Version 351 [MIST FPGA board github](https://github.com/mist-devel/T80]
+Version 351 [development for the MIST FPGA board](https://github.com/mist-devel/T80)
 
 
 # Minimal T80 Circuit
