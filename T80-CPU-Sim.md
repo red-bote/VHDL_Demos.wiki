@@ -15,7 +15,10 @@ Version 351 [development for the MIST FPGA board](https://github.com/mist-devel/
 
 # Minimal T80 Circuit
 
-Import files from trunk/rtl/vhdl/:
+The [VHDL project](https://github.com/red-bote/VHDL_Demos/tree/main/cpu/t80_sim) implements a minimal test-bench for experimentation with the T80 core.
+
+Import T80 files from trunk/rtl/vhdl/:
+
  - T80se.vhd (synchronous version with clock-enable)
  - T80.vhd
  - T80_MCode.vhd
@@ -23,7 +26,7 @@ Import files from trunk/rtl/vhdl/:
  - T80_Reg.vhd (not extended register set)
  - T80_Pack.vhd (T80 package library)
 
-Instantiate T80 Minimal Connections
+Instantiate T80 with minimal necessary signal connections:
 
 ```vhdl
 architecture Behavioral of rtl_top is
@@ -221,6 +224,5 @@ Test trace exhibits that `inc (hl)` is more or less equivalent to:
 
 [[images/t80-CPU-Sim/ZucZGc.png]]
 
-[Project source files](https://github.com/red-bote/VHDL_Demos/tree/main/cpu/t80_sim).
 
 [[Next|T80-NMI]]
