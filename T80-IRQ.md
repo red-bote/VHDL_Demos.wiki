@@ -2,7 +2,7 @@ The [[previous guide|T80-NMI]] presented a demonstration of the [[Z80 non-maskab
 
 Interrupt Mode 1 transfers program execution to address $0038.
 
-VHDL code to to latch a signal onto /INT from Vsync until the interrupt is acknowledged by the Z80 (/IORQ and /M1). [registers_2](https://github.com/red-bote/xilinx_xstug_examples/blob/master/HDL_Coding_Techniques/registers/registers_2.vhd) is a flip-flop with negative-edge clock and asynchronous reset.
+In the [VHDL code](https://github.com/red-bote/VHDL_Demos/tree/main/cpu/t80_irq), the source of the interrupt signal Vsync is latched onto /INT until the interrupt is acknowledged by the Z80 (/IORQ and /M1). [registers_2](https://github.com/red-bote/xilinx_xstug_examples/blob/master/HDL_Coding_Techniques/registers/registers_2.vhd) is a flip-flop with negative-edge clock and asynchronous reset.
 
 ```vhdl
 
@@ -39,7 +39,6 @@ org 0x0038
 
   inc (hl)            ; 34
 
-rst38_out:
 ;  exx                 ; restore BC, DE, and HL
 ;  ex   af, af'        ; restore AF
   ei                  ; fb
@@ -74,7 +73,7 @@ The simulation trace illustrates one entire /INT sequence.
  * Flip-flop is set with !Vsync, and !Q is input to Z80 /INT
  * Z80 interrupt acknowledge is /M1 and /IORQ, which resets the flip-flop
  * $010A is pushed from PC to stack $803F-$803E
- * PC goes to $0038 and executes ISR
+ * $0038 loaded to PC and begins fetching code from ISR
 
 *   *   $F3: `di`
 *   *   $34: `inc (HL)` $5B is read from RAM, incremented and $5C written back to RAM
@@ -84,3 +83,4 @@ The simulation trace illustrates one entire /INT sequence.
 
 [[images/T80-IRQ/iyBUxj.png]]
 
+ 
