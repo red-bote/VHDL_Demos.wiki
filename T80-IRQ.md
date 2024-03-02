@@ -18,16 +18,69 @@ VHDL code to to latch a signal onto /INT from Vsync until the interrupt is ackno
     cpu_int_l <=  not int_reg_out;
 ```
 
+The assembly code implements a simple ISR to handle `rst $38`
+```asm
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;-------------------------------
+org 0
+  di
+  ld sp, l_stack_top
+  jp l_entry
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+; RST 38 /INT handler
+;-------------------------------
+ds  0x0038-$
+org 0x0038
+  di                  ; f3
+;  exx                 ; exchanges BC, DE, and HL with shadow registers with BC', DE', and HL'.
+;  ex   af, af'        ; save AF, it's not part of the exx exchange
+
+  inc (hl)            ; 34
+
+rst38_out:
+;  exx                 ; restore BC, DE, and HL
+;  ex   af, af'        ; restore AF
+  ei                  ; fb
+  ret                 ; c9     reti?
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+ds 0x0100-$
+org 0x0100
+;;=============================================================================
+l_entry:
+  ld hl, l_ram_start
+  ld a, 0x5A
+  ld (hl), a
+  im 1
+  ei
+
+l_loop:
+  inc a               ; 3c
+  jr l_loop           ; 18 fd  jr $-1
+
+org 0x8000
+l_ram_start:
+  db 00
+
+org 0x8040
+l_stack_top:          ; SP is pre-incremented i.e. 803F is first address push'd
+
+```
+
 The simulation trace illustrates one entire /INT sequence.
 
- - Flip-flop is set with !Vsync, and !Q is input to Z80 /INT
- - Z80 interrupt acknowledge is /M1 and /IORQ, which resets the flip-flop
- - $010A is pushed from PC to stack $803F-$803E
- - PC goes to $0038 and executes ISR
- -- $F3: di
- -- $34: inc (HL) ($5B is read from RAM, incremented and $5C written back to RAM)
- -- $FB: ei
- -- $C9: ret ($010A is pop'd back to PC)
+ * Flip-flop is set with !Vsync, and !Q is input to Z80 /INT
+ * Z80 interrupt acknowledge is /M1 and /IORQ, which resets the flip-flop
+ * $010A is pushed from PC to stack $803F-$803E
+ * PC goes to $0038 and executes ISR
+
+*   *   $F3: `di`
+*   *   $34: `inc (HL)` $5B is read from RAM, incremented and $5C written back to RAM
+*   *   $FB: `ei`
+*   *   $C9: `ret` $010A is pop'd back to PC
 
 
 [[images/T80-IRQ/iyBUxj.png]]
+
