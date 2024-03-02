@@ -144,9 +144,7 @@ Unlike a real Z80, the T80 has separate In and Out data bus. Although the progra
 
 # Adding Work RAM
 
-[Work RAM](https://github.com/red-bote/xilinx_xstug_examples/blob/master/HDL_Coding_Techniques/rams/rams_08.vhd)
-
-Simple example of RAM and ROM chip selection:
+A [single-port RAM with enable](https://github.com/red-bote/xilinx_xstug_examples/blob/master/HDL_Coding_Techniques/rams/rams_08.vhd) is added with additional VHDL code to provide an extremely simple example of RAM and ROM chip selection:
 
 ```vhdl
     ram_cs <= cpu_addr(15);
