@@ -1,3 +1,5 @@
+# Z80 Maskable Interrupt
+
 The [[previous guide|T80-NMI]] presented a demonstration of the [[Z80 non-maskable interrupt|T80-NMI]]. The Z80 maskable interrupt is triggered by an external signal source on the `/INT` pin. `/INT` is level-triggered and requires additional logic to latch the input source until the Z80 signals acknowledgement of the interrupt by asserting /M1 and /IORQ.
 
 Interrupt Mode 1 transfers program execution to address $0038.
@@ -83,4 +85,3 @@ The simulation trace illustrates one entire /INT sequence.
 
 [[images/T80-IRQ/iyBUxj.png]]
 
- 
