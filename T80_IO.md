@@ -6,17 +6,17 @@ References?
 https://gear.kku.ac.th/~watis/courses/178320/handout06.pdf
 
 
-# Vblank/NMI for timebase
+Vblank/NMI for timebase
 
-# Memory mapped output to LEDs
+Memory mapped output to LEDs
 
-# Memory mapped input from switches
+Memory mapped input from switches
 
-# IN port from buttons
+IN port from buttons
 
-# OUT ports to SSD
+OUT ports to SSD
 
-# Output Latch
+## Output Latch
 
 Memory mapped (4-bit Latch with Inverted Gate and Asynchronous Set)[https://github.com/red-bote/xilinx_xstug_examples/blob/master/HDL_Coding_Techniques/latches/latches_3.vhd] combined to make an 8-bit output.
 
@@ -49,4 +49,5 @@ Latches are generally to be avoided:
 [Synth 8-327] inferring latch for variable 'Q_reg' ["/home/xubuntu/hdl/VHDL_Demos/cpu/t80_io/t80_io.srcs/sources_1/imports/latches/latches_3.vhd":21]
 ```
 
+[[images/T80_IO/HL9sb7.png]]
 
