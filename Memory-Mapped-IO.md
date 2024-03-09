@@ -1,5 +1,3 @@
-# Z80 Memory Mapped IO
-
 Demonstrate memory mapped IO with VHDL T80 simulation. 
 
  - Memory mapped output to LEDs
