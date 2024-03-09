@@ -3,12 +3,11 @@ Demonstrate memory mapped IO with VHDL T80 simulation.
  - Memory mapped output to LEDs
  - Memory mapped input from switches
 
-References?
-https://gear.kku.ac.th/~watis/courses/178320/handout06.pdf
+Pretty good quick-reference for Z80 on [homepage of Watis Leelapatra](https://gear.kku.ac.th/~watis/courses/178320/handout06.pdf) Khon Kaen University.
 
 ## Output Latch
 
-Memory mapped (4-bit Latch with Inverted Gate and Asynchronous Set)[https://github.com/red-bote/xilinx_xstug_examples/blob/master/HDL_Coding_Techniques/latches/latches_3.vhd] combined to make an 8-bit output.
+Memory mapped [4-bit Latch with Inverted Gate and Asynchronous Set](https://github.com/red-bote/xilinx_xstug_examples/blob/master/HDL_Coding_Techniques/latches/latches_3.vhd) combined to make an 8-bit output.
 
 Control signals equivalent to writing a RAM, partial address decode 0x5100 and 0x5101.
 
