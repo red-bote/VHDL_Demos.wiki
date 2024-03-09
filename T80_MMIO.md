@@ -1,20 +1,12 @@
-# Z80 Input/Output
+# Z80 Memory Mapped IO
 
-Demonstrate IO with VHDL Z80 simulation. 
+Demonstrate memory mapped IO with VHDL T80 simulation. 
+
+ - Memory mapped output to LEDs
+ - Memory mapped input from switches
 
 References?
 https://gear.kku.ac.th/~watis/courses/178320/handout06.pdf
-
-
-Vblank/NMI for timebase
-
-Memory mapped output to LEDs
-
-Memory mapped input from switches
-
-IN port from buttons
-
-OUT ports to SSD
 
 ## Output Latch
 
