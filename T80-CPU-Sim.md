@@ -12,6 +12,7 @@ Version 0350 [standalone project repo](https://github.com/EisernSchild/t80)
 
 Version 351 [development for the MIST FPGA board](https://github.com/mist-devel/T80)
 
+Pretty good reference for Z80 on [homepage of Watis Leelapatra](https://gear.kku.ac.th/~watis/courses/178320/handout06.pdf) Khon Kaen University.
 
 # Minimal T80 Circuit
 
@@ -107,7 +108,7 @@ The T80 with program ROM (but no work RAM), enables the data bus from the ROM to
 ```vhdl
     u_prog_rom : entity work.prog_rom
 	port map (
-        Clk => clk_cpu,
+        Clk => clk_cpu, -- can 100 Mhz system clock be used here?
         A => cpu_addr(5 downto 0),
         D => rom_data_out
     );
@@ -116,8 +117,8 @@ The T80 with program ROM (but no work RAM), enables the data bus from the ROM to
     u_cpu : entity work.T80se
         port map(
             RESET_n => reset_l,
-            CLK_n   => clk_cpu,
-            CLKEN   => '1',
+            CLK_n   => clk_cpu, -- system clock?
+            CLKEN   => '1',     -- clock enabled for CPU frequency?
             WAIT_n  => '1',
             INT_n   => '1',
             NMI_n   => '1',
@@ -167,12 +168,12 @@ A [single-port RAM with enable](https://github.com/red-bote/xilinx_xstug_example
 
     u_work_ram : entity work.rams_08
     port map (
-        clk => clk, -- in std_logic;
-        en => ram_cs, -- in std_logic;
-        we => ram_wr_en, -- in std_logic;
-        a => cpu_addr(5 downto 0), -- in std_logic_vector(5 downto 0);
-        di => ram_data_in, -- in std_logic_vector(15 downto 0);
-        do => ram_data_out -- out std_logic_vector(15 downto 0)
+        clk => clk, -- system clock
+        en => ram_cs,
+        we => ram_wr_en,
+        a => cpu_addr(5 downto 0),
+        di => ram_data_in,
+        do => ram_data_out
         );
 ```
 
