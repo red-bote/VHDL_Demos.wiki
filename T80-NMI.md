@@ -43,11 +43,14 @@ A [VGA controller](https://github.com/red-bote/VHDL_Demos/tree/main/vga) has bee
 [[images/T80-NMI/BYaaEG.png]]
 
 The simulation trace shows the NMI detail:
-- content of Program Counter $0106 pushed to stack (SP address $803F and $803E)
+- $3C is read from $0106 prior to NMI 
+- PC and A advance to $0107 and $18 appears on DI prior to pushing PC
+- $18 is first of 2 operands ($18 $FD) but the $FD is not fetched due to NMI response!
+- content of Program Counter $0107 pushed to stack (SP address $803F and $803E)
 - NMI ISR address $0066 to PC 
 - ISR code: $77 $ED $45
-- return from interrupt pops return address $0106 to PC
-- $3C next opcode fetched from $0106
+- return from interrupt pops return address $0107 to PC
+- after $07 and then $01 (of $0107) from DI, $18 is next opcode fetched from $0107
 
 [[images/T80-NMI/km3wFo.png]]
 
