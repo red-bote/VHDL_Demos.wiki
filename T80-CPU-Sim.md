@@ -215,10 +215,11 @@ org 0x8000
 l_ram_start:
   db  0x00
 ```
-Data $5A is first seen on DI as `ld a, $5A`
-Data $5A is seen on DO as `ld (hl), a`
-`inc (hl)` is shorthand for reading data from address pointed to by HL, increment and write back to same address in HL.
-Data $5A is seen on DI, then the incremented value $5B is seen on DO written back to RAM.
+
+ - Data $5A is first seen on DI with `ld a, $5A`
+ - Data $5A is seen on DO with `ld (hl), a`
+ - `inc (hl)` is shorthand for reading data from address pointed to by HL, increment and write back to same address in HL.
+ - Data $5A is seen on DI, then incremented value $5B is seen on DO written back to RAM.
 
 [[images/t80-CPU-Sim/ZucZGc.png]]
 
