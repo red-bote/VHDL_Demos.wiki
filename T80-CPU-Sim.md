@@ -102,6 +102,8 @@ Convert binary to VHDL:
 ```shell
 hex2rom -b  a.bin  prog_rom 6l8s > t80_vga/t80_vga.srcs/sources_1/new/prog_rom.vhd 
 ```
+**Reset Behavioral Simulation** in Vivado after update to prog_rom.vhd. 
+
 
 The T80 with program ROM (but no work RAM), enables the data bus from the ROM to the CPU using only the `RD_n` signal from T80.
 
@@ -214,14 +216,19 @@ l_ram_start:
   db  0x00
 ```
 
+ - Data $5A is first seen on DI with `ld a, $5A`
+ - Data $5A is seen on DO with `ld (hl), a`
+ - `inc (hl)` is shorthand for reading data from address pointed to by HL, increment and write back to same address in HL.
+ - Data $5A is seen on DI, then incremented value $5B is seen on DO written back to RAM.
+
+[[images/t80-CPU-Sim/ZucZGc.png]]
+
 Test trace exhibits that `inc (hl)` is more or less equivalent to:
+
 ```asm
   ld a, (hl)
   inc a
   ld (hl), a
 ```
-
-[[images/t80-CPU-Sim/ZucZGc.png]]
-
 
 [[Next|T80-NMI]]
