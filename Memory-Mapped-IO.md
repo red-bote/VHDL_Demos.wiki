@@ -3,19 +3,11 @@ Demonstrate memory mapped IO with VHDL T80 simulation.
  - Memory mapped output to LEDs
  - Memory mapped input from switches
 
-Pretty good quick-reference for Z80 on [homepage of Watis Leelapatra](https://gear.kku.ac.th/~watis/courses/178320/handout06.pdf) Khon Kaen University.
-
 [BRAM Read-First Mode](https://github.com/red-bote/VHDL_Demos/wiki/Using-BRAMs#bram-read-first-mode)
 
 [UG901](https://www.amd.com/content/dam/xilinx/support/documents/sw_manuals/xilinx2022_1/ug901-vivado-synthesis.pdf) is a [registered download](https://www.xilinx.com/cgi-bin/docs/ctdoc?cid=bb4afc47-ac18-4267-8a5c-5eaa2c3f21d8;d=ug901-vivado-synthesis-examples.zip)
 
 [Single-Port RAM with Read First (VHDL)](https://www.amd.com/content/dam/xilinx/support/documents/sw_manuals/xilinx2022_1/ug901-vivado-synthesis.pdf)
-
-# Clocks
-
-The [[mmcm|VGA-Sync-MMCM]] clock is really slow to simulate for some reason. The VGA clock is derived from a clock divider. The clock is implemented by a 4-bit up-counter with synchronous reset. An unsigned adder is imported from [xstug_examples](https://github.com/red-bote/xilinx_xstug_examples/blob/master/HDL_Coding_Techniques/adders/adders_1.vhd).
-
-The clock counter is stored with [4-bit Register with Positive-Edge Clock, Asynchronous Set and Clock Enable](https://github.com/red-bote/xilinx_xstug_examples/blob/master/HDL_Coding_Techniques/registers/registers_5.vhd)
 
 
 ## Output Latch
@@ -52,6 +44,9 @@ Latches are generally to be avoided:
 ```
 
 [[images/T80_IO/HL9sb7.png]]
+
+
+## Output Register
 
 Registers_5 is a [4-bit Register with Positive-Edge Clock, Asynchronous Set and Clock Enable](https://github.com/red-bote/xilinx_xstug_examples/blob/master/HDL_Coding_Techniques/registers/registers_5.vhd) and can be used in an equivalent manner to a latch with the `CE` input port as the gate.
 
