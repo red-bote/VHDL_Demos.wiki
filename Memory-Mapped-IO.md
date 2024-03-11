@@ -1,6 +1,4 @@
-Demonstrate memory mapped IO with VHDL T80 simulation. 
-
-The VHDL project demonstrates [Memory mapped output to LEDs](https://github.com/red-bote/VHDL_Demos/tree/main/cpu/t80_mmio).
+The VHDL project demonstrates [Memory mapped output to LEDs](https://github.com/red-bote/VHDL_Demos/tree/main/cpu/t80_mmio) with VHDL T80 simulation.
 
 A Single-Port [BRAM Read-First Mode](https://github.com/red-bote/VHDL_Demos/wiki/Using-BRAMs#bram-read-first-mode) is incorporated into the project, it is defined with storage array size of 1024 bytes.  
 
