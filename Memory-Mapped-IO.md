@@ -53,3 +53,31 @@ Latches are generally to be avoided:
 
 [[images/T80_IO/HL9sb7.png]]
 
+Registers_5 is a [4-bit Register with Positive-Edge Clock, Asynchronous Set and Clock Enable](https://github.com/red-bote/xilinx_xstug_examples/blob/master/HDL_Coding_Techniques/registers/registers_5.vhd) and can be used in an equivalent manner to a latch with the `CE` input port as the gate.
+
+```vhdl
+
+    outp_enable <= '1' when cpu_addr(15 downto 12) = "0101" and ram_wr_en = '1' else '0';
+    outp_gate_0 <= (outp_enable and not cpu_addr(0));
+    outp_gate_1 <= (outp_enable and cpu_addr(0));
+
+    u_outp0 : entity work.registers_5
+    port map (
+        C => clk_sys,
+        CE => outp_gate_0, -- use as gate input
+        PRE => reset,
+        D => cpu_data_out(3 downto 0),
+        Q => outp_dout_0
+    );
+
+    u_outp1 : entity work.registers_5
+    port map (
+        C => clk_sys,
+        CE => outp_gate_1, -- use as gate input
+        PRE => reset,
+        D => cpu_data_out(3 downto 0),
+        Q => outp_dout_1
+    );
+
+    ext_outp <= outp_dout_1 & outp_dout_0;
+```
