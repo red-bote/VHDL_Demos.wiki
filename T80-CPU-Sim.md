@@ -12,6 +12,8 @@ Version 0350 [standalone project repo](https://github.com/EisernSchild/t80)
 
 Version 351 [development for the MIST FPGA board](https://github.com/mist-devel/T80)
 
+[FreeCores is a fork of almost all cores that was once on OpenCores.org](https://github.com/freecores/t80)
+
 Pretty good reference for Z80 on [homepage of Watis Leelapatra](https://gear.kku.ac.th/~watis/courses/178320/handout06.pdf) Khon Kaen University.
 
 # Minimal T80 Circuit
