@@ -1,13 +1,12 @@
 Demonstrate memory mapped IO with VHDL T80 simulation. 
 
- - Memory mapped output to LEDs
- - Memory mapped input from switches
+The VHDL project demonstrates [Memory mapped output to LEDs](https://github.com/red-bote/VHDL_Demos/tree/main/cpu/t80_mmio).
 
-[BRAM Read-First Mode](https://github.com/red-bote/VHDL_Demos/wiki/Using-BRAMs#bram-read-first-mode)
+A Single-Port [BRAM Read-First Mode](https://github.com/red-bote/VHDL_Demos/wiki/Using-BRAMs#bram-read-first-mode) is incorporated into the project, it is defined with storage array size of 1024 bytes.  
+
+The [Single-Port RAM with Read First (VHDL)](https://www.amd.com/content/dam/xilinx/support/documents/sw_manuals/xilinx2022_1/ug901-vivado-synthesis.pdf) is described in Vivado Design Suite User Guide (UG901). 
 
 [UG901](https://www.amd.com/content/dam/xilinx/support/documents/sw_manuals/xilinx2022_1/ug901-vivado-synthesis.pdf) is a [registered download](https://www.xilinx.com/cgi-bin/docs/ctdoc?cid=bb4afc47-ac18-4267-8a5c-5eaa2c3f21d8;d=ug901-vivado-synthesis-examples.zip)
-
-[Single-Port RAM with Read First (VHDL)](https://www.amd.com/content/dam/xilinx/support/documents/sw_manuals/xilinx2022_1/ug901-vivado-synthesis.pdf)
 
 
 ## Output Latch
