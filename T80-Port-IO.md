@@ -25,7 +25,7 @@ The T80 timing is not quite the same as an actual Z80, but overall is compatible
 
 [[images/T80-Port-IO/WYKWmE.png]]
 
-In the code above the IO addresses are $C0 and $C1. Partial address decoding with A7, A6 and A0 and along with `/IORQ` provide the control signal to the CE port of each register. The lower-nibble of each register is brought together to form an 8-bit word to the external output.
+In the code above the IO addresses are $C0 and $C1. Partial address decoding with A7, A6 and A0 and along with `/IORQ` provide the control signal to the CE port of each register. The 4-bit output of each register is combined to form the 8-bit word connected to the external output.
 
 [[images/T80-Port-IO/qPmzGW.png]]
 
