@@ -1,5 +1,4 @@
-
-Two out instructions are called with simulation result shown in timing diagram below.
+[Demonstrates Z80 output port](https://github.com/red-bote/VHDL_Demos/tree/main/cpu/t80_portio) with simulation result shown in timing diagram below.
 
 ```vhdl
 org 0
