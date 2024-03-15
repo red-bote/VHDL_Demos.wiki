@@ -28,5 +28,7 @@ https://docs.github.com/en/communities/documenting-your-project-with-wikis/editi
 
 ## T80 CPU Core
  - [[T80 Test Bench|T80-CPU-Sim]]
- - [[Z80 Non-maskable Interrupt|T80-NMI]]
- - [[Z80 Maskable Interrupt|T80-IRQ]]
+ - [[T80 Non-maskable Interrupt|T80-NMI]]
+ - [[T80 Maskable Interrupt|T80-IRQ]]
+ - [[T80 Memory Mapped IO|Memory-Mapped-IO]]
+ - [[T80 Port IO|T80-Port-IO]]
