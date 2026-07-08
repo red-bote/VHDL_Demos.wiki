@@ -44,7 +44,7 @@ Define Module
 Note about case of port names: VHDL is not case sensitive. However, it seems that the Port Names must match the case of the pin labels given in the constraints (.xdc) file.
 
 <p align="center">
-[[images/new_prj/DbZS3r.png|alt="Module definition"|width=708px|height=547px]]
+[[images/new_prj/DbZS3r.png|alt="Module definition"|width=608px|height=428px]]
 </p>
 
 
