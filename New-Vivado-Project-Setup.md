@@ -14,9 +14,9 @@ Click the _Create File_ button to add a new source file to the project
 </p>
 
 Add Constraints file for the Basys 3 board
-- download constraints files for Digilent boards from [their GitHub repo](https://github.com/Digilent/digilent-xdc)
+- download constraints files for Digilent boards from [the Digilent GitHub repo](https://github.com/Digilent/digilent-xdc)
 - click _Add Files_ and browse to select _Basys-3-Master.xdc_
-- “Copy constraints files into project” should usually be checked 
+- “Copy constraints files into project" should usually be checked 
 
 <p align="center">
 [[images/new_prj/KmWMlH.png|alt="Constraints file"|width=756px|height=600px]]
@@ -38,8 +38,6 @@ Define Module
 
   | Port Name  | Direction  | Bus     | MSB  | LSB  |
   | :--------- | :-------:  | :---:   | :--: | :--: |
-  | clk        | in         |         |      |      |
-  | reset      | in         |         |      |      |
   | sw         | in         | Checked | 15   |  0   |
   | led        | out        | Checked | 15   |  0   |
 
@@ -56,11 +54,10 @@ The entity should have the following port definition:
 
 ```vhdl
 ENTITY top IS
-	PORT (
-		clk : IN STD_LOGIC;
-		sw : IN STD_LOGIC_VECTOR(15 DOWNTO 0);
-		led : OUT STD_LOGIC_VECTOR(15 DOWNTO 0)
-	);
+  PORT (
+    sw : IN STD_LOGIC_VECTOR(15 DOWNTO 0);
+    led : OUT STD_LOGIC_VECTOR(15 DOWNTO 0)
+  );
 END top;
 ```
 
@@ -108,9 +105,9 @@ To program the FPGA:
 - select _Program Device_
 
 Additional notes on working with the hardware within a Virtual Box environment:
-- select the USB device under Virtual Box USB device menu after connecting Basys3 to USB port
+- under Virtual Box Devices menu, select _USB_ and then _Digilent USB Device [0700]_ after connecting Basys3 to USB port
 - Vivado _Hardware Manager_ errors may be avoided by closing HM after each programming session
-- avoid switching out of the VM and then back to the Host, as HM may not be able to connect to target again other than rebooting the VM
-
+- avoid switching out of the VM and then back to the host which can cause HM to lose connection to the Basys 3
+- if HM loses connection to the Basys 3, try un-selecting and then re-selecting _Digilent USB Device [0700]_ under the Virtual Box Devices menu 
 
 [Next](VHDL-Testbench)
