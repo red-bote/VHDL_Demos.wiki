@@ -132,6 +132,6 @@ Simulation trace shows relationship of data to the column address. Data from ROM
 
 Registered *column_r* delays the _column_ signal by 1 clock.
 
-[Source code and project files](https://github.com/red-bote/VHDL_Demos/tree/main/vga/vga_bmp_gen)
+[Source code and project files](../tree/main/vga/vga_bmp_gen)
 
 [Next](VGA-Image-Sync)

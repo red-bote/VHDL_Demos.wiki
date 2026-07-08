@@ -4,7 +4,7 @@ The [[previous guide|T80-NMI]] presented a demonstration of the [[Z80 non-maskab
 
 Interrupt Mode 1 transfers program execution to address $0038.
 
-In the [VHDL code](https://github.com/red-bote/VHDL_Demos/tree/main/cpu/t80_irq), the source of the interrupt signal Vsync is latched onto /INT until the interrupt is acknowledged by the Z80 (/IORQ and /M1). [registers_2](https://github.com/red-bote/xilinx_xstug_examples/blob/master/HDL_Coding_Techniques/registers/registers_2.vhd) is a flip-flop with negative-edge clock and asynchronous reset.
+In the [VHDL code](../tree/main/cpu/t80_irq), the source of the interrupt signal Vsync is latched onto /INT until the interrupt is acknowledged by the Z80 (/IORQ and /M1). [registers_2](https://github.com/red-bote/xilinx_xstug_examples/blob/master/HDL_Coding_Techniques/registers/registers_2.vhd) is a flip-flop with negative-edge clock and asynchronous reset.
 
 ```vhdl
 

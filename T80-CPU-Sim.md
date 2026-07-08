@@ -18,7 +18,7 @@ Pretty good reference for Z80 on [homepage of Watis Leelapatra](https://gear.kku
 
 # Minimal T80 Circuit
 
-The [VHDL project](https://github.com/red-bote/VHDL_Demos/tree/main/cpu/t80_sim) implements a minimal test-bench for experimentation with the T80 core.
+The [VHDL project](../tree/main/cpu/t80_sim) implements a minimal test-bench for experimentation with the T80 core.
 
 Import T80 files from trunk/rtl/vhdl/:
 

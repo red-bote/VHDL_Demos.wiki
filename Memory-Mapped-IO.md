@@ -1,6 +1,6 @@
-The VHDL project demonstrates [Memory mapped output to LEDs](https://github.com/red-bote/VHDL_Demos/tree/main/cpu/t80_mmio) with VHDL T80 simulation.
+The VHDL project demonstrates [Memory mapped output to LEDs](../tree/main/cpu/t80_mmio) with VHDL T80 simulation.
 
-A Single-Port [BRAM Read-First Mode](https://github.com/red-bote/VHDL_Demos/wiki/Using-BRAMs#bram-read-first-mode) is incorporated into the project, it is defined with storage array size of 1024 bytes.  
+A Single-Port [BRAM Read-First Mode](Using-BRAMs#bram-read-first-mode) is incorporated into the project, it is defined with storage array size of 1024 bytes.  
 
 The [Single-Port RAM with Read First (VHDL)](https://www.amd.com/content/dam/xilinx/support/documents/sw_manuals/xilinx2022_1/ug901-vivado-synthesis.pdf) is described in Vivado Design Suite User Guide (UG901). 
 

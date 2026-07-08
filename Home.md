@@ -2,7 +2,7 @@
 
 # VHDL Demos
 
-VHDL [demonstration projects](https://github.com/red-bote/VHDL_Demos/blob/main/) for the [Digilent Basys 3 Artix-7 Fpga Trainer Board](https://digilent.com/shop/basys-3-artix-7-fpga-trainer-board-recommended-for-introductory-users/).
+VHDL [demonstration projects](../blob/main/) for the [Digilent Basys 3 Artix-7 Fpga Trainer Board](https://digilent.com/shop/basys-3-artix-7-fpga-trainer-board-recommended-for-introductory-users/).
 
 The Basys 3 is an entry-level development board built around a Xilinx Artix-7 FPGA. The Artix-7 remains in production and as stated on the [AMD (formerly Xilinx) website](https://www.xilinx.com/products/silicon-devices/fpga/artix-7.html), support is formally being extended for all 7 series devices until at least 2035. 
 
