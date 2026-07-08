@@ -7,7 +7,7 @@ In a [[new Vivado project|New-Vivado-Project-Setup]] import *rams_20c.vhd* and c
 
 `src/VHDL_Demos/vga/vga_bitmap/vga_bitmap.srcs/sources_1/imports/HDL_Coding_Techniques/rams/rams_20c.vhd`
 
-In [this project](..VHDL_Demos/blob/main/vga/vga_rom) a new module `crtc` is created to encapsulate the VGA Controller and related logic:
+In [this project](../blob/main/vga/vga_rom) a new module `crtc` is created to encapsulate the VGA Controller and related logic:
 
 ```vhdl
 entity vga_top is
