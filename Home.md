@@ -1,6 +1,6 @@
-<img align="right" width="221" height="126" src="https://github.com/red-bote/VHDL_Demos/blob/main/docs/images/redbote.png">
-
 # VHDL Demos
+
+<img align="right" width="221" height="126" src="https://github.com/red-bote/VHDL_Demos/blob/main/docs/images/redbote.png">
 
 VHDL [demonstration projects](../blob/main/) for the [Digilent Basys 3 Artix-7 Fpga Trainer Board](https://digilent.com/shop/basys-3-artix-7-fpga-trainer-board-recommended-for-introductory-users/).
 
