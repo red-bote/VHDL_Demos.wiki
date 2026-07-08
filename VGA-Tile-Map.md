@@ -4,8 +4,8 @@ Display an image using alpha-numeric characters, demonstrates a video RAM using 
 
 A [bitmap image](https://www.ece.ualberta.ca/~elliott/ee552/studentAppNotes/2003_w/misc/bmp_file_format/bmp_file_format.htm) is loaded into a block memory simulating a tile-RAM. The data does not generate individual colored pixels but instead is used as indices into a character-generator ROM. The character ROM should also have 256 elements. An 8-bit bitmap is scaled to 80 x 60 pixels to fit a VGA display (640/8 x 480/8 tiles). Used Windows Paint for this, tried converting from GIMP but it converted to 4-bit index color and wouldn't convert to 8-bit color for some reason.
 
- - Clip [source image](https://github.com/neiderm/pgge/blob/master/android/assets/data/redbote.png) to 960 x 720 (1.33 aspect ratio)
- - Scale image to 80 x 60
+ - Scale [source image](../blob/main/vga/vga_tilemap/redbote-960_720.png) to 80 x 60
+ - Scale [source image](https://github.com/red-bote/VHDL_Demos/blob/main/vga/vga_tilemap/redbote-960_720.png) to 80 x 60
  - Flip vertical (bitmap files encode image data upside-down)
  - Save as 256 color bitmap 
 
