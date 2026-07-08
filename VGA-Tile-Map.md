@@ -81,7 +81,9 @@ If the synthesis schematic is opened it can be seen that the tool has implemente
 
 # Tile RAM Address Generator
 
-A dual-port Block RAM stores the character codes to be displayed. The address generator converts the raster scan location into the corresponding address in the video RAM. A [workable approach](../blob/main/vga/vga_chargen/vga_chargen.srcs/sources_1/new/char_addresser.vhd) is to implement the address calculation in a VHDL process with explicit multiplication and division:
+A dual-port Block RAM stores the character codes to be displayed. The address generator converts the raster scan location into the corresponding address in the video RAM. A [workable approach](https://github.com/red-bote/VHDL_Demos/vga/vga_chargen/vga_chargen.srcs/sources_1/new/char_addresser.vhd) is to implement the address calculation in a VHDL process with explicit multiplication and division:
+
+[workable approach](../blob/main/vga/vga_chargen/vga_chargen.srcs/sources_1/new/char_addresser.vhd)
 
 ```
 	process (pixel_r, pixel_c)
