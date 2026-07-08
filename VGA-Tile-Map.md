@@ -5,7 +5,6 @@ Display an image using alpha-numeric characters, demonstrates a video RAM using 
 A [bitmap image](https://www.ece.ualberta.ca/~elliott/ee552/studentAppNotes/2003_w/misc/bmp_file_format/bmp_file_format.htm) is loaded into a block memory simulating a tile-RAM. The data does not generate individual colored pixels but instead is used as indices into a character-generator ROM. The character ROM should also have 256 elements. An 8-bit bitmap is scaled to 80 x 60 pixels to fit a VGA display (640/8 x 480/8 tiles). Used Windows Paint for this, tried converting from GIMP but it converted to 4-bit index color and wouldn't convert to 8-bit color for some reason.
 
  - Scale [source image](../blob/main/vga/vga_tilemap/redbote-960_720.png) to 80 x 60
- - Scale [source image](https://github.com/red-bote/VHDL_Demos/blob/main/vga/vga_tilemap/redbote-960_720.png) to 80 x 60
  - Flip vertical (bitmap files encode image data upside-down)
  - Save as 256 color bitmap 
 
@@ -82,7 +81,7 @@ If the synthesis schematic is opened it can be seen that the tool has implemente
 
 # Tile RAM Address Generator
 
-A dual-port Block RAM stores the character codes to be displayed. The address generator converts the raster scan location into the corresponding address in the video RAM. A [workable approach](https://github.com/neiderm/VHDL_Coding/blob/main/vga/vga_chargen/vga_chargen.srcs/sources_1/new/char_addresser.vhd) is to implement the address calculation in a VHDL process with explicit multiplication and division:
+A dual-port Block RAM stores the character codes to be displayed. The address generator converts the raster scan location into the corresponding address in the video RAM. A [workable approach](../blob/main/vga/vga_chargen/vga_chargen.srcs/sources_1/new/char_addresser.vhd) is to implement the address calculation in a VHDL process with explicit multiplication and division:
 
 ```
 	process (pixel_r, pixel_c)
