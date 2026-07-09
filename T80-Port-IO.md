@@ -1,6 +1,6 @@
 [Demonstrates Z80 output port](../tree/main/cpu/t80_portio) with simulation result shown in timing diagram below.
 
-```vhdl
+```asm
 org 0
   di                  ; f3
   ld sp, l_stack_top  ; 31 00 84
@@ -28,5 +28,4 @@ In the code above the IO addresses are $C0 and $C1. Partial address decoding wit
 
 [[images/T80-Port-IO/qPmzGW.png]]
 
- 
-
+[[Next|Home]]
