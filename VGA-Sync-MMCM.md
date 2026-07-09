@@ -3,8 +3,7 @@ Demonstrates Vivado IP Catalog, Clocking Wizard and instantiation of the Xilinx 
 References:
  - [Vivado Design Suite 7 Series FPGA and Zynq 7000 SoC Libraries Guide (UG953)](https://docs.xilinx.com/r/en-US/ug953-vivado-7series-libraries/MMCME2_ADV)
  - [7 Series FPGAs Clocking Resources User Guide (UG472)](https://docs.xilinx.com/v/u/en-US/ug472_7Series_Clocking)
- - [Clocking Wizard LogiCORE IP Product Guide (PG065)
-](https://docs.xilinx.com/r/en-US/pg065-clk-wiz/Customizing-and-Generating-the-Core)
+ - [Clocking Wizard LogiCORE IP Product Guide (PG065)](https://docs.xilinx.com/r/en-US/pg065-clk-wiz/Customizing-and-Generating-the-Core)
 
 # Vivado Clocking Wizard
 
@@ -18,8 +17,8 @@ On the **Board** tab, _sys clock_ and _reset_ are selected under the Board Inter
 
 [[images/VGA-Sync-MMCM/efZL5P.png]]
 
-On the **Output Clocks** tab, under _Output Freq_, 25.0 Mhz is entered for use as the pixel clock for a VGA screen size of 800x600.
-On the **Summary** tab, the Mult Counter field is set to 9.125 and the Divider Value is 36.5 which provide a 25 Mhz clock from the 100 Mhz system clock.
+On the **Output Clocks** tab, under _Output Freq_, 25.0 MHz is entered for use as the pixel clock for a VGA screen size of 800x600.
+On the **Summary** tab, the Mult Counter field is set to 9.125 and the Divider Value is 36.5 which provide a 25 MHz clock from the 100 MHz system clock.
 
 [[images/VGA-Sync-MMCM/dTAUfU.png]]
 
@@ -112,3 +111,4 @@ Other helpful sources of information:
  - Dr. R. James Duckworth [ECE 574: Modeling and Synthesis of digital systems](https://users.wpi.edu/~rjduck/ece574.htm) [MMCM Tutorial](https://users.wpi.edu/~rjduck/MMCM%20Vivado%20example%20VHDL.pdf)
  - [FPGA-Design-Flow-using-Vivado](https://github.com/xupgit/FPGA-Design-Flow-using-Vivado/blob/master/lab4.md)
 
+[Next](VGA-Character-Generator)

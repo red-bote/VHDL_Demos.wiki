@@ -9,7 +9,7 @@ https://docs.github.com/en/communities/documenting-your-project-with-wikis/editi
 
 ## Component Demos
 - [[Up Counter|Up-Counter]]
-- [[Cascaded-Counters]]
+- [[Cascaded Counters|Cascaded-Counters]]
 - [[ROM Array|ROM-Array]]
 - [[Seven Segment Display|Seven-Segment-Display]]
 - [[BCD Counter|BCD-Counter]]
@@ -20,7 +20,7 @@ https://docs.github.com/en/communities/documenting-your-project-with-wikis/editi
 ## VGA Display
 - [[VGA Controller|VGA-Controller]]
 - [[VGA ROM|VGA-ROM]]
-- [[VGA Test Image|VGA-Bitmap]]
+- [[VGA Bitmap|VGA-Bitmap]]
 - [[VGA Image Synchronization|VGA-Image-Sync]]
 - [[VGA Clock|VGA-Sync-MMCM]]
 - [[VGA Character Generator|VGA-Character-Generator]]
@@ -30,5 +30,5 @@ https://docs.github.com/en/communities/documenting-your-project-with-wikis/editi
  - [[T80 Test Bench|T80-CPU-Sim]]
  - [[T80 Non-maskable Interrupt|T80-NMI]]
  - [[T80 Maskable Interrupt|T80-IRQ]]
- - [[T80 Memory Mapped IO|Memory-Mapped-IO]]
+ - [[T80 Memory Mapped IO|T80-Memory-Mapped-IO]]
  - [[T80 Port IO|T80-Port-IO]]

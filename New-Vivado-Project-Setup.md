@@ -53,24 +53,21 @@ Inside the project open _top.vhd_
 The entity should have the following port definition:
 
 ```vhdl
-ENTITY top IS
-  PORT (
-    sw : IN STD_LOGIC_VECTOR(15 DOWNTO 0);
-    led : OUT STD_LOGIC_VECTOR(15 DOWNTO 0)
-  );
-END top;
+entity rtl_top is
+    Port ( sw : in STD_LOGIC_VECTOR (15 downto 0);
+           led : out STD_LOGIC_VECTOR (15 downto 0));
+end rtl_top;
 ```
 
-In the architecture block below, the LEDs are connected directly to the switches, allowing the switch states to update continuously.
+In the architecture block below, the LEDs are connected directly to the switches, allowing the switch states to update continuously:
 
 ```vhdl
-architecture whatever of rtl_proj_top is
-
+architecture Behavioral of rtl_top is
 begin
 
     led <= sw; -- LEDs connected directly to switches
 
-end whatever;
+end Behavioral;
 ```
 
 In order to implement the design and program it to the FPGA, it will be necessary to finish setting up the constraints file for the Basys3 board:

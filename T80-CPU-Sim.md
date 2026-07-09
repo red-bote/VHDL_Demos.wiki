@@ -112,7 +112,7 @@ The T80 with program ROM (but no work RAM), enables the data bus from the ROM to
 ```vhdl
     u_prog_rom : entity work.prog_rom
 	port map (
-        Clk => clk_cpu, -- can 100 Mhz system clock be used here?
+        Clk => clk_cpu, -- can 100 MHz system clock be used here?
         A => cpu_addr(5 downto 0),
         D => rom_data_out
     );

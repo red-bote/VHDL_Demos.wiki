@@ -6,7 +6,14 @@ In this guide the image is extracted from the bitmap data and converted to VHDL 
 
 _hex2rom_ is distributed with the T80 CPU core from [OpenCores.org](https://opencores.org/projects/t80) but possibly found [other](https://github.com/bear24rw/sggoc/tree/master/fpga/sggoc/vhdl/rtl/t80/sw) [places](https://github.com/mist-devel/T80).
 
-Compile with gcc and copy into _$PATH_. If there's a compile error try adding header for `cstring`
+Compile with g++ and copy into _$PATH_:
+
+```
+g++ hex2rom.cpp  -o hex2rom
+```
+
+If there's a compile error try adding header for `cstring`
+
 ```
 hex2rom.cpp:630:8: error: ‘strcmp’ was not declared in this scope
   630 |    if (strcmp(argv[1], "-b"))
@@ -43,11 +50,9 @@ The format string has the format AEDOS where:
 
 # Verification of Mode Timings
 
-The following table is based on [Tiny VGA 640 x 480 @ 60 Hz](http://tinyvga.com/vga-timing/640x480@60Hz) but the times are measured in simulation and the length in pixels calculated based on a VGA clock frequency of 25 Mhz. 
+On the Basys 3 board, the VGA pixel clock must be derived from the 100 Mhz system clock. The pixel clock for `640 x 480 @ 60 Hz` is 25.175 MHz. A simple clock divider (_100 MHz / 4_) provides a pixel clock of 25 MHz which is close enough that it should be compatible with any reasonably performant VGA monitor. 
 
-On the Basys 3 board, the VGA pixel clock period for 640x480@60Hz is 40 ns (100Mhz / 4 or 10ns * 4) which _approximates_ correct frequency of 25.175 MHz.
- 
-To measure a time interval in Vivado simulation, click wave trace at measurement start point, hold shift and then click wave trace at end point.
+The following timing table is based on [Tiny VGA 640 x 480 @ 60 Hz](http://microvga.com/vga-timing/640x480@60Hz), but the times are as measured in simulation and the length in pixels calculated based on a VGA clock frequency of 25 MHz.
  
   **Horizontal Timing**
 
@@ -71,7 +76,7 @@ To measure a time interval in Vivado simulation, click wave trace at measurement
 
 # Synchronizing VGA Display to Data
 
-Analysis of the video signal timing in the [[previous guide|VGA-Bitmap]] showed that when data is displayed from a synchronous memory the data is delayed by a clock cycle. The new CRT controller module registers _hsync_ and _vsync_ to delay the video frame synchronization by 1 pixel clock cycle to compensate for the clock cyle taken for reading the pixel value from memory. 
+Analysis of the video signal timing in the [[previous guide|VGA-Bitmap]] showed that when data is displayed from a synchronous memory, the data is delayed by a clock cycle. The new CRT controller module registers _hsync_ and _vsync_ to delay the video frame synchronization by 1 pixel clock cycle to compensate for the clock cycle consumed with reading the pixel value from memory. 
 
 ```vhdl
 entity crtc is
@@ -98,7 +103,7 @@ architecture Behavioral of crtc is
 begin
 
     u_vga_control : entity work.vga_controller
-        GENERIC map (
+        generic map (
             h_pulse  => 96,
             h_bp     => 48,
             h_pixels => 640,
@@ -110,7 +115,7 @@ begin
             v_fp     => 10,
             v_pol    => '0')
         port map(
-            pixel_clk => clk_vga, -- 25 Mhz
+            pixel_clk => clk_vga, -- 25 MHz
             reset_n => reset_l,
             h_sync => hsync,
             v_sync => vsync,
@@ -162,3 +167,5 @@ begin
 
 end Behavioral;
 ```
+
+[Next](VGA-Sync-MMCM)

@@ -36,7 +36,7 @@ begin
 
     u_crtc : entity work.crtc
     port map(
-        i_clk_vga => clk_count(1), -- pixel clock set to 25Mhz
+        i_clk_vga => clk_count(1), -- pixel clock set to 25 MHz
         i_reset_l => reset_l,
         o_hsync => Hsync,
         o_vsync => Vsync,
@@ -85,7 +85,7 @@ begin
             v_fp     => 10,
             v_pol    => '0')
         port map(
-            pixel_clk => i_clk_vga, -- 25 Mhz
+            pixel_clk => i_clk_vga, -- 25 MHz
             reset_n => i_reset_l,
             h_sync => o_hsync,
             v_sync => o_vsync,

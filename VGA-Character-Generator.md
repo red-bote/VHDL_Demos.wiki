@@ -127,3 +127,4 @@ With the clock cycle delay of reading from ROM, the VGA control signals are also
 
 [Complete project](../blob/main/vga/vga_chargen/)
 
+[Next](VGA-Tile-Map)

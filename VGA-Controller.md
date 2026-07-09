@@ -19,10 +19,10 @@ In a [[new Vivado project|New-Vivado-Project-Setup]] the following external port
   | Port Name  | Direction  | Bus     | MSB | LSB  |
   | ---------- |:----------:| ------- |:---:| :---:|
   | clk        | in         |         |     |      |
-  | reset      | in         |         |     |  0   |
+  | reset      | in         |         |     |      |
   | sw         | in         | Checked | 15  |  0   |
-  | Hsync      | out        | Checked | 15  |  0   |
-  | Vsync      | out        | Checked | 15  |  0   |
+  | Hsync      | out        | Checked |     |      |
+  | Vsync      | out        | Checked |     |      |
   | vgaRed     | out        | Checked | 3   |  0   |
   | vgaGreen   | out        | Checked | 3   |  0   |
   | vgaBlue    | out        | Checked | 3   |  0   |
@@ -47,7 +47,7 @@ set_property -dict { PACKAGE_PIN R19   IOSTANDARD LVCMOS33 } [get_ports Vsync]
 
 ```
 
-The VGA demo is setup to drive a display screen of size 640x480, requiring a pixel clock of just over 25 Mhz. The VGA clock is derived with a counter dividing the 100 Mhz clock by 4.
+The VGA demo is setup to drive a display screen of size 640x480, requiring a pixel clock of just over 25 MHz. The VGA clock is derived with a counter dividing the 100 MHz clock by 4.
 
 ## Clock Divider
 
@@ -69,7 +69,7 @@ begin
         CLR => reset,
         Q => clk_count
         );
-    clk_vga <= clk_count(1); -- pixel clock set to 25Mhz
+    clk_vga <= clk_count(1); -- pixel clock set to 25 MHz
 ```
 
 ## VGA Controller
@@ -79,7 +79,7 @@ The default timings the VGA controller are for an HDMI screen but is instantiate
 ```vhdl
     reset_l <= not reset;
     u_vga_control : entity work.vga_controller
-        GENERIC map (
+        generic map (
             h_pulse  => 96,
             h_bp     => 46, -- verify
             h_pixels => 640,
@@ -91,7 +91,7 @@ The default timings the VGA controller are for an HDMI screen but is instantiate
             v_fp     => 10,
             v_pol    => '0')
         port map(
-            pixel_clk => clk_vga, -- 25 Mhz
+            pixel_clk => clk_vga,
             reset_n => reset_l,
             h_sync => Hsync,
             v_sync => Vsync,

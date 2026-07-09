@@ -1,5 +1,6 @@
+# Seven Segment Display
 
-The built-in peripherals integrated onto the Basys 3 board include a seven-segment display with 4 digits. For reference regarding the pinout from the Artix-7, it shown in the [Basys 3 user manual](https://digilent.com/reference/_media/basys3:basys3_rm.pdf) or a quick link to the diagram is [[here|Home]].
+The peripheral devices provided by the Basys 3 include a seven-segment display with 4 digits. For reference, the Artix-7 pinout can be found in the [Basys 3 user manual](https://digilent.com/reference/_media/basys3:basys3_rm.pdf) (or a quick link to the diagram can be found [[here|Home]]).
 
 The individual digits of the SSD have 7 cathode connections for all the segments, as well as an additional cathode connection to the decimal point. The anodes of each digit are connected together for a common-anode configuration. To illuminate a segment the anode driven high and the cathode is driven low. Note that the Basys 3 has the anode signal from the FPGA driving the base of a transistor to provide adequate current to the LED segment so from the perspective of the VHDL code, a logic-low signal drives the anode. 
 

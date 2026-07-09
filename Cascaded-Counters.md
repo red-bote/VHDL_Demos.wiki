@@ -54,7 +54,7 @@ The simulation waveform shows that the cascade counter provides an 8-bit count.
 
 ## LEDs from counter
 
-This part of the demo uses the [[previously demonstrated|Up-Counter]] Counter with Modulo Maximum to slow the overall counter rate. The modulo-maximum counter is applied to the clock-enable input of the first element of the counter-cascade series. The modulo-maximum counter becomes a prescaler that reduces the base counter frequency. The prescaler effectively allows the _Basys3_ system clock of 100 Mhz to be reduced by some power-of-10 to attain counting cycles of e.g. 10ths, 100ths 1000ths of a second and so on.  
+This part of the demo uses the [[previously demonstrated|Up-Counter]] Counter with Modulo Maximum to slow the overall counter rate. The modulo-maximum counter is applied to the clock-enable input of the first element of the counter-cascade series. The modulo-maximum counter becomes a prescaler that reduces the base counter frequency. The prescaler effectively allows the _Basys3_ system clock of 100 MHz to be reduced by some power-of-10 to attain counting cycles of e.g. 10ths, 100ths 1000ths of a second and so on.  
 
 In this demo, the generic *CNT_MAX* is specified as 10,000,000 to setup *counters_8* for a counter modulus of 1/10th second. The logic to the clock-enable of the first *counters_5* element is held at '0' until the counter modulus is reached, so the cascaded series is incremented only when the *u_clk_div* reaches 10. Finally, the individual 4-bit groups are merged by the bitwise concatenation operator _&_ into a 16-bit register that is output to the LED array.
 
@@ -85,7 +85,7 @@ begin
 
     ce_n0 <= '0' when clk_mod_cnt < CNT_MAX-1 else '1';
 
-    u_cntr_0 : entity work. counters_5
+    u_cntr_0 : entity work.counters_5
     port map(
         C => clk,
         CLR => reset,
@@ -96,7 +96,7 @@ begin
 .
 .
     ce_n3 <= count_n2(3) and count_n2(2) and count_n2(1) and count_n2(0) and ce_n2;
-    u_cntr_3 : entity work. counters_5
+    u_cntr_3 : entity work.counters_5
     port map(
         C => clk,
         CLR => reset,
