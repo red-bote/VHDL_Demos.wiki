@@ -121,7 +121,7 @@ The corrected character generator block derives the pixel-shift from bits (2..0)
     );
 ```
 
-With the clock cycle delay of reading from ROM, the VGA control signals are also registered to delay 1-clock. See [[prior example of synchronizing VGA signals with image data from ROM|VGA-Image-Sync#synchronizing-vga-display-to-data]].
+With the clock cycle delay of reading from ROM, the VGA control signals are also registered to delay 1-clock. See [prior example of synchronizing VGA signals with image data from ROM](VGA-Image-Sync#synchronizing-vga-display-to-data).
 
 ```vhdl
     -- register the control signals to sync them with the RAM data

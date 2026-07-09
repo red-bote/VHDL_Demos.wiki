@@ -32,7 +32,7 @@ The bitmap header is stripped from the image data using the _skip_ argument to `
 dd if=redbote_flip_64_60_8bpp.bmp  of=tempvram.bin bs=1 skip=1078 > tempvram.bin
 ```
 
-Use `hex2rom` to [[convert the bitmap image|VGA-Image-Sync#converting-test-image]] to VHDL:
+Use `hex2rom` to [convert the bitmap image](VGA-Image-Sync#converting-test-image) to VHDL:
 
 ```shell
 hex2rom -b tempvram.bin char_vram 14l8s > vga_tilemap.srcs/sources_1/new/char_vram.vhd
@@ -40,7 +40,7 @@ hex2rom -b tempvram.bin char_vram 14l8s > vga_tilemap.srcs/sources_1/new/char_vr
 
 # Clocks
 
-The [[mmcm|VGA-Sync-MMCM]] clock is really slow to simulate for some reason. The VGA clock is derived from a clock divider. The clock is implemented by a 4-bit up-counter with synchronous reset. An unsigned adder is imported from [xstug_examples](https://github.com/red-bote/xilinx_xstug_examples/blob/master/HDL_Coding_Techniques/adders/adders_1.vhd).
+The [mmcm](VGA-Sync-MMCM) clock is really slow to simulate for some reason. The VGA clock is derived from a clock divider. The clock is implemented by a 4-bit up-counter with synchronous reset. An unsigned adder is imported from [xstug_examples](https://github.com/red-bote/xilinx_xstug_examples/blob/master/HDL_Coding_Techniques/adders/adders_1.vhd).
 
 ```vhdl
 begin
@@ -68,7 +68,7 @@ begin
 end Behavioral;
 ```
 
-With the input clock of 100 MHz, the clock divider bit-1 is tapped for divide-by-4 yielding a 25 MHz reference suitable for the [[VGA display|VGA-Image-Sync#verification-of-mode-timings]] timing 640 x 480 @ 60Hz. 
+With the input clock of 100 MHz, the clock divider bit-1 is tapped for divide-by-4 yielding a 25 MHz reference suitable for the [VGA display](VGA-Image-Sync#verification-of-mode-timings) timing 640 x 480 @ 60Hz. 
 
 ```vhdl
     u_clk : entity work.clock_div
@@ -85,7 +85,7 @@ If the synthesis schematic is opened it can be seen that the tool has implemente
 
 # Character ROM
 
-[[Character Generator|VGA-Character-Generator]] provides a demonstration of a CRT controller with a character ROM. [[Synchronization of signals and data|VGA-Character-Generator#compensation-for-clock-delay-of-character-rom]] also applies here.
+[Character Generator](VGA-Character-Generator) provides a demonstration of a CRT controller with a character ROM. [Synchronization of signals and data](VGA-Character-Generator#compensation-for-clock-delay-of-character-rom) also applies here.
 
 
 # Tile RAM Address Generator
@@ -113,7 +113,7 @@ In this example, a test image of 64 pixels wide is used, as _64 * 8 == 512_ can 
 
 A simulated tile-RAM is created with the static image data encode in the ROM. 
 
-[[Prepare the test image|VGA-Tile-Map#image-preparation]] and instantiate the VRAM.
+[Prepare the test image](VGA-Tile-Map#image-preparation) and instantiate the VRAM.
 
 ```vhdl
     u_vram : entity work.char_vram

@@ -8,7 +8,7 @@ The _A_ input of *u_adder* is connected to the _do_ output of *u_ram*. The _B_ i
 
 The address bus (6 bits) is connected to LEDs [15:10]. In the circuit shown in the diagram above, just the lower 4 data bits are connected to LEDs [3:0]. The accumulator width is intentionally limited to 4 bits so the *btn_U* is pushed 16 times to cycle the entire 4-bit address space. Similarly *u_adder* is 4-bits wide so *btn_D* can cycle the data space with 16 pushes. 
 
-The code below shows the top-level of the design. The de-bounce blocks were shown in the [[Accumulator Demo|Button-Debouncer]] example. The accumulator and adder blocks are from [xilinx_xstug_examples](https://github.com/red-bote/xilinx_xstug_examples).
+The code below shows the top-level of the design. The de-bounce blocks were shown in the [Accumulator Demo](Button-Debouncer) example. The accumulator and adder blocks are from [xilinx_xstug_examples](https://github.com/red-bote/xilinx_xstug_examples).
 
  ```vhdl
 architecture Behavioral of rtl_top is
@@ -114,4 +114,4 @@ end Behavioral;
 ```
 The output to external _led_ ports occurs within the *p_led_outp* process synchronized with _clk_ (*led_reg* in RTL schematic).
 
-[[Next|VGA-Controller]]
+[Next](VGA-Controller)

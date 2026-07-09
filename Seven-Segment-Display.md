@@ -1,6 +1,6 @@
 # Seven Segment Display
 
-The peripheral devices provided by the Basys 3 include a seven-segment display with 4 digits. For reference, the Artix-7 pinout can be found in the [Basys 3 user manual](https://digilent.com/reference/_media/basys3:basys3_rm.pdf) (or a quick link to the diagram can be found [[here|Home]]).
+The peripheral devices provided by the Basys 3 include a seven-segment display with 4 digits. For reference, the Artix-7 pinout can be found in the [Basys 3 user manual](https://digilent.com/reference/_media/basys3:basys3_rm.pdf) (or a quick link to the diagram can be found [here](Home)).
 
 The individual digits of the SSD have 7 cathode connections for all the segments, as well as an additional cathode connection to the decimal point. The anodes of each digit are connected together for a common-anode configuration. To illuminate a segment the anode driven high and the cathode is driven low. Note that the Basys 3 has the anode signal from the FPGA driving the base of a transistor to provide adequate current to the LED segment so from the perspective of the VHDL code, a logic-low signal drives the anode. 
 
@@ -12,7 +12,7 @@ The image of a typical SSD is from a manufacturer data sheet downloaded from [Fa
 
 This demo makes use of counter and _BRAM_ components described in [XST User Guide for Virtex-6, Spartan-6, and 7 Series Devices UG687](https://docs.xilinx.com/v/u/en-US/xst_v6s6). Contents of that archive are here on [this GitHub repo](https://github.com/red-bote/xilinx_xstug_examples.git). 
 
-Follow the instructions in the [[setup guide|New-Vivado-Project-Setup]] to create a new Vivado project or use the project created in that tutorial.
+Follow the instructions in the [setup guide](New-Vivado-Project-Setup) to create a new Vivado project or use the project created in that tutorial.
 
 The following external IO ports can be defined in the Module Definition:
 
@@ -237,4 +237,4 @@ The *rams_20c* instance drives the segment signals in an equivalent manner to th
     seg <= ram_data_out(6 downto 0);
 ```
 
-[[Next|BCD-Counter]]
+[Next](BCD-Counter)

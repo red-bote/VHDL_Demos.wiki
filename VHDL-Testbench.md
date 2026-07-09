@@ -5,7 +5,7 @@ Several demos on this site make use of the example code made available from Xili
 
 # Setup
 
-In a [[new Vivado project|New-Vivado-Project-Setup]]:
+In a [new Vivado project](New-Vivado-Project-Setup):
 
 - create new top-level *counters_top*
 - add *counters_1.vhd* from "xstug_examples" 
@@ -145,4 +145,4 @@ end archi;
 
 `signal tmp` is now type _unsigned_, but otherwise is still a vector of 4 logic bits. However, the assignment to _Q_ becomes `Q <= std_logic_vector(tmp)`. 
 
-[[Next|Up-Counter]]
+[Next](Up-Counter)

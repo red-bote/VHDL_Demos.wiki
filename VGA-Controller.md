@@ -14,7 +14,7 @@ The circuit drives 5 signals to the monitor:
 
 The VGA output port consists of 4-bits for each of red, green and blue color components.
 
-In a [[new Vivado project|New-Vivado-Project-Setup]] the following external ports are defined.
+In a [new Vivado project](New-Vivado-Project-Setup) the following external ports are defined.
 
   | Port Name  | Direction  | Bus     | MSB | LSB  |
   | ---------- |:----------:| ------- |:---:| :---:|

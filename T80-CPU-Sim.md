@@ -233,4 +233,4 @@ Test trace exhibits that `inc (hl)` is more or less equivalent to:
   ld (hl), a
 ```
 
-[[Next|T80-NMI]]
+[Next](T80-NMI)

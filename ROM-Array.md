@@ -5,7 +5,7 @@ The complete demo project can be found [in the VHDL Demos repo](../blob/main/xst
 
 # Setup
 
-In a [[new Vivado project|New-Vivado-Project-Setup]], the top file should have external ports for _clk_, _reset_, _sw_, and _led_.
+In a [new Vivado project](New-Vivado-Project-Setup), the top file should have external ports for _clk_, _reset_, _sw_, and _led_.
 
 *rams_21c* is added/copied to the project from [Xilinx XST Examples](https://github.com/red-bote/xilinx_xstug_examples/blob/master/HDL_Coding_Techniques/rams/rams_21c.vhd).
 
@@ -135,4 +135,4 @@ The newly generated false path directives must be added to the constraints confi
 
 Reopen Synthesis and Rerun Report Methodology, there should be “No Violations Found”.
 
-[[Next|Seven-Segment-Display]]
+[Next](Seven-Segment-Display)

@@ -267,4 +267,4 @@ In a write-cycle, stored data is "read first" with newest data appearing on the 
 Data output register is not updated during the write-cycle so new data can't appear until the next read occurs at that address.
 
 
-[[Next|BRAM-Example]]
+[Next](BRAM-Example)

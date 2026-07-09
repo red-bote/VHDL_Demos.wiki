@@ -28,4 +28,4 @@ In the code above the IO addresses are $C0 and $C1. Partial address decoding wit
 
 [[images/T80-Port-IO/qPmzGW.png]]
 
-[[Next|Home]]
+[Next](Home)

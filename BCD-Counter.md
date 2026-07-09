@@ -16,4 +16,4 @@ The individual digits are built around an instance of [counters_5](../blob/main/
 
 [[images/bcd/eAhg80.png]]
 
-[[Next|Button-Debouncer]]
+[Next](Button-Debouncer)

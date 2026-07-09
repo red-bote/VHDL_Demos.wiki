@@ -74,4 +74,4 @@ Registers_5 is a [4-bit Register with Positive-Edge Clock, Asynchronous Set and 
     ext_outp <= outp_dout_1 & outp_dout_0;
 ```
 
-[[Next|T80-Port-IO]]
+[Next](T80-Port-IO)

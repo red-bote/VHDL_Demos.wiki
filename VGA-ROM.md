@@ -1,9 +1,9 @@
 
 Demonstrates [initializing Block RAM from external data file](https://github.com/red-bote/xilinx_xstug_examples/blob/master/HDL_Coding_Techniques/rams/rams_20c.vhd) for loading image data to display on a VGA monitor. 
 
-*rams_20c* is used in this project to demonstrate file IO with VHDL. However, on the Artix-7 it does not seem to [[infer a Block RAM|Using-BRAMs#inferring-bram-examples]] with the data only being 64-bytes long. 
+*rams_20c* is used in this project to demonstrate file IO with VHDL. However, on the Artix-7 it does not seem to [infer a Block RAM](Using-BRAMs#inferring-bram-examples) with the data only being 64-bytes long. 
 
-In a [[new Vivado project|New-Vivado-Project-Setup]] import *rams_20c.vhd* and copy the [data file](https://github.com/red-bote/xilinx_xstug_examples/blob/master/HDL_Coding_Techniques/rams/rams_20c.data) to the same directory that Vivado copied the imported *rams_20c.vhdl* e.g. 
+In a [new Vivado project](New-Vivado-Project-Setup) import *rams_20c.vhd* and copy the [data file](https://github.com/red-bote/xilinx_xstug_examples/blob/master/HDL_Coding_Techniques/rams/rams_20c.data) to the same directory that Vivado copied the imported *rams_20c.vhdl* e.g. 
 
 `src/VHDL_Demos/vga/vga_bitmap/vga_bitmap.srcs/sources_1/imports/HDL_Coding_Techniques/rams/rams_20c.vhd`
 

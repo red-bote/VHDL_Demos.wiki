@@ -1,6 +1,6 @@
-This demo expands on the [[previous guide|VGA-Bitmap]] that discussed extracting data from bitmap a file to generate an image on a VGA display.
+This demo expands on the [previous guide](VGA-Bitmap) that discussed extracting data from bitmap a file to generate an image on a VGA display.
 
-In this guide the image is extracted from the bitmap data and converted to VHDL by a conversion utility hex2rom. The [[synchronization of the image|VGA-Bitmap#simulation-and-timing-analysis]] with the scan signal is compensated [in this project](../tree/main/vga/vga_sync) by registering the video control signals.
+In this guide the image is extracted from the bitmap data and converted to VHDL by a conversion utility hex2rom. The [synchronization of the image](VGA-Bitmap#simulation-and-timing-analysis) with the scan signal is compensated [in this project](../tree/main/vga/vga_sync) by registering the video control signals.
 
 # Converting Test Image
 
@@ -81,7 +81,7 @@ The following timing table is based on [Tiny VGA 640 x 480 @ 60 Hz](http://micro
 
 # Synchronizing VGA Display to Data
 
-Analysis of the video signal timing in the [[previous guide|VGA-Bitmap]] showed that when data is displayed from a synchronous memory, the data is delayed by a clock cycle. The new CRT controller module registers _hsync_ and _vsync_ to delay the video frame synchronization by 1 pixel clock cycle to compensate for the clock cycle consumed with reading the pixel value from memory. 
+Analysis of the video signal timing in the [previous guide](VGA-Bitmap) showed that when data is displayed from a synchronous memory, the data is delayed by a clock cycle. The new CRT controller module registers _hsync_ and _vsync_ to delay the video frame synchronization by 1 pixel clock cycle to compensate for the clock cycle consumed with reading the pixel value from memory. 
 
 ```vhdl
 entity crtc is
