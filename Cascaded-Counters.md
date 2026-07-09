@@ -1,3 +1,4 @@
+# Cascaded Counters
 
 A [16-bit binary counter](../blob/main/xst/cascade_cntr/) constructed from a series of 4-bit counters.
 

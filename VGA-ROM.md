@@ -1,3 +1,4 @@
+# VGA ROM
 
 Demonstrates [initializing Block RAM from external data file](https://github.com/red-bote/xilinx_xstug_examples/blob/master/HDL_Coding_Techniques/rams/rams_20c.vhd) for loading image data to display on a VGA monitor. 
 

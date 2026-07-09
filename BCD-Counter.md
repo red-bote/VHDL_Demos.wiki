@@ -1,3 +1,5 @@
+# BCD Counter
+
 A [decimal counter (binary coded decimal)](../blob/main/ssd/bcd_counter/) that integrates a cascaded counter with a seven-segment display.
 
 [mc14511](https://www.onsemi.com/pdf/datasheet/mc14511b-d.pdf) is an example of a dedicated BCD−to−seven segment decoder/driver.

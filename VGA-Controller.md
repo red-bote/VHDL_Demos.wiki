@@ -1,3 +1,5 @@
+# VGA Controller
+
 This demo uses the [VGA Controller](https://forum.digikey.com/t/vga-controller-vhdl/12794) tutorial from the DigiKey TechForum presented by [Scott_1767 DigiKey Employee](https://forum.digikey.com/u/Scott_1767). Please checkout that tutorial but any questions about the information on this wiki page should be directed to [Glenn Neidermeier](mailto:red.bote.dev@gmail.com). 
 
 The following files are used:

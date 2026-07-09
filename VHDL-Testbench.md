@@ -1,3 +1,4 @@
+# VHDL Test Bench
 
 This [demo](../tree/main/counter) presents a simple example of a VHDL design with a basic test bench (simulation environment).
 

@@ -1,3 +1,5 @@
+# VGA Tile Map
+
 Display an image using alpha-numeric characters, demonstrates a video RAM using tile-mapping. 
 
 # Image Preparation

@@ -1,3 +1,4 @@
+# Up Counter
 
 A demonstration of a Modulo Maximum counter from the [Xilinx XST User Guide UG687](https://docs.xilinx.com/v/u/en-US/xst_v6s6).
 

@@ -1,3 +1,5 @@
+# VGA Character Generator
+
 Renders text on a VGA display using a [character generator ROM](https://github.com/mobluse/chargen-maker.git) implemented in VHDL.
 
 # Generate Character ROM

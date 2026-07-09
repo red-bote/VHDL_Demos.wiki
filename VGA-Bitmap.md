@@ -1,3 +1,4 @@
+# VGA Bitmap
 
 This presentation uses the example from [rams_20c.vhd](https://github.com/red-bote/xilinx_xstug_examples/blob/master/HDL_Coding_Techniques/rams/rams_20c.vhd) to load image data from a _.bmp_ file and initialize the memory array of the BRAM. 
 

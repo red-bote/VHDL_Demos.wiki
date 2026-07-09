@@ -1,3 +1,4 @@
+# ROM Array
 
 Introduces ROMs Using Block RAM Resources in VHDL using a template from the [Xilinx XST User Guide UG687](https://docs.xilinx.com/v/u/en-US/xst_v6s6). 
 

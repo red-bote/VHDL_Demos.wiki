@@ -1,3 +1,5 @@
+# Accumulator and Button Debouncer
+
 Demonstration of [accumulator](../blob/main/xst/accumulator/) template with button input. The intent of the design is to demonstrate buttons that could act on momentary presses and releases, and to also detect a held down button. This is a first attempt to write up a general purpose button debouncer to use in other planned example projects.
 
 <img src="images/accumulator/OgajnO.png">
