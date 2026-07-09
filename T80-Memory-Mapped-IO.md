@@ -40,7 +40,7 @@ Latches are generally to be avoided:
 [Synth 8-327] inferring latch for variable 'Q_reg' ["/home/xubuntu/hdl/VHDL_Demos/cpu/t80_io/t80_io.srcs/sources_1/imports/latches/latches_3.vhd":21]
 ```
 
-[[images/T80-IO/HL9sb7.png]]
+<img src="images/T80-IO/HL9sb7.png">
 
 
 ## Output Register

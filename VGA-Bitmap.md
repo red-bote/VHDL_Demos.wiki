@@ -138,12 +138,12 @@ END behavior;
 Test image size 16 pixels wide with columns colored for identification in simulation trace.
 
 <p align="center">
-[[images/VGA-Bitmap/rgb.bmp]]
+<img src="images/VGA-Bitmap/rgb.bmp">
 </p>
 
 Simulation trace shows relationship of data to the column address. Data from ROM is delayed 1 clock cycle relative to expect column for display.
 
-[[images/VGA-Bitmap/smwObK.png|alt="color-coded test image"]]
+<img src="images/VGA-Bitmap/smwObK.png" alt="color-coded test image">
 
 Registered *column_r* delays the _column_ signal by 1 clock.
 

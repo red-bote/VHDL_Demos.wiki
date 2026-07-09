@@ -98,7 +98,7 @@ end Behavioral;
 Reading data from the ROM takes a clock cycle. The ROM is addressed by scan column but the data will be delayed 1 pixel-clock with respect to the intended destination scan column. This manifests as appearing to lose the leftmost pixel column of a character, or to have the rightmost pixel of the previous character showing up in the left-most character column.   
 
 <p align="center">
-[[images/VGA-Character-Generator/QgUWn3.png|alt="Pixel sync"]]
+<img src="images/VGA-Character-Generator/QgUWn3.png" alt="Pixel sync">
 </p>
 
 The corrected character generator block derives the pixel-shift from bits (2..0) of the column but is registered to compensate for the clock cycle taken by reading the character data from the ROM.

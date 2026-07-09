@@ -24,7 +24,7 @@ hex2rom.cpp:630:8: error: ‘strcmp’ was not declared in this scope
 The bitmap file is converted to 32-bit to facilitate import into VHDL:
 
 <p align="center">
-[[images/VGA-Image-Sync/42R0mS.png]]
+<img src="images/VGA-Image-Sync/42R0mS.png">
 </p>
 
 The bitmap file has a 70-byte information header that is stripped off so that just the RGB data is converted to a VHDL file. The file attributes of image size and data format are assumed and the header would interfere with aligning the data correctly into 32-bit words in the VHDL file.

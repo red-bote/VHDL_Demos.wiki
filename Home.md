@@ -1,6 +1,6 @@
 # VHDL Demos
 
-<img align="right" width="221" height="126" src="../raw/main/docs/images/redbote.png">
+<img align="right" width="221" height="126" src="images/redbote.png">
 
 VHDL [demonstration projects](../blob/main/) for the [Digilent Basys 3 Artix-7 Fpga Trainer Board](https://digilent.com/shop/basys-3-artix-7-fpga-trainer-board-recommended-for-introductory-users/).
 
@@ -8,7 +8,7 @@ The Basys 3 is an entry-level development board built around a Xilinx Artix-7 FP
 
 The built-in peripherals integrated onto the Basys 3 board include LEDs, switches, buttons, host USB, seven-segment display, and VGA. 
 
-[[images/new_prj/zfG5SX.png|alt="Basys 3"]]
+<img src="images/new_prj/zfG5SX.png" alt="Basys 3">
 
 For forgotten reasons, these project were developed in [Vivado 2020.2 HLx Edition](https://www.xilinx.com/support/download/index.html/content/xilinx/en/downloadNav/vivado-design-tools/2022-2.html) (as opposed to one of the newer versions). 
 
@@ -18,7 +18,7 @@ The [VHDL Demos Readme](../blob/main/README.md) includes more extensive setup in
 
 Please refer to the [Basys 3 user manual](https://digilent.com/reference/_media/basys3:basys3_rm.pdf) to ensure that the board is installed and configured properly.
 
-[[images/new_prj/Hh5zQt.png|alt="power supply"]]
+<img src="images/new_prj/Hh5zQt.png" alt="power supply">
 
 Connecting the board and powering it from the USB port on the development PC, and JTAG programming can be done using the hardware server in Vivado is the most straightforward configuration.
 

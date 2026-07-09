@@ -90,7 +90,7 @@ end behavioral;
 ```
 
 Run synthesis (or implementation) tool an check the results under the Design Runs tab, or run Utilization for more detailed information:
-[[images/rams/SQCrpV.png]]
+<img src="images/rams/SQCrpV.png">
 
 
 ## Multiple Architectures in VHDL Module
@@ -164,7 +164,7 @@ Single-port RAMs will be introduced first. Simple dual-port RAMs where one input
 
 The table below reproduced from [Xilinx XST User Guide UG687](https://docs.xilinx.com/v/u/en-US/xst_v6s6) describes minimum sizes of BRAMs in the Xilinx ISE tool suite that preceded Vivado.  
 
-[[images/bram/4jeOhB.png]]
+<img src="images/bram/4jeOhB.png">
 
 
 ### BRAM Synchronization Modes
@@ -231,7 +231,7 @@ end test_arch;
 #### RAM with Asynchronous Read
 [Single-Port RAM with Asynchronous Read (Distributed RAM)](https://github.com/red-bote/xilinx_xstug_examples/blob/master/HDL_Coding_Techniques/rams/rams_04.vhd)
 
-[[images/Using-BRAMs/vCrk0Z.png]]
+<img src="images/Using-BRAMs/vCrk0Z.png">
 
 The write-cycle is synchronized to the clock but the new data is also written immediately to the output port independent of the clocked process. Therefore new data is available immediately as it is written.  
 
@@ -243,7 +243,7 @@ Data out is not in the clocked process (although still occurs with the clock edg
 
 [Single-Port BRAM Write-First Mode (recommended template)](https://github.com/red-bote/xilinx_xstug_examples/blob/master/HDL_Coding_Techniques/rams/rams_02a.vhd)
 
-[[images/Using-BRAMs/gBwQ2z.png]]
+<img src="images/Using-BRAMs/gBwQ2z.png">
 
 In a write-cycle new data is simultaneously stored to the addressed location as well as copied to an output register in the same clock period .
 
@@ -254,7 +254,7 @@ In a write-cycle new data is simultaneously stored to the addressed location as 
 #### BRAM Read-First Mode
 [Single-Port BRAM Read-First Mode](https://github.com/red-bote/xilinx_xstug_examples/blob/master/HDL_Coding_Techniques/rams/rams_01.vhd)
 
-[[images/Using-BRAMs/NwYQKW.png]]
+<img src="images/Using-BRAMs/NwYQKW.png">
 
 In a write-cycle, stored data is "read first" with newest data appearing on the following clock period. 
 
@@ -262,7 +262,7 @@ In a write-cycle, stored data is "read first" with newest data appearing on the 
 #### BRAM No-Change Mode
 [Single-Port BRAM No-Change Mode](https://github.com/red-bote/xilinx_xstug_examples/blob/master/HDL_Coding_Techniques/rams/rams_03.vhd)
 
-[[images/Using-BRAMs/0VoxxI.png]]
+<img src="images/Using-BRAMs/0VoxxI.png">
 
 Data output register is not updated during the write-cycle so new data can't appear until the next read occurs at that address.
 

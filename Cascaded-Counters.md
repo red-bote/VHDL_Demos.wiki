@@ -49,7 +49,7 @@ Successive instances of *counters_5* are added, with a carry-in bit simulated on
 The simulation waveform shows that the cascade counter provides an 8-bit count.
 
 <p align="center">
-[[images/counter/0diOba.png|width=1156px|height=220px]]
+<img src="images/counter/0diOba.png" width="1156" height="220">
 </p>
 
 ## LEDs from counter
@@ -110,7 +110,7 @@ begin
 
 The simulation waveform demonstrates the modulus counter with the prescaler *CNT_MAX* set to 10 in order to shorten the simulation time.
 
-[[images/counter/Ctf4I2.png]]
+<img src="images/counter/Ctf4I2.png">
 
 
 [Next](ROM-Array)

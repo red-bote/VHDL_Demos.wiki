@@ -22,10 +22,10 @@ The overall timing consists of 3 M-cycles, 11 T-states (4, 3, 4)  (T-state #1 in
 
 The T80 timing is not quite the same as an actual Z80, but overall is compatible. There is [some discussion here](https://www.fpgarelated.com/showthread/comp.arch.fpga/78948-3.php)
 
-[[images/T80-Port-IO/WYKWmE.png]]
+<img src="images/T80-Port-IO/WYKWmE.png">
 
 In the code above the IO addresses are $C0 and $C1. Partial address decoding with A7, A6 and A0 and along with `/IORQ` provide the control signal to the CE port of each register. The 4-bit output of each register is combined to form the 8-bit word connected to the external output.
 
-[[images/T80-Port-IO/qPmzGW.png]]
+<img src="images/T80-Port-IO/qPmzGW.png">
 
 [Next](Home)

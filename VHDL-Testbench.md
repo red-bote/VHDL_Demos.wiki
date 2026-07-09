@@ -34,7 +34,7 @@ end archi;
 
 These steps create a VHDL file that integrates the VHDL circuit design into the simulation environment.
 
-[[images/new_prj/MIpewL.png|alt="test bench"]]
+<img src="images/new_prj/MIpewL.png" alt="test bench">
 
 - in _Add Sources_ dialog, select _Add or create simulation sources_
 - in _Add or Create Simulation Sources_ dialog, click _Create File_ 
@@ -45,7 +45,7 @@ These steps create a VHDL file that integrates the VHDL circuit design into the 
 
 Open *counters_tb* from within PROJECT MANAGER, under Simulation Sources.
 
-[[images/XAlnWZ.png|alt="test bench"]]
+<img src="images/XAlnWZ.png" alt="test bench">
 
 
 The following architecture example illustrates the simple test bench in it's most basic form. It instantiates the device-under-test and generates signals to drive the *clk* and *reset* input ports. Unused outputs are mapped to the VHDL reserved word _open_. The clock period of 10 ns signifies the 100 MHz system clock on the Basys 3.
@@ -85,7 +85,7 @@ Add signals to the waveform trace:
  - right-click in the waveform window to Add Marker from the Markers menu 
  - _Q_ does not increment until the next rising _clk_ after _reset_ is released
 
-[[images/counter/ucSXGj.png|alt="test bench"]]
+<img src="images/counter/ucSXGj.png" alt="test bench">
 
 Close the simulation and select _Save_ to add *counters_tb_behav.wcfg* to the project.
 

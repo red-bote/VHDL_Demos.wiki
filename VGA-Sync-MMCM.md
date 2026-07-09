@@ -9,28 +9,28 @@ References:
 
 Open the _Clocking Wizard_ by selecting it from the IP Catalog.
 
-[[images/VGA-Sync-MMCM/VKqJhr.png]]
+<img src="images/VGA-Sync-MMCM/VKqJhr.png">
 
 (Optionally) uncheck “Show disabled ports”. 
 (Optionally) change Component Name `clk_wiz_0` to something else.
 On the **Board** tab, _sys clock_ and _reset_ are selected under the Board Interface column .
 
-[[images/VGA-Sync-MMCM/efZL5P.png]]
+<img src="images/VGA-Sync-MMCM/efZL5P.png">
 
 On the **Output Clocks** tab, under _Output Freq_, 25.0 MHz is entered for use as the pixel clock for a VGA screen size of 800x600.
 On the **Summary** tab, the Mult Counter field is set to 9.125 and the Divider Value is 36.5 which provide a 25 MHz clock from the 100 MHz system clock.
 
-[[images/VGA-Sync-MMCM/dTAUfU.png]]
+<img src="images/VGA-Sync-MMCM/dTAUfU.png">
 
 After hitting OK on the Clocking Wizard dialog, hit _Generate_ from the Generate Output Products setup confirmation.
 
 <p align="center">
-[[images/VGA-Sync-MMCM/Ll7rKX.png|alt="Generate Output"|width=464px|height=552px]]
+<img src="images/VGA-Sync-MMCM/Ll7rKX.png" alt="Generate Output" width="464" height="552">
 </p>
 
 In the Sources window, select IP Sources and then expand under `clk_wiz_0`. Expand Instantiation Template then open `clk_wiz_0.vho` to find the Component Declaration and Instantiation Template that should be copied into the project. 
 
-[[images/VGA-Sync-MMCM/UBEdu7.png]]
+<img src="images/VGA-Sync-MMCM/UBEdu7.png">
 
 
 
@@ -49,23 +49,23 @@ In the Diagram pane: Press the **+** button to add IP. Search 'clk' and choose C
 In the Diagram pane, **Designer Assistance available**. *Run Connection Automation*
 Check `clk_wiz_0`. *clk_in1* and *reset* should be populated in Select Board Part Interface. After clicking OK, *clk_in1* and *reset* have external port connection. 
 
-[[images/VGA-Sync-MMCM/YlNPul.png]]
+<img src="images/VGA-Sync-MMCM/YlNPul.png">
 
 
 # Customizing Block Design
 After creating the new IP Block from the Clocking Wizard, the Block Design environment is active and the Diagram pane is opened up to the `clk_wiz_0` block. Otherwise the Block Design is opened by selecting _Open File_ from the properties menu.
 
-[[images/VGA-Sync-MMCM/zhu5Va.png]]
+<img src="images/VGA-Sync-MMCM/zhu5Va.png">
 
 
 In the Diagram double-click the *Clocking Wizard* component (or select `Customize Block...` from *clk_wiz_0* in the menu). Proceed with clock settings as described in the section above.
 
-[[images/VGA-Sync-MMCM/7DuanO.png]]
+<img src="images/VGA-Sync-MMCM/7DuanO.png">
 
 
 Under the Design Sources Hierarchy, right-click on *design_1 (design_1.bd)* and select *Generate Output Products* from the menu. Under Synthesis Options, *Out of context per IP* (default).
 
-[[images/VGA-Sync-MMCM/lCFDws.png]]
+<img src="images/VGA-Sync-MMCM/lCFDws.png">
 
 
 The MMCM entity can be found in the generated file `<project>/ip/design_1_clk_wiz_0_0/design_1_clk_wiz_0_0_sim_netlist.vhdl`.
@@ -103,7 +103,7 @@ begin
 
 Simulation shows nearly 1us until the MMCM output clock is established. The output waveform period is 40 ns.
 
-[[images/VGA-Sync-MMCM/WdyVUM.png]]
+<img src="images/VGA-Sync-MMCM/WdyVUM.png">
 
 
 Other helpful sources of information:

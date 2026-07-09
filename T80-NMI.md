@@ -40,7 +40,7 @@ l_stack_top:
 
 A [VGA controller](https://github.com/red-bote/VHDL_Demos/tree/main/vga) has been added to the [T80 VHDL simulation](https://github.com/red-bote/VHDL_Demos/tree/main/cpu/t80_sim) and will drive the `/NMI` input signal into the T80. 
 
-[[images/T80-NMI/BYaaEG.png]]
+<img src="images/T80-NMI/BYaaEG.png">
 
 The simulation trace shows the NMI detail:
 - $3C is read from $0106 prior to NMI 
@@ -52,6 +52,6 @@ The simulation trace shows the NMI detail:
 - return from interrupt pops return address $0107 to PC
 - after $07 and then $01 (of $0107) from DI, $18 is next opcode fetched from $0107
 
-[[images/T80-NMI/km3wFo.png]]
+<img src="images/T80-NMI/km3wFo.png">
 
 [Next](T80-IRQ)

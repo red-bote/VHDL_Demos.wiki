@@ -83,6 +83,6 @@ The simulation trace illustrates one entire /INT sequence.
 *   *   $C9: `ret` $010A is pop'd back to PC
 
 
-[[images/T80-IRQ/iyBUxj.png]]
+<img src="images/T80-IRQ/iyBUxj.png">
 
 [Next](T80-Memory-Mapped-IO)

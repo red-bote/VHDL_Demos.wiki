@@ -72,7 +72,7 @@ end Behavioral;
 
 With only a clock source connected, the Z80 state can be evaluated for some minimal functionality.
 
-[[images/t80-CPU-Sim/HxiUzl.png]]
+<img src="images/t80-CPU-Sim/HxiUzl.png">
 
 * At init: PC=0, SP=$FFFF
 * DI tied to $FF
@@ -138,7 +138,7 @@ The T80 with program ROM (but no work RAM), enables the data bus from the ROM to
         );
 ```
 
-[[images/t80-CPU-Sim/uEJ1gz.png]]
+<img src="images/t80-CPU-Sim/uEJ1gz.png">
 
 - 4 bytes program code: $C6 $5A $18 $FC
 - address bus shows op-code bytes fetched from $0000, $0001, $0002, $0003
@@ -199,7 +199,7 @@ l_ram_start:
 
 In the simulation trace the opcodes are read from ROM and appear on the DI bus. Address $8000 is accessed to write data to RAM. The RAM is shown with the first few RAM locations written. There is no read from RAM.
 
-[[images/t80-CPU-Sim/lyrwek.png]]
+<img src="images/t80-CPU-Sim/lyrwek.png">
 
 
 The following simple test writes the starting value $5A to RAM[0] and then increments it in a loop.
@@ -223,7 +223,7 @@ l_ram_start:
  - `inc (hl)` is shorthand for reading data from address pointed to by HL, increment and write back to same address in HL.
  - Data $5A is seen on DI, then incremented value $5B is seen on DO written back to RAM.
 
-[[images/t80-CPU-Sim/ZucZGc.png]]
+<img src="images/t80-CPU-Sim/ZucZGc.png">
 
 Test trace exhibits that `inc (hl)` is more or less equivalent to:
 

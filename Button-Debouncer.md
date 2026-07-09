@@ -1,6 +1,6 @@
 Demonstration of [accumulator](../blob/main/xst/accumulator/) template with button input. The intent of the design is to demonstrate buttons that could act on momentary presses and releases, and to also detect a held down button. This is a first attempt to write up a general purpose button debouncer to use in other planned example projects.
 
-[[images/accumulator/OgajnO.png]]
+<img src="images/accumulator/OgajnO.png">
 
 The top-level VHDL sets up 2 instances of a de-bounced button with one *btn_debounce* instance acting on a button "make" event (momentary press) and the other de-bouncer acts on the "break" event (moment of button release). The accumulator increment is then set on either condition and the accumulator output shown on the LEDs. *accumulator_2* from [xilinx_xstug_examples](https://github.com/red-bote/xilinx_xstug_examples) is used and allows the accumulator register widths to be specified as a Generic port. 
 

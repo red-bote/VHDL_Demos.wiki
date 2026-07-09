@@ -104,7 +104,7 @@ A dual-port Block RAM stores the character codes to be displayed. The address ge
 The example address calculation above is based on an image comprised of 8x8 pixel tiles and 80 tiles (columns) wide (ideal for a 640 pixel wide VGA display). However, because the multiplication by 80 is not a power of 2, the circuit incorporates a DSP block to provide the explicit multiplication.
 
 <p align="center">
-[[images/VGA-Tile-Map/zz6NLZ.png|alt="DSP"|width=1035px|height=759px]]
+<img src="images/VGA-Tile-Map/zz6NLZ.png" alt="DSP" width="1035" height="759">
 </p>
 
 In this example, a test image of 64 pixels wide is used, as _64 * 8 == 512_ can be calculated with power-of-two "bit-shifting", thereby avoiding the explicit multiplication in the example above.
@@ -145,7 +145,7 @@ The components of the tile-mapped display are:
 - Pixel shift generator: selects from the character ROM the pixel that should appear at the current raster-scan coordinate
 
 <p align="center">
-[[images/VGA-Tile-Map/GKhcmR.png|alt="Character Generator"]]
+<img src="images/VGA-Tile-Map/GKhcmR.png" alt="Character Generator">
 </p>
 
 [Next](T80-CPU-Sim)
