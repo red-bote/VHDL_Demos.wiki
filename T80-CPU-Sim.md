@@ -90,7 +90,7 @@ With only a clock source connected, the Z80 state can be evaluated for some mini
 
 Create z80 test code and run assembler:
 
-```
+```asm
 org 0
 l_loop:
   add a, 0x5A      ;0100  c6 5a

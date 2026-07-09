@@ -189,7 +189,7 @@ The centerpiece of this design has been the VHDL _case_ block that maps a 4-bit 
 
 Import *HDL_Coding_Techniques/rams/rams_20c.vhd* into project from XST examples. Copy *rams_20c.data* to the same directory, e.g.
 
-```
+```shell
 cp ~/tmp/xstug_examples/HDL_Coding_Techniques/rams/rams_20c.data  ssd.srcs/sources_1/imports/rams/
 ```
 
@@ -202,7 +202,7 @@ With no modification to *rams_20c.vhd*, the following signals are defined for da
 
 *rams_20c.data* is populated to initialize the 64-word RAM with 32-bit wide data. The first 16 words have been altered to contain the segment decoding patterns for hex digits [0:9,A:F]:
 
-```
+```text
 00000000000000000000000001000000
 00000000000000000000000001111001
 00000000000000000000000000100100

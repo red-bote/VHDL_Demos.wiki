@@ -23,12 +23,12 @@ Add Constraints file for the Basys 3 board
 </p>
 
 
-Assign Basys3 board file to project
+Assign Basys 3 board file to project
  - Be sure [Digilent board files](https://github.com/Digilent/vivado-boards.git) have been copied to `Vivado/2020.2/data/boards/board_files/` 
  - in the _Default Part_ dialog select the _Boards_ tab and then select _Basys3_
 
 <p align="center">
-[[images/new_prj/y9YYno.png|alt="Basys3 board file"]]
+[[images/new_prj/y9YYno.png|alt="Basys 3 board file"]]
 </p>
 
 Define Module
@@ -70,12 +70,12 @@ begin
 end Behavioral;
 ```
 
-In order to implement the design and program it to the FPGA, it will be necessary to finish setting up the constraints file for the Basys3 board:
- - inside the project open _Basys3-Master.xdc_
+In order to implement the design and program it to the FPGA, it will be necessary to finish setting up the constraints file for the Basys 3 board:
+ - inside the project open _Basys-3-Master.xdc_
  - uncomment the lines under Clock signal, Switches, LEDs (lines in the .xdc file are commented with __#__ character)
  - Tip: highlight a series of lines, right-click and select "Toggle Line Comments" (or Ctrl+'/')
 
-```
+```tcl
 # Clock signal
 set_property -dict { PACKAGE_PIN W5   IOSTANDARD LVCMOS33 } [get_ports clk]
 create_clock -add -name sys_clk_pin -period 10.00 -waveform {0 5} [get_ports clk]
@@ -102,7 +102,7 @@ To program the FPGA:
 - select _Program Device_
 
 Additional notes on working with the hardware within a Virtual Box environment:
-- under Virtual Box Devices menu, select _USB_ and then _Digilent USB Device [0700]_ after connecting Basys3 to USB port
+- under Virtual Box Devices menu, select _USB_ and then _Digilent USB Device [0700]_ after connecting the Basys 3 to a USB port on the host PC
 - Vivado _Hardware Manager_ errors may be avoided by closing HM after each programming session
 - avoid switching out of the VM and then back to the host which can cause HM to lose connection to the Basys 3
 - if HM loses connection to the Basys 3, try un-selecting and then re-selecting _Digilent USB Device [0700]_ under the Virtual Box Devices menu 

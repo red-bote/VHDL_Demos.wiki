@@ -5,7 +5,7 @@ Class notes for Electrical Computer Engineering at The University of Alabama in 
 
 # Project Setup
 
-In a [[new Vivado project|New-Vivado-Project-Setup]], create a top VHDL file, and copy the Basys3 constraints into the project. External ports are created for _clk_ and _reset_, and enabled in the constraints file.
+In a [[new Vivado project|New-Vivado-Project-Setup]], create a top VHDL file, and copy the Basys 3 constraints into the project. External ports are created for _clk_ and _reset_, and enabled in the constraints file.
 
 Add (copy) *counters_5.vhd* to the project from the [XSTUG examples](https://github.com/red-bote/xilinx_xstug_examples/blob/master/HDL_Coding_Techniques/counters/counters_5.vhd) repo. *counters_5* is a 4-bit Unsigned Up Counter with Asynchronous Reset and Clock Enable.
 
@@ -32,7 +32,7 @@ begin
 
 Successive instances of *counters_5* are added, with a carry-in bit simulated on the _CE_ input port. The carry-out bit is generated from the previous counter when its clock enable _CE_ becomes logic high AND has reached its modulus count and therefore has all ones "1111" on its output _Q_.
 
- ```vhdl
+```vhdl
     cntr5_ce1 <= cntr5_out_n0(3) and cntr5_out_n0(2) and cntr5_out_n0(1) and cntr5_out_n0(0) and cntr5_ce0;
 
     u_cntr5_1 : entity work.counters_5
@@ -54,7 +54,7 @@ The simulation waveform shows that the cascade counter provides an 8-bit count.
 
 ## LEDs from counter
 
-This part of the demo uses the [[previously demonstrated|Up-Counter]] Counter with Modulo Maximum to slow the overall counter rate. The modulo-maximum counter is applied to the clock-enable input of the first element of the counter-cascade series. The modulo-maximum counter becomes a prescaler that reduces the base counter frequency. The prescaler effectively allows the _Basys3_ system clock of 100 MHz to be reduced by some power-of-10 to attain counting cycles of e.g. 10ths, 100ths 1000ths of a second and so on.  
+This part of the demo uses the [[previously demonstrated|Up-Counter]] Counter with Modulo Maximum to slow the overall counter rate. The modulo-maximum counter is applied to the clock-enable input of the first element of the counter-cascade series. The modulo-maximum counter becomes a prescaler that reduces the base counter frequency. The prescaler effectively allows the 100 MHz system clock of the Basys 3 to be reduced by some power-of-10 to attain counting cycles of e.g. 10ths, 100ths 1000ths of a second and so on.  
 
 In this demo, the generic *CNT_MAX* is specified as 10,000,000 to setup *counters_8* for a counter modulus of 1/10th second. The logic to the clock-enable of the first *counters_5* element is held at '0' until the counter modulus is reached, so the cascaded series is incremented only when the *u_clk_div* reaches 10. Finally, the individual 4-bit groups are merged by the bitwise concatenation operator _&_ into a 16-bit register that is output to the LED array.
 

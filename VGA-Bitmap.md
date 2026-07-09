@@ -10,11 +10,23 @@ See previous presentations of [VGA sync controller](VGA-Controller) and [loading
 A bitmap file can be encoded as 32-bit RGBx (24-bits + 8-bits alpha channel). Normally the image attributes and size are extracted from the bitmap header, but to simplify things the header is ignored. Header size can be expected 70 bytes. To confirm the example bitmap of 32x16 RGBx using shell commands:
 
 ```shell
-$ ls -l rgb.bmp 
+ls -l rgb.bmp
+```
+```console
 -rwxrwxr-x 1 xubuntu xubuntu 2118 Dec  4 19:34 rgb.bmp
-$ file rgb.bmp 
+```
+
+```shell
+file rgb.bmp
+```
+```console
 rgb.bmp: PC bitmap, Adobe Photoshop with alpha channel mask, 32 x 16 x 32
-$ echo 2118-32*16*4 | bc -l 
+```
+
+```shell
+echo 2118-32*16*4 | bc -l
+```
+```console
 70
 ```
 
@@ -25,8 +37,12 @@ The following command reads the bitmap file, skips the header and dumps the imag
 ```shell
 dd if=rgb.bmp bs=1 skip=70 | xxd -b -c 4  | cut -c11-45 | sed 's/\ //g' \
                              > vga_bitmap.srcs/sources_1/imports/rams/rams_20c.data
+```
 
-$ head  vga_bitmap.srcs/sources_1/imports/rams/rams_20c.data
+```shell
+head  vga_bitmap.srcs/sources_1/imports/rams/rams_20c.data
+```
+```console
 11111111111111111111111100000000
 11111111111111111111111100000000
 11111111111111111111111100000000
@@ -37,7 +53,6 @@ $ head  vga_bitmap.srcs/sources_1/imports/rams/rams_20c.data
 00000000000000001111111100000000
 00000000000000001111111100000000
 00000000000000001111111100000000
-
 ```
 
 Note: requires _Reset Behavioral Simulation_ or _Reset Synthesis Run_ in order to completely "rebuild" the circuit so that alterations to the external data are propagated into the data array of the RAM. 

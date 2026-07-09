@@ -35,7 +35,7 @@ In the Sources window, select IP Sources and then expand under `clk_wiz_0`. Expa
 
 
 # IP Generator
-Create new RTL project with Basys3 constraints and board definition. It will be a temporary project for running the Clock Wizard.
+Create a new RTL project using the Basys 3 constraints and board definition. It will be a temporary project for running the Clock Wizard.
 
 In FLOW NAVIGATOR pane, open IP INTEGRATOR, Create Block Design.
 

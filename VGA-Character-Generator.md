@@ -2,11 +2,16 @@ Renders text on a VGA display using a [character generator ROM](https://github.c
 
 # Generate Character ROM
 
-Build the binary image of the zx81 character set (64 8x8 characters):
+Generate the binary image of the zx81 character set (64 8x8 characters):
 
 ```shell
-~/chargen-maker$ ./build.sh zx81.txt
-~/chargen-maker$ ls -l  zx81.bin 
+./build.sh zx81.txt
+```
+
+```shell
+ls -l  zx81.bin
+```
+```console
 -rw-rw-r-- 1 xubuntu xubuntu 512 Jan 28 20:52 zx81.bin
 ```
 
@@ -16,12 +21,17 @@ Create new VHDL file in the project. Run _hex2rom_ to convert character set bina
  * D = 8 Data bits
  * O = s for synchronous ROM
 
-The ROM is formatted as a lookup table in VHDL in the form of a _case_ block with 512 entries:
+```shell
+hex2rom -b ~/chargen-maker/zx81.bin charg_rom 9l8s > vga_tilemap.srcs/sources_1/imports/vga/charg_rom.vhd
+```
+
+The binary character set is rendered into a lookup table, using a VHDL _case_ block with 512 entries:
 
 ```shell
-$ hex2rom -b ~/chargen-maker/zx81.bin charg_rom 9l8s > vga_tilemap.srcs/sources_1/imports/vga/charg_rom.vhd
+tail -n12  vga_tilemap.srcs/sources_1/imports/vga/charg_rom.vhd
+```
 
-$ tail -n12  vga_tilemap.srcs/sources_1/imports/vga/charg_rom.vhd
+```vhdl
 		when 000504 => D <= "00000000";	-- 0x01F8
 		when 000505 => D <= "01111110";	-- 0x01F9
 		when 000506 => D <= "00000100";	-- 0x01FA
@@ -43,7 +53,7 @@ The resulting character ROM is organized as an array 512 deep by 8-bit words. Ea
 
 The character ROM is addressed by the VGA scan row and column. Bits `(2 downto 0)` are decoded from the VGA scan column to select the pixel from the ROM data word. Decoding the ROM address from the scan row and column is simplified with 8x8 character tiles.
 
-```vhdl 
+```vhdl
 entity char_gen is
     Port ( clk : in STD_LOGIC;
            row_vector : in STD_LOGIC_VECTOR (9 downto 0);
@@ -109,7 +119,7 @@ The corrected character generator block derives the pixel-shift from bits (2..0)
         sel => pixel_shift, -- col_vector(2 downto 0),
         do => pixel_bit
     );
-``` 
+```
 
 With the clock cycle delay of reading from ROM, the VGA control signals are also registered to delay 1-clock. See [[prior example of synchronizing VGA signals with image data from ROM|VGA-Image-Sync#synchronizing-vga-display-to-data]].
 

@@ -12,24 +12,29 @@ Determine the data offset (4 byte word at 000Ah)
 
 `0000000 42 4d 36 13 00 00 00 00 00 00 36 04 00 00 28 00`
 
-`file` command _may_ give this info, depending on the shell environment. This one has a header length of 0x0436==1078
+`file` command _may_ give this info, depending on the shell environment:
 
+```shell
+file redbote_flip_64_60_8bpp.bmp
 ```
-$ file redbote_flip_64_60_8bpp.bmp
+
+This particular bitmap has a header length of 0x0436==1078
+
+```console
 redbote_flip_64_60_8bpp.bmp: PC bitmap, Windows 3.x format, 64 x 60 x 8, image size 3840, cbSize 4918, bits offset 1078
 ```
 
 An 8-bit bitmap formatted this way uses an 8-bit index into a color-table of 256*4==1024 bytes. Color table offset is 0x36 (54) so 1024+54==1078.
 
-Convert bitmap file to binary and then to VHDL. Note _skip_ argument to `dd`. If _skip_ is not used and bitmap data includes header, the VHDL code must have logic to read past the bitmap header using the offset determined in previous step:
+The bitmap header is stripped from the image data using the _skip_ argument to `dd`. If _skip_ is not used and bitmap data includes header, the VHDL code must have logic to read past the bitmap header using the offset determined in previous step:
 
-```
-dd if=redbote_flip_64_60_8bpp.bmp  of=tempvram.bin  bs=1  skip=1078 > tempvram.bin
+```shell
+dd if=redbote_flip_64_60_8bpp.bmp  of=tempvram.bin bs=1 skip=1078 > tempvram.bin
 ```
 
 Use `hex2rom` to [[convert the bitmap image|VGA-Image-Sync#converting-test-image]] to VHDL:
 
-```
+```shell
 hex2rom -b tempvram.bin char_vram 14l8s > vga_tilemap.srcs/sources_1/new/char_vram.vhd
 ```
 

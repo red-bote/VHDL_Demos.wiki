@@ -9,7 +9,7 @@ In a [[new Vivado project|New-Vivado-Project-Setup]], the top file should have e
 
 *rams_21c* is added/copied to the project from [Xilinx XST Examples](https://github.com/red-bote/xilinx_xstug_examples/blob/master/HDL_Coding_Techniques/rams/rams_21c.vhd).
 
-The *rams_21c* instance is instantiated and signals are defined for the 6-bit *addr* input vector and the 20-bit *data* output vector. The address vector is input to the ROM from switches [0:6]. The data in the ROM array, although 20-bits wide, has the upper 4 bits set to 0, and the output data will use the lower 16-bits to drive the 16 LEDs on the Basys3 board.
+The *rams_21c* instance is instantiated and signals are defined for the 6-bit *addr* input vector and the 20-bit *data* output vector. The address vector is input to the ROM from switches [0:6]. The data in the ROM array, although 20-bits wide, has the upper 4 bits set to 0, and the output data will use the lower 16-bits to drive the 16 LEDs on the Basys 3 board.
 
 ```vhdl
 entity rams_top is
@@ -108,7 +108,7 @@ There's a comment [here](https://electronics.stackexchange.com/questions/635516/
 
 If you know the correct syntax, the directives can be added directly to the constraints file:
 
-```
+```tcl
 set_false_path -from [get_ports *sw*] -to [get_clocks sys_clk_pin]
 set_false_path -from [get_clocks sys_clk_pin] -to [get_ports *led*]
 ```

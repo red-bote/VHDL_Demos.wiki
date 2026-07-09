@@ -13,7 +13,7 @@ Memory mapped [4-bit Latch with Inverted Gate and Asynchronous Set](https://gith
 
 Control signals equivalent to writing a RAM, partial address decode 0x5100 and 0x5101.
 
-```
+```vhdl
     ram_wr_en <= not (cpu_wr_l or cpu_mreq_l);
     outp_enable <= '0' when cpu_addr(15 downto 12) = "0101" and ram_wr_en = '1' else '1';
     outp_gate_0_l <= (outp_enable or cpu_addr(0));
@@ -36,11 +36,11 @@ Control signals equivalent to writing a RAM, partial address decode 0x5100 and 0
 ```
 
 Latches are generally to be avoided:
-```
+```console
 [Synth 8-327] inferring latch for variable 'Q_reg' ["/home/xubuntu/hdl/VHDL_Demos/cpu/t80_io/t80_io.srcs/sources_1/imports/latches/latches_3.vhd":21]
 ```
 
-[[images/T80_IO/HL9sb7.png]]
+[[images/T80-IO/HL9sb7.png]]
 
 
 ## Output Register

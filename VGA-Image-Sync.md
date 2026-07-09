@@ -8,13 +8,13 @@ _hex2rom_ is distributed with the T80 CPU core from [OpenCores.org](https://open
 
 Compile with g++ and copy into _$PATH_:
 
-```
+```shell
 g++ hex2rom.cpp  -o hex2rom
 ```
 
 If there's a compile error try adding header for `cstring`
 
-```
+```console
 hex2rom.cpp:630:8: error: ‘strcmp’ was not declared in this scope
   630 |    if (strcmp(argv[1], "-b"))
 
@@ -29,16 +29,21 @@ The bitmap file is converted to 32-bit to facilitate import into VHDL:
 
 The bitmap file has a 70-byte information header that is stripped off so that just the RGB data is converted to a VHDL file. The file attributes of image size and data format are assumed and the header would interfere with aligning the data correctly into 32-bit words in the VHDL file.
 
-```
-# strip .bmp header and write to intermediate file
+Strip the bitmap header and write the image data to an intermediate file:
+
+```shell
 dd if=rgb.bmp  bs=1 skip=70 of=rgb.dat
-# convert to a VHDL file
+```
+
+Convert intermediate file with image data to VHDL:
+
+```shell
 hex2rom -b rgb.dat bmp_rom   10l32s  >  rtl_project.srcs/sources_1/new/bitmap.vhd
 ```
 
-The arguments used with _hex2rom_ are:
+The arguments used with `hex2rom` are:
 
-```
+```text
 -b option is specified the file is read as a binary file
 
 The format string has the format AEDOS where:
@@ -50,7 +55,7 @@ The format string has the format AEDOS where:
 
 # Verification of Mode Timings
 
-On the Basys 3 board, the VGA pixel clock must be derived from the 100 Mhz system clock. The pixel clock for `640 x 480 @ 60 Hz` is 25.175 MHz. A simple clock divider (_100 MHz / 4_) provides a pixel clock of 25 MHz which is close enough that it should be compatible with any reasonably performant VGA monitor. 
+The VGA pixel clock is derived from the 100 MHz system clock the Basys 3 board. The pixel clock for `640 x 480 @ 60 Hz` is 25.175 MHz. A simple clock divider (_100 MHz / 4_) provides a pixel clock of 25 MHz which is close enough that it should be compatible with any reasonably performant VGA monitor. 
 
 The following timing table is based on [Tiny VGA 640 x 480 @ 60 Hz](http://microvga.com/vga-timing/640x480@60Hz), but the times are as measured in simulation and the length in pixels calculated based on a VGA clock frequency of 25 MHz.
  

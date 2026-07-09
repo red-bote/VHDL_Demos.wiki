@@ -9,7 +9,7 @@ In a [[new Vivado project|New-Vivado-Project-Setup]]:
 
 - create new top-level *counters_top*
 - add *counters_1.vhd* from "xstug_examples" 
-- add _Basys3.xdc_ constraints file
+- add _Basys-3-Master.xdc_ constraints file
 - I/O Port Definitions _clk_, _reset_, _led_
 
 
@@ -48,7 +48,7 @@ Open *counters_tb* from within PROJECT MANAGER, under Simulation Sources.
 [[images/XAlnWZ.png|alt="test bench"]]
 
 
-The following architecture example illustrates the simple test bench in it's most basic form. It instantiates the device-under-test and generates signals to drive the *clk* and *reset* input ports. Unused outputs are mapped to the VHDL reserved word _open_. The clock period of 10 ns signifies the 100 MHz system clock on the Basys3.
+The following architecture example illustrates the simple test bench in it's most basic form. It instantiates the device-under-test and generates signals to drive the *clk* and *reset* input ports. Unused outputs are mapped to the VHDL reserved word _open_. The clock period of 10 ns signifies the 100 MHz system clock on the Basys 3.
 
 ```vhdl
 architecture testbench of counters_tb is
@@ -101,15 +101,15 @@ use IEEE.STD_LOGIC_1164.ALL;
 -- Uncomment the following library declaration if using
 -- arithmetic functions with Signed or Unsigned values
 --use IEEE.NUMERIC_STD.ALL;
-``` 
-
-Missing library references result in errors such as 
-
 ```
+
+Missing library references result in errors such as:
+
+```console
 `[Synth 8-944] 0 definitions of operator "+" match here`
 ```
 
-so generally it can be assumed that `use IEEE.NUMERIC_STD.ALL` will be necessary.
+In general, it can be assumed that `use IEEE.NUMERIC_STD.ALL` will be necessary.
 A lot of existing VHDL files, such as the examples in the XSTUG archive, are likely to have the line `use ieee.std_logic_unsigned.all;` instead. 
 For the most part, use of `ieee.numeric_std` [is encouraged](https://stackoverflow.com/questions/45704135/when-to-use-vhdl-library-std-logic-unsigned-and-numeric-std) instead of `ieee.std_logic_unsigned`, which is apparently a compatibility holdover from legacy vendor library implementations and not actually an IEEE standard. `ieee.numeric_std` provides similar capabilities to *std_logic_unsigned* but is not completely equivalent. As an example, *counters_1.vhd* is shown below, converted to use `ieee.numeric_std`:
 

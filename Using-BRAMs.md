@@ -139,7 +139,7 @@ end arch_roms_1;
 
 The following code illustrates entity instantiation with the architecture name designated explicitly:
 
-```
+```vhdl
     u_ram : entity work.ram_comp(arch_roms_1)
     Port map(
         clk => clk,
