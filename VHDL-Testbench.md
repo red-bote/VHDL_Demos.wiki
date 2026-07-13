@@ -42,7 +42,7 @@ These steps create a VHDL file that integrates the VHDL circuit design into the 
 - in _Create Source File_, enter a suitable file name for the test-bench file e.g. *project_name_tb*
 - test benches have no external ports so just hit OK in _Module Definition_ to finish creating the file
 
-<p align="center"><img src="../raw/main/docs/images/AnsxPV.png"></p>
+<p align="center"><img src="images/VHDL-Testbench/AnsxPV.png"></p>
 
 Open *counters_tb* from within PROJECT MANAGER, under Simulation Sources.
 
@@ -74,7 +74,7 @@ With the DUT instantiated, *Simulation_Sources* will be refreshed to portray *co
 
 From _Run Simulation_ menu, select _Run Behavioral Simulation_. 
 
-<p align="center"><img src="../raw/main/docs/images/eblflb.png"></p>
+<p align="center"><img src="images/VHDL-Testbench/eblflb.png"></p>
 
 Add signals to the waveform trace: 
  - expand *dut* in the _Scope_ tab
