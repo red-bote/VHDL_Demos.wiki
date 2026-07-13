@@ -10,7 +10,7 @@ Click the _Create File_ button to add a new source file to the project
 - File name: the top-level entity is often named *your-project-name_top.vhd*
 
 <p align="center">
-<img src="images/new_prj/RUjKIr.png" alt="New file" width="765" height="552">
+<img src="images/New-Vivado-Project-Setup/RUjKIr.png" alt="New file" width="765" height="552">
 </p>
 
 Add Constraints file for the Basys 3 board
@@ -19,7 +19,7 @@ Add Constraints file for the Basys 3 board
 - “Copy constraints files into project" should usually be checked 
 
 <p align="center">
-<img src="images/new_prj/KmWMlH.png" alt="Constraints file" width="756" height="600">
+<img src="images/New-Vivado-Project-Setup/KmWMlH.png" alt="Constraints file" width="756" height="600">
 </p>
 
 
@@ -28,7 +28,7 @@ Assign Basys 3 board file to project
  - in the _Default Part_ dialog select the _Boards_ tab and then select _Basys3_
 
 <p align="center">
-<img src="images/new_prj/y9YYno.png" alt="Basys 3 board file">
+<img src="images/New-Vivado-Project-Setup/y9YYno.png" alt="Basys 3 board file">
 </p>
 
 Define Module
@@ -44,7 +44,7 @@ Define Module
 Note about case of port names: VHDL is not case sensitive. However, it seems that the Port Names must match the case of the pin labels given in the constraints (.xdc) file.
 
 <p align="center">
-<img src="images/new_prj/DbZS3r.png" alt="Module definition" width="608" height="428">
+<img src="images/New-Vivado-Project-Setup/DbZS3r.png" alt="Module definition" width="608" height="428">
 </p>
 
 

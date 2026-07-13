@@ -11,11 +11,11 @@ In a [new Vivado project](New-Vivado-Project-Setup), create a top VHDL file, and
 Add Sources, Add Files and browse to *counters_8.vhd* in [XSTUG examples](https://github.com/red-bote/xilinx_xstug_examples/blob/master/HDL_Coding_Techniques/counters/counters_8.vhd)
 
 <p align="center">
-<img src="images/new_prj/B1ayWb.png" width="756" height="546">
+<img src="images/New-Vivado-Project-Setup/B1ayWb.png" width="756" height="546">
 </p>
 
 <p align="center">
-<img src="images/new_prj/7iSmc1.png" width="696" height="351">
+<img src="images/New-Vivado-Project-Setup/7iSmc1.png" width="696" height="351">
 </p>
 
 A description of *counters_8* is provided in the comment block, shown here along with the entity declaration:
@@ -65,7 +65,7 @@ end archi;
 
 In a simulation the counter is shown to reset/roll-over as expected:
 
-<img src="images/counter/RjJtBJ.png">
+<img src="images/Cascaded-Counters/RjJtBJ.png">
 
 For further development and experimentation, the counter limit is increased and the upper-bits connected to LEDs on the board.
 

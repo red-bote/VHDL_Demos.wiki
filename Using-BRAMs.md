@@ -90,7 +90,7 @@ end behavioral;
 ```
 
 Run synthesis (or implementation) tool an check the results under the Design Runs tab, or run Utilization for more detailed information:
-<img src="images/rams/SQCrpV.png">
+<img src="images/ROM-Array/SQCrpV.png">
 
 
 ## Multiple Architectures in VHDL Module
@@ -164,7 +164,7 @@ Single-port RAMs will be introduced first. Simple dual-port RAMs where one input
 
 The table below reproduced from [Xilinx XST User Guide UG687](https://docs.xilinx.com/v/u/en-US/xst_v6s6) describes minimum sizes of BRAMs in the Xilinx ISE tool suite that preceded Vivado.  
 
-<img src="images/bram/4jeOhB.png">
+<img src="images/BRAM-Example/4jeOhB.png">
 
 
 ### BRAM Synchronization Modes

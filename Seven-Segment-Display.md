@@ -6,7 +6,7 @@ The individual digits of the SSD have 7 cathode connections for all the segments
 
 The image of a typical SSD is from a manufacturer data sheet downloaded from [Farnell](https://www.farnell.com/datasheets/2095789.pdf). Schematic _A_ is a single SSD digit with all the anodes tied together to pin 3 and pin 8 of the IC package. _B_ has all the cathodes tied together to pin 3 and pin 8.
 
-<img src="images/bcd/EeaLy3.png">
+<img src="images/BCD-Counter/EeaLy3.png">
 
 # Project Setup
 
@@ -81,7 +81,7 @@ end Behavioral;
 
 # Multiplexed Digits
 
-<img src="images/ssd/w9ZUxt.png">
+<img src="images/Seven-Segment-Display/w9ZUxt.png">
 
 The SSD is used to display a 16-bit value in hexadecimal format. A 2-bit counter provides the timing that cycles the anode driving logic between the 4 digits. The refresh counter also works to split the 16-bit value into the sets of 4-bits that comprise each hex digit for display on the appropriate SSD.  
 

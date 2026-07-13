@@ -2,7 +2,7 @@
 
 The example project presented on this page demonstrates [reading and writing a block RAM](../blob/main/xst/ram_cntr/) in VHDL. 
 
-<img src="images/bram/XlBYeU.png">
+<img src="images/BRAM-Example/XlBYeU.png">
 
 *btn_U* advances a counter through *u_accum* that in turn steps the address input of *u_ram*.
 _SUM_ output of *u_adder* is connected to data input _di_ of *u_ram*. 
