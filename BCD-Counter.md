@@ -4,7 +4,7 @@ A [decimal counter (binary coded decimal)](../blob/main/ssd/bcd_counter/) that i
 
 [mc14511](https://www.onsemi.com/pdf/datasheet/mc14511b-d.pdf) is an example of a dedicated BCD−to−seven segment decoder/driver.
 
-<img src="https://github.com/red-bote/VHDL_Demos/assets/145801407/fdc5512a-71fc-42c6-aeb9-5888b0eb486a" alt="Screenshot_2023-12-21_19-46-05">
+<img src="images/bcd/WFgExA.png">
 
 As shown in the RTL schematic above, the main components in the top-level design are the [prescaler](../blob/main/ssd/bcd_counter/counters.srcs/sources_1/imports/counters/counters_8.vhd), the [BCD counter](../blob/main/ssd/bcd_counter/counters.srcs/sources_1/new/bcd_counter.vhd), and the [SSD](../blob/main/ssd/bcd_counter/counters.srcs/sources_1/new/ssd.vhd).
 

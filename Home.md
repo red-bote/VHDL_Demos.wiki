@@ -30,4 +30,36 @@ Connecting the board and powering it from the USB port on the development PC, an
 * LD19 _DONE_ is solid green when the board is programmed
 * With Programming Mode jumper JP1 set for _QSPI_, pushing _PROG_ button reloads FPGA with programming stored in SPI flash (the Basys 3 [board demo](https://digilent.com/reference/programmable-logic/basys-3/demos/gpio) as shipped)
 
+# Page Directory
+
+## Project Setup
+- [New Vivado Project Setup](New-Vivado-Project-Setup)
+- [VHDL Testbench](VHDL-Testbench)
+
+## Component Demos
+- [Up Counter](Up-Counter)
+- [Cascaded Counters](Cascaded-Counters)
+- [ROM Array](ROM-Array)
+- [Seven Segment Display](Seven-Segment-Display)
+- [BCD Counter](BCD-Counter)
+- [Accumulator and Button Debouncer](Button-Debouncer)
+- [Xilinx Block RAMs](Using-BRAMs)
+- [Counter and BRAM](BRAM-Example)
+
+## VGA Display
+- [VGA Controller](VGA-Controller)
+- [VGA ROM](VGA-ROM)
+- [VGA Bitmap](VGA-Bitmap)
+- [VGA Image Synchronization](VGA-Image-Sync)
+- [VGA Clock](VGA-Sync-MMCM)
+- [VGA Character Generator](VGA-Character-Generator)
+- [VGA Tile Map](VGA-Tile-Map)
+
+## T80 CPU Core
+- [T80 Test Bench](T80-CPU-Sim)
+- [T80 Non-maskable Interrupt](T80-NMI)
+- [T80 Maskable Interrupt](T80-IRQ)
+- [T80 Memory Mapped IO](T80-Memory-Mapped-IO)
+- [T80 Port IO](T80-Port-IO)
+
 [Next](New-Vivado-Project-Setup)
