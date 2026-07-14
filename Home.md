@@ -10,33 +10,31 @@ The built-in peripherals integrated onto the Basys 3 board include LEDs, switche
 
 <img src="images/New-Vivado-Project-Setup/zfG5SX.png" alt="Basys 3">
 
-For forgotten reasons, these project were developed in [Vivado 2020.2 HLx Edition](https://www.xilinx.com/support/download/index.html/content/xilinx/en/downloadNav/vivado-design-tools/2022-2.html) (as opposed to one of the newer versions). 
+Refer to [VHDL Demos Readme](../blob/main/README.md) for instructions to install and configure Vivado.
 
-The [VHDL Demos Readme](../blob/main/README.md) includes more extensive setup instructions for Vivado.
+## Basys 3 Board Connection and Configuration
 
-# Board Configuration
+Please refer to the [Basys 3 user manual](https://digilent.com/reference/_media/basys3:basys3_rm.pdf) for comprehensive instructions to properly connect and configure the Basys 3 board.
 
-Please refer to the [Basys 3 user manual](https://digilent.com/reference/_media/basys3:basys3_rm.pdf) to ensure that the board is installed and configured properly.
+<p><img src="images/New-Vivado-Project-Setup/Hh5zQt.png" alt="power supply"></p>
 
-<img src="images/New-Vivado-Project-Setup/Hh5zQt.png" alt="power supply">
-
-Connecting the board and powering it from the USB port on the development PC, and JTAG programming can be done using the hardware server in Vivado is the most straightforward configuration.
+The Basys 3 is connected and configured as follows to enable programming from Vivado via JTAG:
 
 * JP2 set for USB power
 * micro-USB cable plugs into J4 _PROG_ port - power is indicated by LD20
 * board is powered and and the Artix-7 FPGA is programmed through USB connection from PC to J4
-* the FPGA configuration data (bitstream) is sent to the Artix-7e by JTAG and stored in SRAM-based memory cells within the FPGA
-* You can perform JTAG programming any time after the Basys 3 has been powered on regardless of what the mode jumper (JP1) is set to
+* the FPGA configuration data (bitstream) is sent to the Artix-7 via JTAG and stored in SRAM-based memory cells within the FPGA
 * LD19 _DONE_ is solid green when the board is programmed
 * With Programming Mode jumper JP1 set for _QSPI_, pushing _PROG_ button reloads FPGA with programming stored in SPI flash (the Basys 3 [board demo](https://digilent.com/reference/programmable-logic/basys-3/demos/gpio) as shipped)
+* JTAG programming can be performed any time regardless of what the mode jumper (JP1) is set to
 
-# Page Directory
+## Page Directory
 
-## Project Setup
+### Project Setup
 - [New Vivado Project Setup](New-Vivado-Project-Setup)
 - [VHDL Testbench](VHDL-Testbench)
 
-## Component Demos
+### Component Demos
 - [Up Counter](Up-Counter)
 - [Cascaded Counters](Cascaded-Counters)
 - [ROM Array](ROM-Array)
@@ -46,7 +44,7 @@ Connecting the board and powering it from the USB port on the development PC, an
 - [Xilinx Block RAMs](Using-BRAMs)
 - [Counter and BRAM](BRAM-Example)
 
-## VGA Display
+### VGA Display
 - [VGA Controller](VGA-Controller)
 - [VGA ROM](VGA-ROM)
 - [VGA Bitmap](VGA-Bitmap)
@@ -55,7 +53,7 @@ Connecting the board and powering it from the USB port on the development PC, an
 - [VGA Character Generator](VGA-Character-Generator)
 - [VGA Tile Map](VGA-Tile-Map)
 
-## T80 CPU Core
+### T80 CPU Core
 - [T80 Test Bench](T80-CPU-Sim)
 - [T80 Non-maskable Interrupt](T80-NMI)
 - [T80 Maskable Interrupt](T80-IRQ)

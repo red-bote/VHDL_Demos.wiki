@@ -4,7 +4,7 @@ This demo expands on the [previous guide](VGA-Bitmap) that discussed extracting 
 
 In this guide the image is extracted from the bitmap data and converted to VHDL by a conversion utility hex2rom. The [synchronization of the image](VGA-Bitmap#simulation-and-timing-analysis) with the scan signal is compensated [in this project](../tree/main/vga/vga_sync) by registering the video control signals.
 
-# Converting Test Image
+## Converting Test Image
 
 _hex2rom_ is distributed with the T80 CPU core from [OpenCores.org](https://opencores.org/projects/t80) but possibly found [other](https://github.com/bear24rw/sggoc/tree/master/fpga/sggoc/vhdl/rtl/t80/sw) [places](https://github.com/mist-devel/T80).
 
@@ -55,7 +55,7 @@ The format string has the format AEDOS where:
   O = ROM type: (s) for synchronous ROM
 ```
 
-# Verification of Mode Timings
+## Verification of Mode Timings
 
 The VGA pixel clock is derived from the 100 MHz system clock the Basys 3 board. The pixel clock for `640 x 480 @ 60 Hz` is 25.175 MHz. A simple clock divider (_100 MHz / 4_) provides a pixel clock of 25 MHz which is close enough that it should be compatible with any reasonably performant VGA monitor. 
 
@@ -80,8 +80,7 @@ The following timing table is based on [Tiny VGA 640 x 480 @ 60 Hz](http://micro
   | Bp         | 1056.0 us | 33    | 1056u / 32us = 33 (Bp ends on line 479 at FE of column 639)
   | Sync Pulse | 64.0 us   | 2     | 64.0us / 32.0us = 2
 
-
-# Synchronizing VGA Display to Data
+## Synchronizing VGA Display to Data
 
 Analysis of the video signal timing in the [previous guide](VGA-Bitmap) showed that when data is displayed from a synchronous memory, the data is delayed by a clock cycle. The new CRT controller module registers _hsync_ and _vsync_ to delay the video frame synchronization by 1 pixel clock cycle to compensate for the clock cycle consumed with reading the pixel value from memory. 
 

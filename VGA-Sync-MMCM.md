@@ -7,7 +7,7 @@ References:
  - [7 Series FPGAs Clocking Resources User Guide (UG472)](https://docs.xilinx.com/v/u/en-US/ug472_7Series_Clocking)
  - [Clocking Wizard LogiCORE IP Product Guide (PG065)](https://docs.xilinx.com/r/en-US/pg065-clk-wiz/Customizing-and-Generating-the-Core)
 
-# Vivado Clocking Wizard
+## Vivado Clocking Wizard
 
 Open the _Clocking Wizard_ by selecting it from the IP Catalog.
 
@@ -35,8 +35,7 @@ In the Sources window, select IP Sources and then expand under `clk_wiz_0`. Expa
 <img src="images/VGA-Sync-MMCM/UBEdu7.png">
 
 
-
-# IP Generator
+## IP Generator
 Create a new RTL project using the Basys 3 constraints and board definition. It will be a temporary project for running the Clock Wizard.
 
 In FLOW NAVIGATOR pane, open IP INTEGRATOR, Create Block Design.
@@ -54,7 +53,7 @@ Check `clk_wiz_0`. *clk_in1* and *reset* should be populated in Select Board Par
 <img src="images/VGA-Sync-MMCM/YlNPul.png">
 
 
-# Customizing Block Design
+## Customizing Block Design
 After creating the new IP Block from the Clocking Wizard, the Block Design environment is active and the Diagram pane is opened up to the `clk_wiz_0` block. Otherwise the Block Design is opened by selecting _Open File_ from the properties menu.
 
 <img src="images/VGA-Sync-MMCM/zhu5Va.png">

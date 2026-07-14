@@ -2,7 +2,7 @@
 
 Display an image using alpha-numeric characters, demonstrates a video RAM using tile-mapping. 
 
-# Image Preparation
+## Image Preparation
 
 A [bitmap image](https://www.ece.ualberta.ca/~elliott/ee552/studentAppNotes/2003_w/misc/bmp_file_format/bmp_file_format.htm) is loaded into a block memory simulating a tile-RAM. The data does not generate individual colored pixels but instead is used as indices into a character-generator ROM. The character ROM should also have 256 elements. An 8-bit bitmap is scaled to 64 x 60 pixels - choosing 64 as the bitmap width optimizes the pixel address calculation because the resultant width (64 * 8 == 512) is a power-of-two.
 
@@ -40,7 +40,7 @@ Use `hex2rom` to [convert the bitmap image](VGA-Image-Sync#converting-test-image
 hex2rom -b tempvram.bin char_vram 14l8s > vga_tilemap.srcs/sources_1/new/char_vram.vhd
 ```
 
-# Clocks
+## Clocks
 
 The [mmcm](VGA-Sync-MMCM) clock is really slow to simulate for some reason. The VGA clock is derived from a clock divider. The clock is implemented by a 4-bit up-counter with synchronous reset. An unsigned adder is imported from [xstug_examples](https://github.com/red-bote/xilinx_xstug_examples/blob/master/HDL_Coding_Techniques/adders/adders_1.vhd).
 
@@ -84,13 +84,11 @@ With the input clock of 100 MHz, the clock divider bit-1 is tapped for divide-by
 
 If the synthesis schematic is opened it can be seen that the tool has implemented a BUFG on the clock divider output to stabilize the signal.
 
-
-# Character ROM
+## Character ROM
 
 [Character Generator](VGA-Character-Generator) provides a demonstration of a CRT controller with a character ROM. [Synchronization of signals and data](VGA-Character-Generator#compensation-for-clock-delay-of-character-rom) also applies here.
 
-
-# Tile RAM Address Generator
+## Tile RAM Address Generator
 
 A dual-port Block RAM stores the character codes to be displayed. The address generator converts the raster scan location into the corresponding address in the video RAM. A [workable approach](https://github.com/neiderm/VHDL_Coding/blob/main/vga/vga_chargen/vga_chargen.srcs/sources_1/new/char_addresser.vhd) is to implement the address calculation in a VHDL process with explicit multiplication and division.
 
@@ -111,7 +109,7 @@ The example address calculation above is based on an image comprised of 8x8 pixe
 
 In this example, a test image of 64 pixels wide is used, as _64 * 8 == 512_ can be calculated with power-of-two "bit-shifting", thereby avoiding the explicit multiplication in the example above.
 
-# Tile RAM Video RAM
+## Video Tile RAM
 
 A simulated tile-RAM is created with the static image data encode in the ROM. 
 
@@ -137,7 +135,7 @@ entity vram_addr_gen is
 end vram_addr_gen;
 ```
 
-# Tile RAM Operation
+## Tile RAM Operation
 
 The components of the tile-mapped display are:
 

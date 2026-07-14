@@ -4,7 +4,7 @@ A [16-bit binary counter](../blob/main/xst/cascade_cntr/) constructed from a ser
 
 Class notes for Electrical Computer Engineering at The University of Alabama in Huntsville [2.12 VHDL Model for A 74163 Counter](http://www.ece.uah.edu/~gaede/cpe422/05s_cpe422_chap2.pdf) provided helpful insights for developing this demo.
 
-# Project Setup
+## Project Setup
 
 In a [new Vivado project](New-Vivado-Project-Setup), create a top VHDL file, and copy the Basys 3 constraints into the project. External ports are created for _clk_ and _reset_, and enabled in the constraints file.
 

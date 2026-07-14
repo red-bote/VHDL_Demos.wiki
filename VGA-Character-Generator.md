@@ -2,7 +2,7 @@
 
 Renders text on a VGA display using a [character generator ROM](https://github.com/mobluse/chargen-maker.git) implemented in VHDL.
 
-# Generate Character ROM
+## Generate Character ROM
 
 Generate the binary image of the zx81 character set (64 8x8 characters):
 
@@ -50,8 +50,7 @@ end;
 
 The resulting character ROM is organized as an array 512 deep by 8-bit words. Each word is 1 row of a 8x8 pixel character with 64 tiles in all.
 
-
-# Character Generator Test Screen
+## Character Generator Test Screen
 
 The character ROM is addressed by the VGA scan row and column. Bits `(2 downto 0)` are decoded from the VGA scan column to select the pixel from the ROM data word. Decoding the ROM address from the scan row and column is simplified with 8x8 character tiles.
 
@@ -95,7 +94,7 @@ begin
 end Behavioral;
 ```
 
-# Compensation for Clock Delay of Character ROM
+## Compensation for Clock Delay of Character ROM
 
 Reading data from the ROM takes a clock cycle. The ROM is addressed by scan column but the data will be delayed 1 pixel-clock with respect to the intended destination scan column. This manifests as appearing to lose the leftmost pixel column of a character, or to have the rightmost pixel of the previous character showing up in the left-most character column.   
 

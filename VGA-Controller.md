@@ -111,7 +111,7 @@ The default timings the VGA controller are for an HDMI screen but is instantiate
 
 The *video_on* signal is active only while the raster scan location is within the viewable area of the display. 
 
-# Test Image
+## Test Image
 
 Import [hw_image_generator.vhd](https://forum.digikey.com/uploads/short-url/qQ6EHbTWSZa5jbn0GF21Ku6Gw5X.vhd).
 

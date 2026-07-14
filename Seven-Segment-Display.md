@@ -8,7 +8,7 @@ The image of a typical SSD is from a manufacturer data sheet downloaded from [Fa
 
 <img src="images/BCD-Counter/EeaLy3.png">
 
-# Project Setup
+## Project Setup
 
 This demo makes use of counter and _BRAM_ components described in [XST User Guide for Virtex-6, Spartan-6, and 7 Series Devices UG687](https://docs.xilinx.com/v/u/en-US/xst_v6s6). Contents of that archive are here on [this GitHub repo](https://github.com/red-bote/xilinx_xstug_examples.git). 
 
@@ -31,7 +31,7 @@ In the constraints file, _clk_, _seg_, and _an_ signals should be uncommented. P
            seg : out STD_LOGIC_VECTOR (6 downto 0);
 ```
 
-# Basic Example, Single SSD Digit
+## Basic Example, Single SSD Digit
 
 A VHDL _case_ block specifies a lookup table that takes 4-bits as input and outputs the set of bits to be applied to the _seg_ pins (cathode terminals of the SSD) to display the corresponding hex-digit. The lookup table is shown here inside a process block, with the 4-bit input *digit_bits* indicated in the sensitivity list and *seg_data* as the table output.  
 
@@ -79,7 +79,7 @@ begin
 end Behavioral;
 ```
 
-# Multiplexed Digits
+## Multiplexed Digits
 
 <img src="images/Seven-Segment-Display/w9ZUxt.png">
 
@@ -183,7 +183,7 @@ begin
 end Behavioral;
 ```
 
-# Segment Lookup from ROM
+## Segment Lookup from ROM
 
 The centerpiece of this design has been the VHDL _case_ block that maps a 4-bit data vector to a set of bits that selects the cathode terminals out of the seven segments needed to display the corresponding hex-digit. In the RTL schematic, it can be seen that the tool maps this VHDL construct into an RTL Memory. As a way to make the design more modular, a block-RAM can be used explicitly to infer a ROM that loads the segment data from an external data file. 
 

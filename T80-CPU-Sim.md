@@ -16,7 +16,7 @@ Version 351 [development for the MIST FPGA board](https://github.com/mist-devel/
 
 Pretty good reference for Z80 on [homepage of Watis Leelapatra](https://gear.kku.ac.th/~watis/courses/178320/handout06.pdf) Khon Kaen University.
 
-# Minimal T80 Circuit
+## Minimal T80 Circuit
 
 The [VHDL project](../tree/main/cpu/t80_sim) implements a minimal test-bench for experimentation with the T80 core.
 
@@ -86,7 +86,7 @@ With only a clock source connected, the Z80 state can be evaluated for some mini
 * PC:=$0038+1=$0039, $0039 pushed to $FFFC and $FFFB
 
 
-# Program ROM
+## Program ROM
 
 Create z80 test code and run assembler:
 
@@ -147,7 +147,7 @@ The T80 with program ROM (but no work RAM), enables the data bus from the ROM to
 
 Unlike a real Z80, the T80 has separate In and Out data bus. Although the program has no operation to write data out, the `$5A` of the `ld A, 0x5A` appears on DO bus (have not confirmed if this mimics a real Z80 behavior).
 
-# Adding Work RAM
+## Adding Work RAM
 
 A [single-port RAM with enable](https://github.com/red-bote/xilinx_xstug_examples/blob/master/HDL_Coding_Techniques/rams/rams_08.vhd) is added with additional VHDL code to provide an extremely simple example of RAM and ROM chip selection:
 

@@ -4,7 +4,7 @@ A demonstration of a Modulo Maximum counter from the [Xilinx XST User Guide UG68
 
 You can [clone a github repo](https://github.com/thomasrussellmurphy/xilinx_xstug_examples) to obtain the code files for the [Xilinx XST Examples](https://support.xilinx.com/s/question/0D52E00006hpNo9SAE/xstugexamples-disappeared?language=en_US).
 
-# Setup
+## Setup
 
 In a [new Vivado project](New-Vivado-Project-Setup), create a top VHDL file, and copy the Basys 3 constraints file into the project. External ports are created for _clk_ and _reset_, and enabled in the constraints file. In the generated top file, uncomment `use IEEE.NUMERIC_STD.ALL;` to make the VHDL _unsigned_ type available.
 
@@ -116,7 +116,7 @@ u_modulo_counter : entity work.counters_8
 end archi;
 ```
 
-# DRC Warnings
+## DRC Warnings
 
 Future editions of this guide will likely discuss VHDL _processes_ in more detail and about warnings from design rule checks (DRC warnings):
 
